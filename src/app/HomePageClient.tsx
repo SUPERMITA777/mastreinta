@@ -138,7 +138,7 @@ export default function HomePageClient({
       name: cName,
       email: cEmail,
       phone: cPhone,
-      subject: "Contacto Web MAS30",
+      subject: "Contacto Web CLAP CLUB",
       message: cMessage,
     });
     setCSent(true);
@@ -153,10 +153,10 @@ export default function HomePageClient({
       {/* 1. CABECERA "Eventos" + PESTAÑAS RECTANGULARES (IDÉNTICO A BRESH.COM/EVENTS) */}
       <section className="flex flex-col md:flex-row md:items-center justify-between gap-6 container py-12">
         <div className="flex items-center gap-4">
-          <div className="h-10 sm:h-12 px-3 rounded-[4px] bg-[#f5f4f0] flex items-center justify-center overflow-hidden shadow-md">
+          <div className="h-11 sm:h-14 px-3 py-1.5 rounded-[5px] bg-[#0a0b0d] border border-white/15 flex items-center justify-center overflow-hidden shadow-lg shadow-black/60">
             <img
-              src="/logo-mas30.png"
-              alt="MASTREINTA"
+              src="/logo-clap-club.png"
+              alt="CLAP CLUB"
               className="h-full w-auto object-contain"
             />
           </div>
@@ -174,8 +174,8 @@ export default function HomePageClient({
             }}
             className={`text-lg lg:text-sm transition-colors px-4 py-2 rounded-sm block cursor-pointer ${
               topTab === "TODOS"
-                ? "bg-white text-black"
-                : "bg-[#3F3F3F] text-white/40 hover:text-white/70"
+                ? "bg-[#dde2ea] text-[#090a0c] font-medium"
+                : "bg-[#1a1d22] text-white/50 border border-white/10 hover:text-white/80"
             }`}
           >
             Todos
@@ -185,8 +185,8 @@ export default function HomePageClient({
             onClick={() => setTopTab("CERCA")}
             className={`text-lg lg:text-sm transition-colors px-4 py-2 rounded-sm block ${
               topTab === "CERCA"
-                ? "bg-white text-black"
-                : "bg-[#3F3F3F] text-white/40 hover:text-white/70"
+                ? "bg-[#dde2ea] text-[#090a0c] font-medium"
+                : "bg-[#1a1d22] text-white/50 border border-white/10 hover:text-white/80"
             }`}
           >
             Eventos cerca de ti
@@ -202,8 +202,8 @@ export default function HomePageClient({
             }}
             className={`text-lg lg:text-sm transition-colors px-4 py-2 rounded-sm block cursor-pointer ${
               topTab === "FIESTAS"
-                ? "bg-white text-black"
-                : "bg-[#3F3F3F] text-white/40 hover:text-white/70"
+                ? "bg-[#dde2ea] text-[#090a0c] font-medium"
+                : "bg-[#1a1d22] text-white/50 border border-white/10 hover:text-white/80"
             }`}
           >
             Fiestas
@@ -247,8 +247,8 @@ export default function HomePageClient({
                       opacity,
                     }}
                     className={`${
-                      isActive ? "bg-[#353535]" : "bg-[#1C1C1C]"
-                    } w-[90vw] max-w-[443px] h-[496px] md:h-[603px] rounded-lg overflow-hidden absolute transition-all duration-700 ease-out p-[20px] md:p-[30px] flex flex-col cursor-pointer group shadow-[0_25px_60px_rgba(0,0,0,0.75)]`}
+                      isActive ? "bg-[#1e2229] border border-white/20" : "bg-[#131519] border border-white/5"
+                    } w-[90vw] max-w-[443px] h-[496px] md:h-[603px] rounded-lg overflow-hidden absolute transition-all duration-700 ease-out p-[20px] md:p-[30px] flex flex-col cursor-pointer group shadow-[0_25px_60px_rgba(0,0,0,0.85)]`}
                   >
                     <div className="relative aspect-square w-full overflow-hidden">
                       <BreshPosterArt event={event} variant="square" />
@@ -290,7 +290,7 @@ export default function HomePageClient({
                   aria-label={`Ir a slide ${idx + 1}`}
                   className={`h-2 rounded-full transition-all cursor-pointer ${
                     idx === activeIndex
-                      ? "w-6 bg-[#ffb5d7]"
+                      ? "w-6 bg-[#dde2ea]"
                       : "w-2 bg-white/30 hover:bg-white/60"
                   }`}
                 />
@@ -300,14 +300,14 @@ export default function HomePageClient({
         </div>
       )}
 
-      {/* 3. LISTADO "Eventos de MAS30" + BARRA DE FILTROS + GRILLA DE 3 COLUMNAS */}
+      {/* 3. LISTADO "Eventos de CLAP CLUB" + BARRA DE FILTROS + GRILLA DE 3 COLUMNAS */}
       <div
         id="listado"
         className="min-h-screen bg-dark-background text-white container py-12"
       >
         <div className="flex flex-col md:flex-row gap-4 md:gap-12 justify-between items-center py-4">
           <h2 className="text-2xl font-medium self-start md:self-auto">
-            Eventos de MAS30
+            Eventos de CLAP CLUB
           </h2>
 
           <div className="flex flex-wrap gap-2 w-full md:w-auto items-center">
@@ -333,8 +333,8 @@ export default function HomePageClient({
               }
               className={`text-lg lg:text-sm transition-colors px-4 py-2 rounded-sm block cursor-pointer ${
                 categoryFilter === "Fiestas" || categoryFilter === "TODOS"
-                  ? "bg-white text-black"
-                  : "bg-[#3F3F3F] text-white/40"
+                  ? "bg-[#dde2ea] text-[#090a0c] font-medium"
+                  : "bg-[#1a1d22] text-white/50 border border-white/10"
               }`}
             >
               Fiestas
@@ -349,8 +349,8 @@ export default function HomePageClient({
               }
               className={`text-lg lg:text-sm transition-colors px-4 py-2 rounded-sm block cursor-pointer ${
                 categoryFilter === "Festivales"
-                  ? "bg-white text-black"
-                  : "bg-[#3F3F3F] text-white/40"
+                  ? "bg-[#dde2ea] text-[#090a0c] font-medium"
+                  : "bg-[#1a1d22] text-white/50 border border-white/10"
               }`}
             >
               Festivales
@@ -361,7 +361,7 @@ export default function HomePageClient({
               <button
                 type="button"
                 onClick={() => setCityDropdownOpen(!cityDropdownOpen)}
-                className="flex items-center gap-2 bg-transparent text-white px-3 py-2 rounded-md border border-[#353535] hover:bg-[#252525] transition-colors text-sm cursor-pointer"
+                className="flex items-center gap-2 bg-transparent text-white px-3 py-2 rounded-md border border-[#2c313a] hover:bg-[#1a1d22] transition-colors text-sm cursor-pointer"
               >
                 <Globe className="w-4 h-4 text-white/80" />
                 {cityFilter}
@@ -369,7 +369,7 @@ export default function HomePageClient({
               </button>
 
               {cityDropdownOpen && (
-                <div className="absolute right-0 mt-1 bg-[#252525] border border-[#353535] text-white rounded-md min-w-[180px] z-40 shadow-xl py-1">
+                <div className="absolute right-0 mt-1 bg-[#181b20] border border-[#2c313a] text-white rounded-md min-w-[180px] z-40 shadow-xl py-1">
                   {cities.map((c) => (
                     <button
                       key={c}
@@ -378,7 +378,7 @@ export default function HomePageClient({
                         setCityFilter(c);
                         setCityDropdownOpen(false);
                       }}
-                      className="w-full text-left flex items-center gap-2 px-3 py-2 text-sm hover:bg-[#353535] cursor-pointer"
+                      className="w-full text-left flex items-center gap-2 px-3 py-2 text-sm hover:bg-[#252932] cursor-pointer"
                     >
                       {c === "Filtrar" ? "Todas las ciudades" : c}
                     </button>
@@ -391,9 +391,9 @@ export default function HomePageClient({
 
         {/* GRILLA DE 3 COLUMNAS DE TARJETAS #1c1c1c (ALTURA 580PX EN DESKTOP) */}
         {filteredEvents.length === 0 ? (
-          <div className="py-20 text-center rounded-xl bg-[#1c1c1c]/60 border border-[#353535] space-y-3 my-6 p-8">
+          <div className="py-20 text-center rounded-xl bg-[#131519]/80 border border-[#2c313a] space-y-3 my-6 p-8">
             <p className="text-lg text-white font-medium">No hay eventos disponibles en este momento</p>
-            <p className="text-sm text-[#8a8a8a] max-w-md mx-auto">
+            <p className="text-sm text-[#8e95a0] max-w-md mx-auto">
               Pronto estaremos publicando las nuevas fechas y locaciones. ¡Seguinos en nuestras redes oficiales para enterarte de los lanzamientos!
             </p>
             <div className="pt-2 flex flex-wrap justify-center gap-3">
@@ -404,11 +404,11 @@ export default function HomePageClient({
                         "@",
                         ""
                       )}`
-                    : "https://www.instagram.com/mastreinta.eventos/"
+                    : "https://www.instagram.com/clapclub.eventos/"
                 }
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2 rounded bg-[#353535] hover:bg-[#444] text-xs text-white transition-colors"
+                className="px-4 py-2 rounded bg-[#23272f] hover:bg-[#2e333d] border border-white/10 text-xs text-white transition-colors"
               >
                 Instagram Oficial
               </a>
@@ -416,9 +416,9 @@ export default function HomePageClient({
                 href={`https://wa.me/${(bank.whatsappSupport || "+5491135600764").replace(/[^0-9]/g, "")}`}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2 rounded bg-soft-pink text-[#1c1c1c] text-xs font-medium hover:brightness-95 transition-all"
+                className="px-4 py-2 rounded bg-soft-pink text-[#090a0c] text-xs font-medium hover:brightness-95 transition-all"
               >
-                WhatsApp MAS30
+                WhatsApp CLAP CLUB
               </a>
             </div>
           </div>
@@ -428,7 +428,7 @@ export default function HomePageClient({
               <div
                 key={event.id}
                 onClick={() => setSelectedModalEvent(event)}
-                className="bg-[#1c1c1c] rounded-lg overflow-hidden lg:h-[580px] flex flex-col cursor-pointer group hover:bg-[#232323] transition-colors"
+                className="bg-[#131519] border border-white/10 rounded-lg overflow-hidden lg:h-[580px] flex flex-col cursor-pointer group hover:bg-[#1a1d23] hover:border-white/20 transition-colors"
               >
                 <div className="relative w-full h-[280px] lg:h-[377px] overflow-hidden">
                   <BreshPosterArt event={event} variant="square" />
@@ -439,7 +439,7 @@ export default function HomePageClient({
                     <h3 className="font-normal text-2xl text-white">
                       {event.title}
                     </h3>
-                    <p className="text-base text-[#8a8a8a]">{event.dateLabel}</p>
+                    <p className="text-base text-[#8e95a0]">{event.dateLabel}</p>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 mt-2">
@@ -449,7 +449,7 @@ export default function HomePageClient({
                         e.stopPropagation();
                         setSelectedModalEvent(event);
                       }}
-                      className="bg-soft-pink hover:brightness-90 transition-all text-[#1c1c1c] py-2 px-4 rounded-[3px] w-fit font-medium cursor-pointer"
+                      className="bg-soft-pink hover:brightness-90 transition-all text-[#090a0c] py-2 px-4 rounded-[3px] w-fit font-medium cursor-pointer"
                     >
                       Entradas
                     </button>
@@ -463,13 +463,13 @@ export default function HomePageClient({
                         href={`https://wa.me/${(
                           event.organizerWhatsapp || bank.whatsappSupport
                         ).replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                          `¡Hola MAS30! Quiero consultar o comprar entradas para el evento *${event.title}* (${event.dateLabel}).`
+                          `¡Hola CLAP CLUB! Quiero consultar o comprar entradas para el evento *${event.title}* (${event.dateLabel}).`
                         )}`}
                         target="_blank"
                         rel="noreferrer"
                         onClick={() => trackVisit("whatsapp_click", event.id)}
                         title="WhatsApp del Organizador (Consultas y compra de entradas)"
-                        className="p-2 rounded-[3px] bg-[#2a2a2a] hover:bg-[#353535] text-[#ffb5d7] transition-colors flex items-center gap-1 text-xs"
+                        className="p-2 rounded-[3px] bg-[#1e2229] hover:bg-[#2a2f38] text-[#dde2ea] transition-colors flex items-center gap-1 text-xs"
                       >
                         <MessageCircle className="w-4 h-4" />
                         <span className="hidden sm:inline">WhatsApp</span>
@@ -478,12 +478,12 @@ export default function HomePageClient({
                       <a
                         href={
                           event.instagramUrl ||
-                          "https://instagram.com/mas30.eventos"
+                          "https://instagram.com/clapclub.eventos"
                         }
                         target="_blank"
                         rel="noreferrer"
                         title="Redes Sociales del Evento"
-                        className="p-2 rounded-[3px] bg-[#2a2a2a] hover:bg-[#353535] text-white/80 hover:text-white transition-colors"
+                        className="p-2 rounded-[3px] bg-[#1e2229] hover:bg-[#2a2f38] text-white/80 hover:text-white transition-colors"
                       >
                         <Instagram className="w-4 h-4" />
                       </a>
@@ -495,8 +495,8 @@ export default function HomePageClient({
                           if (navigator.share) {
                             try {
                               await navigator.share({
-                                title: `MAS30 · ${event.title}`,
-                                text: `${event.title} (${event.dateLabel}) en MAS30`,
+                                title: `CLAP CLUB · ${event.title}`,
+                                text: `${event.title} (${event.dateLabel}) en CLAP CLUB`,
                                 url: shareUrl,
                               });
                               return;
@@ -509,11 +509,11 @@ export default function HomePageClient({
                           setTimeout(() => setSharedEventId(null), 2000);
                         }}
                         title="Compartir Evento"
-                        className="p-2 rounded-[3px] bg-[#2a2a2a] hover:bg-[#353535] text-white/80 hover:text-white transition-colors cursor-pointer flex items-center gap-1 text-xs"
+                        className="p-2 rounded-[3px] bg-[#1e2229] hover:bg-[#2a2f38] text-white/80 hover:text-white transition-colors cursor-pointer flex items-center gap-1 text-xs"
                       >
                         <Share2 className="w-4 h-4" />
                         {sharedEventId === event.id && (
-                          <span className="text-[11px] text-[#ffb5d7]">
+                          <span className="text-[11px] text-[#dde2ea]">
                             ¡Copiado!
                           </span>
                         )}
@@ -535,18 +535,18 @@ export default function HomePageClient({
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=2000&q=80"
-            alt="MAS30 Crowd"
-            className="w-full h-full object-cover brightness-50"
+            alt="CLAP CLUB Crowd"
+            className="w-full h-full object-cover brightness-[0.35] saturate-0"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#121212] via-transparent to-[#121212]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#090a0c] via-black/40 to-[#090a0c]" />
         </div>
 
         <div className="container relative z-10 flex-1 flex flex-col items-center justify-center text-center space-y-6">
-          {/* Emblema Central MASTREINTA */}
-          <div className="w-64 sm:w-80 h-28 sm:h-36 px-4 rounded-md bg-[#f5f4f0] shadow-2xl flex items-center justify-center overflow-hidden">
+          {/* Emblema Central CLAP CLUB */}
+          <div className="w-64 sm:w-80 h-32 sm:h-40 px-5 py-4 rounded-xl bg-black/80 backdrop-blur-md border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.9)] flex items-center justify-center overflow-hidden">
             <img
-              src="/logo-mas30.png"
-              alt="MASTREINTA"
+              src="/logo-clap-club.png"
+              alt="CLAP CLUB"
               className="w-full h-full object-contain"
             />
           </div>
@@ -555,7 +555,7 @@ export default function HomePageClient({
             <button
               type="button"
               onClick={() => setContactOpen(!contactOpen)}
-              className="bg-bresh text-white rounded-[3px] font-medium py-[13px] px-[26px] min-w-[217px] h-[46px] cursor-pointer hover:brightness-90 transition-all text-sm"
+              className="bg-bresh border border-white/20 text-white rounded-[3px] font-medium py-[13px] px-[26px] min-w-[217px] h-[46px] cursor-pointer hover:bg-[#353b47] transition-all text-sm"
             >
               {contactOpen
                 ? "Cerrar Formulario"
@@ -571,32 +571,32 @@ export default function HomePageClient({
                   );
                 }
               }}
-              className="flex items-center bg-[#151616]/95 p-1 rounded-[3px] border border-white/15 h-[46px]"
+              className="flex items-center bg-[#0f1115]/95 p-1 rounded-[3px] border border-white/15 h-[46px]"
             >
               <input
                 type="text"
                 value={qrLookupCode}
                 onChange={(e) => setQrLookupCode(e.target.value)}
-                placeholder="Código de orden (MAS30-8492)"
+                placeholder="Código de orden (CLAP-8492)"
                 className="bg-transparent px-3 text-sm text-white placeholder:text-white/50 focus:outline-none w-52"
               />
               <button
                 type="submit"
-                className="bg-soft-pink text-[#1c1c1c] font-medium text-xs px-3.5 h-full rounded-[2px] cursor-pointer"
+                className="bg-soft-pink text-[#090a0c] font-medium text-xs px-3.5 h-full rounded-[2px] cursor-pointer"
               >
                 Mis QR
               </button>
             </form>
           </div>
 
-          {/* Formulario de Contacto Desplegable Estilo Bresh */}
+          {/* Formulario de Contacto Desplegable */}
           {contactOpen && (
-            <div className="w-full max-w-xl bg-[#1c1c1c] p-6 sm:p-8 rounded-lg border border-[#353535] text-left space-y-4 mt-4">
+            <div className="w-full max-w-xl bg-[#131519] p-6 sm:p-8 rounded-lg border border-[#2c313a] text-left space-y-4 mt-4">
               <h3 className="text-xl font-medium text-white">
-                Escribinos a MAS30
+                Escribinos a CLAP CLUB
               </h3>
               {cSent ? (
-                <div className="p-4 rounded bg-[#252525] text-sm text-[#ffb5d7]">
+                <div className="p-4 rounded bg-[#1e2229] border border-white/10 text-sm text-[#dde2ea]">
                   ✓ Tu mensaje fue recibido en el Panel de Administración.
                 </div>
               ) : (
@@ -608,7 +608,7 @@ export default function HomePageClient({
                       value={cName}
                       onChange={(e) => setCName(e.target.value)}
                       placeholder="Nombre y Apellido *"
-                      className="px-3.5 py-2.5 rounded-md bg-[#121212] border border-[#353535] text-sm text-white"
+                      className="px-3.5 py-2.5 rounded-md bg-[#090a0c] border border-[#2c313a] text-sm text-white"
                     />
                     <input
                       type="text"
@@ -616,7 +616,7 @@ export default function HomePageClient({
                       value={cPhone}
                       onChange={(e) => setCPhone(e.target.value)}
                       placeholder="WhatsApp *"
-                      className="px-3.5 py-2.5 rounded-md bg-[#121212] border border-[#353535] text-sm text-white"
+                      className="px-3.5 py-2.5 rounded-md bg-[#090a0c] border border-[#2c313a] text-sm text-white"
                     />
                   </div>
                   <input
@@ -625,19 +625,19 @@ export default function HomePageClient({
                     value={cEmail}
                     onChange={(e) => setCEmail(e.target.value)}
                     placeholder="Email *"
-                    className="w-full px-3.5 py-2.5 rounded-md bg-[#121212] border border-[#353535] text-sm text-white"
+                    className="w-full px-3.5 py-2.5 rounded-md bg-[#090a0c] border border-[#2c313a] text-sm text-white"
                   />
                   <textarea
                     rows={3}
                     required
                     value={cMessage}
                     onChange={(e) => setCMessage(e.target.value)}
-                    placeholder="Consulta por mesas VIP, festejos de cumpleaños +30 o eventos..."
-                    className="w-full px-3.5 py-2.5 rounded-md bg-[#121212] border border-[#353535] text-sm text-white"
+                    placeholder="Consulta por mesas VIP, festejos de cumpleaños o eventos..."
+                    className="w-full px-3.5 py-2.5 rounded-md bg-[#090a0c] border border-[#2c313a] text-sm text-white"
                   />
                   <button
                     type="submit"
-                    className="bg-soft-pink text-[#1c1c1c] font-medium px-6 py-2.5 rounded-[3px] text-sm cursor-pointer"
+                    className="bg-soft-pink text-[#090a0c] font-medium px-6 py-2.5 rounded-[3px] text-sm cursor-pointer"
                   >
                     Enviar Mensaje
                   </button>

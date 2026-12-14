@@ -13,9 +13,9 @@ const poppins = Poppins({
 // Los metadatos se regeneran al guardar desde el admin (revalidatePath) o cada 60s
 export const revalidate = 60;
 
-const DEFAULT_TITLE = "MAS30 | Eventos";
+const DEFAULT_TITLE = "CLAP CLUB | Dinner & Show";
 const DEFAULT_DESCRIPTION =
-  "Eventos oficiales de MAS30. La fiesta más linda para mayores de 30 años. Entradas con acceso QR individual.";
+  "Eventos oficiales de CLAP CLUB · Dinner & Show. Entradas con acceso QR individual.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const state = await readCloudState();
@@ -25,8 +25,16 @@ export async function generateMetadata(): Promise<Metadata> {
     shareImageUrl?: string;
   };
 
-  const title = settings.shareTitle?.trim() || DEFAULT_TITLE;
-  const description = settings.shareDescription?.trim() || DEFAULT_DESCRIPTION;
+  const rawTitle = settings.shareTitle?.trim();
+  const title =
+    !rawTitle || /^(MAS30|MASTREINTA)\s*\|\s*Eventos$/i.test(rawTitle)
+      ? DEFAULT_TITLE
+      : rawTitle.replace(/MASTREINTA/gi, "CLAP CLUB").replace(/\bMAS30\b/gi, "CLAP CLUB");
+  const rawDescription = settings.shareDescription?.trim();
+  const description =
+    !rawDescription || /MASTREINTA|MAS30/i.test(rawDescription)
+      ? DEFAULT_DESCRIPTION
+      : rawDescription;
   const image = settings.shareImageUrl?.trim();
   const images = image ? [{ url: image }] : undefined;
 
@@ -60,7 +68,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${poppins.className} min-h-screen flex flex-col bg-dark-background text-white antialiased selection:bg-[#da0078] selection:text-white`}
+        className={`${poppins.className} min-h-screen flex flex-col bg-dark-background text-white antialiased selection:bg-[#dde2ea] selection:text-[#090a0c]`}
       >
         <main className="flex-1">{children}</main>
 

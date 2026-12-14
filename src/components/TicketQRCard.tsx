@@ -21,15 +21,17 @@ async function buildTicketCardPngBlob(
   if (!ctx) return null;
 
   // Fondo
-  ctx.fillStyle = "#1c1c1c";
+  ctx.fillStyle = "#111317";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Cabecera magenta
-  ctx.fillStyle = "#AF2C75";
+  // Cabecera metálica oscura
+  ctx.fillStyle = "#22262e";
   ctx.fillRect(0, 0, canvas.width, 96);
+  ctx.fillStyle = "#d8dde6";
+  ctx.fillRect(0, 94, canvas.width, 2);
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 26px sans-serif";
-  ctx.fillText("MAS30 · TICKET DE INGRESO", 36, 58);
+  ctx.fillText("CLAP CLUB · TICKET DE INGRESO", 36, 58);
   ctx.font = "bold 22px monospace";
   ctx.textAlign = "right";
   ctx.fillText(
@@ -40,15 +42,15 @@ async function buildTicketCardPngBlob(
   ctx.textAlign = "left";
 
   // Evento y tanda
-  ctx.fillStyle = "#ffb5d7";
+  ctx.fillStyle = "#dde2ea";
   ctx.font = "bold 20px sans-serif";
   ctx.fillText((ticket.tierName || "").toUpperCase(), 40, 150);
 
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 40px sans-serif";
-  ctx.fillText(ticket.eventTitle || "MAS30", 40, 200);
+  ctx.fillText(ticket.eventTitle || "CLAP CLUB", 40, 200);
 
-  ctx.fillStyle = "#b0b0b0";
+  ctx.fillStyle = "#a3abb7";
   ctx.font = "22px sans-serif";
   ctx.fillText(
     `${ticket.eventDateLabel} · ${ticket.eventTime}`,
@@ -57,9 +59,9 @@ async function buildTicketCardPngBlob(
   );
 
   // Caja asistente
-  ctx.fillStyle = "#121212";
+  ctx.fillStyle = "#090a0c";
   ctx.fillRect(40, 270, canvas.width - 80, 90);
-  ctx.fillStyle = "#8a8a8a";
+  ctx.fillStyle = "#8e95a0";
   ctx.font = "16px sans-serif";
   ctx.fillText("ASISTENTE", 60, 302);
   ctx.fillStyle = "#ffffff";
@@ -78,14 +80,14 @@ async function buildTicketCardPngBlob(
   ctx.drawImage(qrImg, 195, 405, 330, 330);
 
   // Código alfanumérico de 4 dígitos
-  ctx.fillStyle = "#121212";
-  ctx.strokeStyle = "#ffb5d7";
+  ctx.fillStyle = "#090a0c";
+  ctx.strokeStyle = "#dde2ea";
   ctx.lineWidth = 2;
   ctx.fillRect(160, 780, 400, 115);
   ctx.strokeRect(160, 780, 400, 115);
 
   ctx.textAlign = "center";
-  ctx.fillStyle = "#ffb5d7";
+  ctx.fillStyle = "#dde2ea";
   ctx.font = "bold 16px sans-serif";
   ctx.fillText("CÓDIGO ALFANUMÉRICO DE PUERTA", canvas.width / 2, 812);
 
@@ -178,14 +180,14 @@ export default function TicketQRCard({
   const isVoid = ticket.status === "ANULADO";
 
   return (
-    <div className="rounded-lg overflow-hidden bg-[#1c1c1c] border border-[#353535] flex flex-col">
-      {/* Cabecera estilo Bresh (#AF2C75) */}
-      <div className="px-5 py-3.5 bg-[#AF2C75] flex items-center justify-between">
+    <div className="rounded-lg overflow-hidden bg-[#131519] border border-[#2c313a] flex flex-col">
+      {/* Cabecera metálica */}
+      <div className="px-5 py-3.5 bg-[#22262e] border-b border-white/15 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="h-7 px-2 rounded-[2px] bg-[#f5f4f0] flex items-center justify-center overflow-hidden">
+          <div className="h-8 px-2.5 py-1 rounded-[3px] bg-[#0a0b0d] border border-white/15 flex items-center justify-center overflow-hidden">
             <img
-              src="/logo-mas30.png"
-              alt="MASTREINTA"
+              src="/logo-clap-club.png"
+              alt="CLAP CLUB"
               className="h-full w-auto object-contain"
             />
           </div>
@@ -194,7 +196,7 @@ export default function TicketQRCard({
           </span>
         </div>
 
-        <span className="text-xs font-medium px-2.5 py-1 rounded-[2px] bg-black/30 text-white">
+        <span className="text-xs font-medium px-2.5 py-1 rounded-[2px] bg-black/40 text-white">
           {ticket.ticketNumber} / {ticket.totalInOrder}
         </span>
       </div>
@@ -204,12 +206,12 @@ export default function TicketQRCard({
         <div className="space-y-1">
           {ticket.spotName && (
             <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#AF2C75]/20 text-[#ffb5d7] border border-[#AF2C75]/40 font-mono">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-white/10 text-[#dde2ea] border border-white/20 font-mono">
                 📍 {ticket.spotName} {ticket.sectorName ? `· ${ticket.sectorName}` : ""}
               </span>
             </div>
           )}
-          <p className="text-xs text-[#ffb5d7] font-medium uppercase">
+          <p className="text-xs text-[#dde2ea] font-medium uppercase">
             {ticket.tierName}
           </p>
           {ticket.spotPerks && (
@@ -220,20 +222,20 @@ export default function TicketQRCard({
           <h3 className="text-2xl font-normal text-white leading-tight">
             {ticket.eventTitle}
           </h3>
-          <p className="text-sm text-[#8a8a8a]">
+          <p className="text-sm text-[#8e95a0]">
             {ticket.eventDateLabel} · {ticket.eventTime}
           </p>
         </div>
 
         {/* Asistente */}
-        <div className="p-3.5 rounded-md bg-[#121212] flex items-center justify-between gap-3">
+        <div className="p-3.5 rounded-md bg-[#090a0c] border border-white/5 flex items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] uppercase text-[#8a8a8a]">Asistente</p>
+            <p className="text-[11px] uppercase text-[#8e95a0]">Asistente</p>
             <p className="text-sm font-medium text-white">{ticket.holderName}</p>
           </div>
           {ticket.holderDni && (
             <div className="text-right">
-              <p className="text-[11px] uppercase text-[#8a8a8a]">DNI</p>
+              <p className="text-[11px] uppercase text-[#8e95a0]">DNI</p>
               <p className="text-xs font-mono text-white">{ticket.holderDni}</p>
             </div>
           )}
@@ -260,12 +262,12 @@ export default function TicketQRCard({
 
             {isUsed && (
               <div className="absolute inset-0 bg-black/85 rounded-md flex flex-col items-center justify-center p-4 text-center">
-                <CheckCircle2 className="w-10 h-10 text-[#ffb5d7] mb-1" />
+                <CheckCircle2 className="w-10 h-10 text-[#dde2ea] mb-1" />
                 <span className="text-xs font-semibold uppercase text-white">
                   TICKET YA UTILIZADO
                 </span>
                 {ticket.scannedAt && (
-                  <span className="text-[11px] text-[#8a8a8a] mt-1">
+                  <span className="text-[11px] text-[#8e95a0] mt-1">
                     Ingresó:{" "}
                     {new Date(ticket.scannedAt).toLocaleTimeString("es-AR", {
                       hour: "2-digit",
@@ -279,29 +281,29 @@ export default function TicketQRCard({
           </div>
 
           <div className="mt-3 text-center space-y-2 w-full">
-            <div className="mx-auto inline-block px-4 py-2 rounded-md bg-[#121212] border border-[#ffb5d7]/60">
-              <span className="block text-[10px] uppercase tracking-wider text-[#ffb5d7]">
+            <div className="mx-auto inline-block px-4 py-2 rounded-md bg-[#090a0c] border border-[#dde2ea]/60">
+              <span className="block text-[10px] uppercase tracking-wider text-[#dde2ea]">
                 Código de Ingreso (4 dígitos)
               </span>
               <strong className="font-mono text-2xl tracking-[0.25em] text-white">
                 {ticket.shortCode}
               </strong>
             </div>
-            <p className="text-[11px] text-[#8a8a8a]">
+            <p className="text-[11px] text-[#8e95a0]">
               Emitido por:{" "}
-              <strong className="text-[#ffb5d7]">
-                {ticket.generatedByName || "Admin MAS30"} (@
+              <strong className="text-[#dde2ea]">
+                {ticket.generatedByName || "Admin CLAP CLUB"} (@
                 {ticket.generatedByUsername || "admin"})
               </strong>
             </p>
             {!isUsed && !isVoid && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[2px] bg-[#252525] text-[#ffb5d7] text-xs font-medium">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[2px] bg-[#1e2229] text-[#dde2ea] text-xs font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Habilitado para ingresar
               </span>
             )}
             {isUsed && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[2px] bg-[#252525] text-white/60 text-xs font-medium">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[2px] bg-[#1e2229] text-white/60 text-xs font-medium">
                 <Clock className="w-3.5 h-3.5" />
                 Escaneado en puerta
               </span>
@@ -315,13 +317,13 @@ export default function TicketQRCard({
           </div>
         </div>
 
-        {/* Botones estilo Bresh */}
+        {/* Botones */}
         <div className="space-y-2 pt-1">
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={handleDownloadQR}
-              className="py-2.5 px-3 rounded-[3px] bg-soft-pink hover:brightness-90 text-[#1c1c1c] text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+              className="py-2.5 px-3 rounded-[3px] bg-soft-pink hover:brightness-90 text-[#090a0c] text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-all"
             >
               <Download className="w-3.5 h-3.5" />
               Descargar Imagen
@@ -329,7 +331,7 @@ export default function TicketQRCard({
             <button
               type="button"
               onClick={handleCopyCode}
-              className="py-2.5 px-3 rounded-[3px] bg-[#353535] hover:bg-[#444] text-white text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+              className="py-2.5 px-3 rounded-[3px] bg-[#22262e] hover:bg-[#2e333d] text-white text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
             >
               <Copy className="w-3.5 h-3.5" />
               {copied ? "¡Copiado!" : `Copiar ${ticket.shortCode}`}
@@ -338,9 +340,9 @@ export default function TicketQRCard({
           <button
             type="button"
             onClick={handleShareTicketImage}
-            className="w-full py-2 px-3 rounded-[3px] bg-[#121212] hover:bg-[#242424] border border-[#ffb5d7]/40 text-white text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+            className="w-full py-2 px-3 rounded-[3px] bg-[#090a0c] hover:bg-[#1a1d23] border border-[#dde2ea]/40 text-white text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
           >
-            <Share2 className="w-3.5 h-3.5 text-[#ffb5d7]" />
+            <Share2 className="w-3.5 h-3.5 text-[#dde2ea]" />
             Compartir Imagen del Ticket (WhatsApp / Celular)
           </button>
         </div>

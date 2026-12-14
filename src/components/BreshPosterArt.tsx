@@ -27,12 +27,12 @@ export default function BreshPosterArt({
   return (
     <div
       className="relative w-full h-full overflow-hidden select-none"
-      style={{ backgroundColor: event.flyerGradient || "#AF2C75" }}
+      style={{ backgroundColor: event.flyerGradient || "#181b20" }}
     >
       {/* Arte ilustrado del Flyer a pantalla completa */}
       <img
         src={event.flyerUrl}
-        alt={`MAS30 ${event.title}`}
+        alt={`CLAP CLUB ${event.title}`}
         className={`w-full h-full ${
           variant === "wide" ? "object-cover object-top" : "object-cover object-center"
         } transition-transform duration-500 group-hover:scale-105`}
@@ -41,7 +41,7 @@ export default function BreshPosterArt({
       {/* Etiqueta sutil de valor de entrada en esquina superior derecha */}
       {generalPrice !== null && (
         <div className="absolute top-3 right-3 pointer-events-none">
-          <span className="bg-[#ffb5d7] text-[#121212] font-semibold text-xs px-2.5 py-1 rounded-[2px] shadow-md">
+          <span className="bg-[#dde2ea] text-[#090a0c] font-semibold text-xs px-2.5 py-1 rounded-[2px] shadow-md">
             {formatARS(generalPrice)}
           </span>
         </div>

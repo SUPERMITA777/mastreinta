@@ -81,7 +81,12 @@ function isExactTicketMatch(t: TicketQR, clean: string): boolean {
 
 function isOrderCodeMatch(t: TicketQR, clean: string): boolean {
   const orderUpper = String(t.orderCode || "").trim().toUpperCase();
-  return Boolean(orderUpper) && (orderUpper === clean || `MAS30-${clean}` === orderUpper);
+  return (
+    Boolean(orderUpper) &&
+    (orderUpper === clean ||
+      `MAS30-${clean}` === orderUpper ||
+      `CLAP-${clean}` === orderUpper)
+  );
 }
 
 export async function POST(req: Request) {
@@ -224,6 +229,8 @@ export async function POST(req: Request) {
           o.status === "PENDIENTE" &&
           (String(o.orderCode || "").trim().toUpperCase() === clean ||
             `MAS30-${clean}` ===
+              String(o.orderCode || "").trim().toUpperCase() ||
+            `CLAP-${clean}` ===
               String(o.orderCode || "").trim().toUpperCase())
       );
       if (pendingOrder) {

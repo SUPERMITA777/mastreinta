@@ -167,8 +167,8 @@ function Resultado() {
               </div>
             </div>
           ) : (
-            <div className="text-center p-8 rounded-xl bg-[#1c1c1c] border border-white/10 space-y-3">
-              <Clock className="w-8 h-8 text-[#ffb5d7] mx-auto animate-spin" />
+            <div className="text-center p-8 rounded-xl bg-[#131519] border border-white/10 space-y-3">
+              <Clock className="w-8 h-8 text-[#dde2ea] mx-auto animate-spin" />
               <p className="text-sm text-white/80">Generando tus códigos QR únicos...</p>
             </div>
           )}
@@ -216,7 +216,7 @@ function Resultado() {
         </div>
       ) : timedOut ? (
         <div className="text-center space-y-4 max-w-md mx-auto py-12">
-          <Clock className="w-12 h-12 text-[#ffb5d7] mx-auto" />
+          <Clock className="w-12 h-12 text-[#dde2ea] mx-auto" />
           <h1 className="text-2xl md:text-3xl font-normal">
             El pago sigue pendiente de confirmación
           </h1>
@@ -248,7 +248,7 @@ function Resultado() {
         </div>
       ) : (
         <div className="text-center space-y-4 max-w-md mx-auto py-12">
-          <Clock className="w-12 h-12 text-[#ffb5d7] mx-auto animate-spin" />
+          <Clock className="w-12 h-12 text-[#dde2ea] mx-auto animate-spin" />
           <h1 className="text-3xl font-normal">Confirmando tu pago…</h1>
           <p className="text-sm text-[#8a8a8a]">
             Estamos esperando la confirmación de Mercado Pago. Esta página se

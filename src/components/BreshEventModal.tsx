@@ -309,16 +309,16 @@ export default function BreshEventModal({
         onClick={onClose}
       />
 
-      {/* Hoja Modal Deslizante (Estructura exacta de Bresh EventModal) */}
-      <div className="relative w-full mt-[10px] lg:mt-[60px] z-10 bg-dark-background rounded-t-2xl overflow-hidden shadow-2xl">
+      {/* Hoja Modal Deslizante */}
+      <div className="relative w-full mt-[10px] lg:mt-[60px] z-10 bg-dark-background rounded-t-2xl overflow-hidden shadow-2xl border-t border-white/10">
         <div className="relative rounded-b-2xl overflow-hidden">
-          {/* Mitad Izquierda Magenta #AF2C75 en Desktop */}
-          <div className="bg-[#AF2C75] absolute w-1/2 h-full hidden lg:block" />
+          {/* Mitad Izquierda Metálica Oscura en Desktop */}
+          <div className="bg-gradient-to-b from-[#232730] via-[#191c23] to-[#121419] border-r border-white/10 absolute w-1/2 h-full hidden lg:block" />
 
           <div className="container grid lg:grid-cols-2 overflow-hidden rounded-b-2xl relative z-10">
-            {/* COLUMNA IZQUIERDA (#AF2C75) */}
+            {/* COLUMNA IZQUIERDA */}
             <div className="py-6 md:py-10 lg:pr-10 flex flex-col min-w-0 relative">
-              <div className="bg-[#AF2C75] absolute top-0 -left-8 -right-8 h-full lg:hidden -z-10" />
+              <div className="bg-gradient-to-b from-[#232730] to-[#14171c] absolute top-0 -left-8 -right-8 h-full lg:hidden -z-10" />
 
               {/* Botón Cerrar en Móvil */}
               <div className="flex justify-end mb-4 lg:hidden z-20">
@@ -377,9 +377,9 @@ export default function BreshEventModal({
                           target="_blank"
                           rel="noreferrer"
                           onClick={() => trackVisit("whatsapp_click", event.id)}
-                          className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#121212] hover:bg-[#1e1e1e] text-white text-xs font-medium border border-white/15 transition-colors"
+                          className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#090a0c] hover:bg-[#161920] text-white text-xs font-medium border border-white/15 transition-colors"
                         >
-                          <MessageCircle className="w-4 h-4 text-[#ffb5d7]" />
+                          <MessageCircle className="w-4 h-4 text-[#dde2ea]" />
                           {getEventText(event, "whatsappLabel")}
                         </a>
 
@@ -390,8 +390,8 @@ export default function BreshEventModal({
                             if (navigator.share) {
                               try {
                                 await navigator.share({
-                                  title: `MAS30 · ${event.title}`,
-                                  text: `${event.title} (${event.dateLabel}) en MAS30`,
+                                  title: `CLAP CLUB · ${event.title}`,
+                                  text: `${event.title} (${event.dateLabel}) en CLAP CLUB`,
                                   url: shareUrl,
                                 });
                                 return;
@@ -415,13 +415,13 @@ export default function BreshEventModal({
                         <a
                           href={
                             event.instagramUrl ||
-                            "https://instagram.com/mas30.eventos"
+                            "https://instagram.com/clapclub.eventos"
                           }
                           target="_blank"
                           rel="noreferrer"
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-black/30 hover:bg-black/45 text-white text-xs transition-colors"
                         >
-                          <Instagram className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                          <Instagram className="w-3.5 h-3.5 text-[#dde2ea]" />
                           {getEventText(event, "instagramLabel")}
                         </a>
                         {event.tiktokUrl && (
@@ -431,7 +431,7 @@ export default function BreshEventModal({
                             rel="noreferrer"
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-black/30 hover:bg-black/45 text-white text-xs transition-colors"
                           >
-                            <ExternalLink className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                            <ExternalLink className="w-3.5 h-3.5 text-[#dde2ea]" />
                             {getEventText(event, "tiktokLabel")}
                           </a>
                         )}
@@ -443,7 +443,7 @@ export default function BreshEventModal({
                       <button
                         type="button"
                         onClick={() => setShowCheckout(!showCheckout)}
-                        className="text-center flex-grow bg-[#ffb5d7] text-black font-medium py-3 rounded-md cursor-pointer"
+                        className="text-center flex-grow bg-[#dde2ea] text-[#090a0c] font-medium py-3 rounded-md cursor-pointer"
                       >
                         {showCheckout
                           ? "Ver Información y Mapa"
@@ -469,12 +469,12 @@ export default function BreshEventModal({
                 </button>
               </div>
 
-              {/* Botón Principal Rosa #ffb5d7 en Desktop */}
+              {/* Botón Principal Platino en Desktop */}
               <div className="mb-8 lg:flex items-center gap-3 hidden">
                 <button
                   type="button"
                   onClick={() => setShowCheckout(!showCheckout)}
-                  className="text-center flex-grow text-xl hover:brightness-90 transition-all cursor-pointer bg-[#ffb5d7] text-black font-medium py-3 rounded-md"
+                  className="text-center flex-grow text-xl hover:brightness-95 transition-all cursor-pointer bg-gradient-to-r from-[#f1f4f8] via-[#dde2ea] to-[#c4ccd8] text-[#090a0c] font-medium py-3 rounded-md"
                 >
                   {showCheckout
                     ? "← Volver a Información del Evento"
@@ -483,15 +483,15 @@ export default function BreshEventModal({
                 <Link
                   href={`/eventos/${event.slug}`}
                   onClick={onClose}
-                  className="px-4 py-3.5 rounded-md bg-[#1c1c1c] hover:bg-[#252525] text-white/80 text-sm font-medium border border-[#353535]"
+                  className="px-4 py-3.5 rounded-md bg-[#131519] hover:bg-[#1e2229] text-white/80 text-sm font-medium border border-[#2c313a]"
                 >
                   Página completa
                 </Link>
               </div>
 
               {showCheckout ? (
-                /* FLUJO DE COMPRA POR TRANSFERENCIA + GENERACIÓN DE QR ESTILO BRESH */
-                <div className="space-y-5 bg-[#1c1c1c] p-6 rounded-lg border border-[#353535]">
+                /* FLUJO DE COMPRA POR TRANSFERENCIA + GENERACIÓN DE QR */
+                <div className="space-y-5 bg-[#131519] p-6 rounded-lg border border-[#2c313a]">
                   <div className="flex items-center justify-between border-b border-white/10 pb-3">
                     <div>
                       <h3 className="text-xl font-medium text-white">
@@ -503,7 +503,7 @@ export default function BreshEventModal({
                         </p>
                       )}
                     </div>
-                    <QrCode className="w-6 h-6 text-[#ffb5d7]" />
+                    <QrCode className="w-6 h-6 text-[#dde2ea]" />
                   </div>
 
                   {/* PLANO DEL LUGAR, MESAS Y SECTORES (SI ESTÁ HABILITADO) */}
@@ -521,16 +521,16 @@ export default function BreshEventModal({
 
                   {/* LUGAR O MESA SELECCIONADA EN EL PLANO */}
                   {selectedSpot ? (
-                    <div className="p-4 rounded-xl bg-[#221820] border-2 border-[#AF2C75] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xl">
+                    <div className="p-4 rounded-xl bg-[#191d24] border-2 border-[#9aa3b2] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xl">
                       <div className="space-y-1">
-                        <span className="text-[11px] uppercase tracking-wider text-[#ffb5d7] font-bold block">
+                        <span className="text-[11px] uppercase tracking-wider text-[#dde2ea] font-bold block">
                           📍 Lugar Seleccionado en el Plano
                         </span>
                         <h4 className="text-sm font-extrabold text-white">
                           {selectedSpot.name} {selectedSpot.sectorName ? `· ${selectedSpot.sectorName}` : ""}
                         </h4>
-                        <p className="text-xs text-[#b0b0b0]">
-                          Incluye <strong>{selectedSpot.capacity} accesos QR individuales</strong> · Total: <strong className="text-[#ffb5d7] font-mono">{formatARS(selectedSpot.price)}</strong>
+                        <p className="text-xs text-[#b0b7c2]">
+                          Incluye <strong>{selectedSpot.capacity} accesos QR individuales</strong> · Total: <strong className="text-[#dde2ea] font-mono">{formatARS(selectedSpot.price)}</strong>
                         </p>
                         {selectedSpot.perks && (
                           <p className="text-xs text-amber-300 font-medium pt-0.5">
@@ -542,7 +542,7 @@ export default function BreshEventModal({
                       <button
                         type="button"
                         onClick={() => setSelectedSpot(null)}
-                        className="self-start sm:self-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2a2a2a] hover:bg-[#353535] text-[#ffb5d7] border border-[#ffb5d7]/30 transition-colors cursor-pointer"
+                        className="self-start sm:self-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#22262e] hover:bg-[#2d323d] text-[#dde2ea] border border-[#dde2ea]/30 transition-colors cursor-pointer"
                       >
                         ✕ Cambiar a Entrada General
                       </button>
@@ -563,8 +563,8 @@ export default function BreshEventModal({
                                 onClick={() => setSelectedTierId(tier.id)}
                                 className={`p-3.5 rounded-md cursor-pointer transition-colors flex items-center justify-between ${
                                   active
-                                    ? "bg-[#353535] border border-[#ffb5d7]"
-                                    : "bg-[#121212] border border-[#2a2a2a] hover:bg-[#222]"
+                                    ? "bg-[#22262e] border border-[#dde2ea]"
+                                    : "bg-[#090a0c] border border-[#242830] hover:bg-[#171a20]"
                                 }`}
                               >
                                 <div>
@@ -575,7 +575,7 @@ export default function BreshEventModal({
                                     {tier.description}
                                   </p>
                                 </div>
-                                <span className="text-base font-semibold text-[#ffb5d7] ml-3 shrink-0">
+                                <span className="text-base font-semibold text-[#dde2ea] ml-3 shrink-0">
                                   {formatARS(tier.price)}
                                 </span>
                               </div>
@@ -585,7 +585,7 @@ export default function BreshEventModal({
                       </div>
 
                       {/* Cantidad */}
-                      <div className="flex items-center justify-between bg-[#121212] p-3.5 rounded-md border border-[#2a2a2a]">
+                      <div className="flex items-center justify-between bg-[#090a0c] p-3.5 rounded-md border border-[#242830]">
                         <div>
                           <span className="text-sm font-medium block">
                             Cantidad de Entradas
@@ -600,7 +600,7 @@ export default function BreshEventModal({
                           <button
                             type="button"
                             onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                            className="w-8 h-8 rounded bg-[#252525] text-white font-medium cursor-pointer"
+                            className="w-8 h-8 rounded bg-[#1e2229] text-white font-medium cursor-pointer"
                           >
                             -
                           </button>
@@ -610,7 +610,7 @@ export default function BreshEventModal({
                           <button
                             type="button"
                             onClick={() => setQuantity(Math.min(10, quantity + 1))}
-                            className="w-8 h-8 rounded bg-[#252525] text-white font-medium cursor-pointer"
+                            className="w-8 h-8 rounded bg-[#1e2229] text-white font-medium cursor-pointer"
                           >
                             +
                           </button>
@@ -620,12 +620,12 @@ export default function BreshEventModal({
                   )}
 
                   {/* Datos de Transferencia */}
-                  <div className="p-4 rounded-md bg-[#121212] border border-[#353535] space-y-2">
+                  <div className="p-4 rounded-md bg-[#090a0c] border border-[#2c313a] space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-white/60 uppercase">
-                        Transferir Total a MAS30:
+                        Transferir Total a CLAP CLUB:
                       </span>
-                      <span className="text-lg font-semibold text-[#ffb5d7]">
+                      <span className="text-lg font-semibold text-[#dde2ea]">
                         {formatARS(totalAmount)}
                       </span>
                     </div>
@@ -747,7 +747,7 @@ export default function BreshEventModal({
                           </a>
                           <Link
                             href={`/mi-entrada/${encodeURIComponent(createdOrderCode)}`}
-                            className="inline-block text-xs text-[#ffb5d7] underline hover:text-white self-center"
+                            className="inline-block text-xs text-[#dde2ea] underline hover:text-white self-center"
                           >
                             Ver estado de mi entrada (#{createdOrderCode})
                           </Link>
@@ -758,9 +758,9 @@ export default function BreshEventModal({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full py-3.5 px-4 rounded-[3px] bg-[#ffb5d7] hover:brightness-90 text-[#1c1c1c] font-medium text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60"
+                      className="w-full py-3.5 px-4 rounded-[3px] bg-[#dde2ea] hover:brightness-90 text-[#090a0c] font-medium text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60"
                     >
-                      <MessageCircle className="w-4 h-4 text-[#1c1c1c]" />
+                      <MessageCircle className="w-4 h-4 text-[#090a0c]" />
                       {submitting
                         ? "Registrando orden..."
                         : "Contactar al WhatsApp del Organizador (Enviar Datos y Comprobante)"}
@@ -832,11 +832,11 @@ export default function BreshEventModal({
                     </div>
 
                     <div className="mb-6">
-                      <div className="rounded-t-lg bg-[#1A1A1A] flex items-center gap-3 p-3">
-                        <div className="h-8 px-2 rounded bg-[#f5f4f0] flex items-center justify-center overflow-hidden shrink-0">
+                      <div className="rounded-t-lg bg-[#131519] border border-white/10 border-b-0 flex items-center gap-3 p-3">
+                        <div className="h-9 px-2.5 py-1 rounded bg-[#0a0b0d] border border-white/15 flex items-center justify-center overflow-hidden shrink-0">
                           <img
-                            src="/logo-mas30.png"
-                            alt="MASTREINTA"
+                            src="/logo-clap-club.png"
+                            alt="CLAP CLUB"
                             className="h-full w-auto object-contain"
                           />
                         </div>
@@ -844,7 +844,7 @@ export default function BreshEventModal({
                           {event.venueName}
                         </span>
                       </div>
-                      <div className="rounded-b-lg overflow-hidden h-60 bg-[#1c1c1c]">
+                      <div className="rounded-b-lg overflow-hidden h-60 bg-[#131519]">
                         <iframe
                           src={
                             event.mapEmbedUrl ||
@@ -865,25 +865,25 @@ export default function BreshEventModal({
                   {/* Preguntas rápidas del evento */}
                   <div className="pt-4 border-t border-white/10 space-y-3">
                     <h4 className="text-base font-medium flex items-center gap-2">
-                      <MessageSquare className="w-4 h-4 text-[#ffb5d7]" />
+                      <MessageSquare className="w-4 h-4 text-[#dde2ea]" />
                       Preguntas sobre esta fecha
                     </h4>
                     {questions.map((q) => (
                       <div
                         key={q.id}
-                        className="p-3 rounded-md bg-[#1c1c1c] text-xs space-y-1"
+                        className="p-3 rounded-md bg-[#131519] text-xs space-y-1"
                       >
                         <p className="text-white/90">
                           <strong>{q.name}:</strong> {q.message}
                         </p>
-                        <p className="text-[#ffb5d7]">
-                          <strong>MAS30:</strong> {q.reply}
+                        <p className="text-[#dde2ea]">
+                          <strong>CLAP CLUB:</strong> {q.reply}
                         </p>
                       </div>
                     ))}
 
                     {qSent ? (
-                      <p className="text-xs text-[#ffb5d7]">
+                      <p className="text-xs text-[#dde2ea]">
                         ✓ Tu pregunta fue enviada al administrador.
                       </p>
                     ) : (

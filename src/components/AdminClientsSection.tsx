@@ -142,12 +142,12 @@ function getInitials(name: string): string {
 }
 
 const AVATAR_COLORS = [
-  "from-[#ffb5d7]/30 to-[#AF2C75]/40 text-[#ffb5d7] border-[#ffb5d7]/40",
+  "from-[#dde2ea]/25 to-[#2b303a]/60 text-[#dde2ea] border-[#dde2ea]/40",
   "from-emerald-500/20 to-teal-700/30 text-emerald-300 border-emerald-500/40",
   "from-violet-500/20 to-purple-700/30 text-violet-300 border-violet-500/40",
   "from-amber-500/20 to-orange-700/30 text-amber-300 border-amber-500/40",
   "from-cyan-500/20 to-blue-700/30 text-cyan-300 border-cyan-500/40",
-  "from-rose-500/20 to-pink-700/30 text-rose-300 border-rose-500/40",
+  "from-slate-400/20 to-zinc-700/40 text-slate-200 border-slate-400/40",
 ];
 
 function getAvatarColor(str: string): string {
@@ -484,7 +484,7 @@ export default function AdminClientsSection({
     link.setAttribute("href", url);
     link.setAttribute(
       "download",
-      `clientes-mas30-${new Date().toISOString().slice(0, 10)}.csv`
+      `clientes-clapclub-${new Date().toISOString().slice(0, 10)}.csv`
     );
     document.body.appendChild(link);
     link.click();
@@ -498,10 +498,10 @@ export default function AdminClientsSection({
         <div>
           <div className="flex items-center gap-2.5">
             <h2 className="text-2xl font-bold text-white flex items-center gap-2.5">
-              <UserCheck className="w-6 h-6 text-[#ffb5d7]" />
+              <UserCheck className="w-6 h-6 text-[#dde2ea]" />
               <span>Base de Clientes</span>
             </h2>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#ffb5d7]/20 border border-[#ffb5d7]/40 text-[#ffb5d7] font-semibold">
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#dde2ea]/15 border border-[#dde2ea]/35 text-[#dde2ea] font-semibold">
               {totalUniqueClients} registrados
             </span>
           </div>
@@ -517,86 +517,86 @@ export default function AdminClientsSection({
           className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#242424] hover:bg-[#303030] text-white border border-[#353535] text-xs font-semibold transition-colors cursor-pointer self-start lg:self-center"
           title="Exportar listado a Excel / CSV"
         >
-          <Download className="w-4 h-4 text-[#ffb5d7]" />
+          <Download className="w-4 h-4 text-[#dde2ea]" />
           <span>Exportar Directorio (CSV)</span>
         </button>
       </div>
 
       {/* TARJETAS DE MÉTRICAS */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="p-4 rounded-xl bg-[#181818] border border-[#2e2e2e]">
-          <div className="flex items-center justify-between text-xs text-[#8a8a8a] mb-1">
+        <div className="p-4 rounded-xl bg-[#131519] border border-[#2c313a]">
+          <div className="flex items-center justify-between text-xs text-[#8e95a0] mb-1">
             <span>Total Clientes</span>
-            <Users className="w-4 h-4 text-[#ffb5d7]" />
+            <Users className="w-4 h-4 text-[#dde2ea]" />
           </div>
           <p className="text-xl sm:text-2xl font-black text-white">
             {totalUniqueClients}
           </p>
-          <p className="text-[11px] text-[#8a8a8a] mt-0.5">
+          <p className="text-[11px] text-[#8e95a0] mt-0.5">
             Compradores registrados
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#181818] border border-[#2e2e2e]">
-          <div className="flex items-center justify-between text-xs text-[#8a8a8a] mb-1">
+        <div className="p-4 rounded-xl bg-[#131519] border border-[#2c313a]">
+          <div className="flex items-center justify-between text-xs text-[#8e95a0] mb-1">
             <span>Recurrentes (2+ compras)</span>
             <Sparkles className="w-4 h-4 text-emerald-400" />
           </div>
           <p className="text-xl sm:text-2xl font-black text-emerald-400">
             {recurringClientsCount}
           </p>
-          <p className="text-[11px] text-[#8a8a8a] mt-0.5">
+          <p className="text-[11px] text-[#8e95a0] mt-0.5">
             {totalUniqueClients > 0
               ? `${Math.round((recurringClientsCount / totalUniqueClients) * 100)}% de fidelidad`
               : "0%"}
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#181818] border border-[#2e2e2e]">
-          <div className="flex items-center justify-between text-xs text-[#8a8a8a] mb-1">
+        <div className="p-4 rounded-xl bg-[#131519] border border-[#2c313a]">
+          <div className="flex items-center justify-between text-xs text-[#8e95a0] mb-1">
             <span>Entradas Adquiridas</span>
-            <Ticket className="w-4 h-4 text-[#ffb5d7]" />
+            <Ticket className="w-4 h-4 text-[#dde2ea]" />
           </div>
           <p className="text-xl sm:text-2xl font-black text-white">
             {totalTicketsIssued}
           </p>
-          <p className="text-[11px] text-[#8a8a8a] mt-0.5">
+          <p className="text-[11px] text-[#8e95a0] mt-0.5">
             QRs y tickets autorizados
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#181818] border border-[#2e2e2e]">
-          <div className="flex items-center justify-between text-xs text-[#8a8a8a] mb-1">
+        <div className="p-4 rounded-xl bg-[#131519] border border-[#2c313a]">
+          <div className="flex items-center justify-between text-xs text-[#8e95a0] mb-1">
             <span>Facturación Acumulada</span>
-            <Wallet className="w-4 h-4 text-[#ffb5d7]" />
+            <Wallet className="w-4 h-4 text-[#dde2ea]" />
           </div>
-          <p className="text-xl sm:text-2xl font-black text-[#ffb5d7]">
+          <p className="text-xl sm:text-2xl font-black text-[#dde2ea]">
             {formatARS(totalRevenue)}
           </p>
-          <p className="text-[11px] text-[#8a8a8a] mt-0.5">
+          <p className="text-[11px] text-[#8e95a0] mt-0.5">
             Ventas aprobadas en total
           </p>
         </div>
       </div>
 
       {/* BARRA DE HERRAMIENTAS: BÚSQUEDA Y FILTROS */}
-      <div className="p-4 rounded-xl bg-[#181818] border border-[#2e2e2e] space-y-3">
+      <div className="p-4 rounded-xl bg-[#131519] border border-[#2c313a] space-y-3">
         <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
           {/* Búsqueda */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8a8a8a]" />
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8e95a0]" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Buscar por nombre, DNI, email, teléfono o #orden..."
-              className="w-full pl-9 pr-8 py-2 rounded-lg bg-[#121212] border border-[#353535] text-xs text-white placeholder-[#6a6a6a] outline-none focus:border-[#ffb5d7]"
+              className="w-full pl-9 pr-8 py-2 rounded-lg bg-[#090a0c] border border-[#2c313a] text-xs text-white placeholder-[#6a6a6a] outline-none focus:border-[#dde2ea]"
             />
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8a8a8a] hover:text-white"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8e95a0] hover:text-white"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -607,7 +607,7 @@ export default function AdminClientsSection({
           <select
             value={eventFilter}
             onChange={(e) => setEventFilter(e.target.value)}
-            className="px-3 py-2 rounded-lg bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#ffb5d7]"
+            className="px-3 py-2 rounded-lg bg-[#090a0c] border border-[#2c313a] text-xs text-white outline-none focus:border-[#dde2ea]"
           >
             <option value="__ALL__">Todos los eventos</option>
             {events.map((ev) => (
@@ -625,7 +625,7 @@ export default function AdminClientsSection({
                 e.target.value as "ALL" | "RECURRENTES" | "APROBADAS" | "PENDIENTES"
               )
             }
-            className="px-3 py-2 rounded-lg bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#ffb5d7]"
+            className="px-3 py-2 rounded-lg bg-[#090a0c] border border-[#2c313a] text-xs text-white outline-none focus:border-[#dde2ea]"
           >
             <option value="ALL">Todos los clientes</option>
             <option value="RECURRENTES">⭐ Recurrentes (2+ compras)</option>
@@ -645,7 +645,7 @@ export default function AdminClientsSection({
                   | "NAME_ASC"
               )
             }
-            className="px-3 py-2 rounded-lg bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#ffb5d7]"
+            className="px-3 py-2 rounded-lg bg-[#090a0c] border border-[#2c313a] text-xs text-white outline-none focus:border-[#dde2ea]"
           >
             <option value="RECENT">Más recientes primero</option>
             <option value="SPENT_DESC">Mayor gasto acumulado ($)</option>
@@ -654,7 +654,7 @@ export default function AdminClientsSection({
           </select>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-[#8a8a8a] pt-1">
+        <div className="flex items-center justify-between text-xs text-[#8e95a0] pt-1">
           <span>
             Mostrando <strong>{filteredClients.length}</strong> de{" "}
             <strong>{allClients.length}</strong> clientes
@@ -667,7 +667,7 @@ export default function AdminClientsSection({
                 setEventFilter("__ALL__");
                 setSegmentFilter("ALL");
               }}
-              className="text-[#ffb5d7] hover:underline text-xs cursor-pointer"
+              className="text-[#dde2ea] hover:underline text-xs cursor-pointer"
             >
               Limpiar filtros
             </button>
@@ -729,7 +729,7 @@ export default function AdminClientsSection({
                           </div>
                           <div>
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <p className="font-bold text-white group-hover:text-[#ffb5d7] transition-colors">
+                              <p className="font-bold text-white group-hover:text-[#dde2ea] transition-colors">
                                 {client.name}
                               </p>
                               {hasMultiple && (
@@ -849,7 +849,7 @@ export default function AdminClientsSection({
 
                       {/* Total Gastado */}
                       <td className="py-3.5 px-4 text-right">
-                        <span className="font-black text-[#ffb5d7] text-sm">
+                        <span className="font-black text-[#dde2ea] text-sm">
                           {formatARS(client.totalSpent)}
                         </span>
                       </td>
@@ -859,7 +859,7 @@ export default function AdminClientsSection({
                         <p className="font-medium text-white truncate max-w-[160px]">
                           {lastOrder?.eventTitle || "—"}
                         </p>
-                        <p className="text-[11px] text-[#8a8a8a]">
+                        <p className="text-[11px] text-[#8e95a0]">
                           {formatDate(client.lastOrderDate)}
                         </p>
                       </td>
@@ -872,7 +872,7 @@ export default function AdminClientsSection({
                             e.stopPropagation();
                             setSelectedClient(client);
                           }}
-                          className="px-2.5 py-1 rounded-md bg-[#282828] hover:bg-[#ffb5d7] hover:text-[#1c1c1c] text-white text-xs font-semibold transition-all inline-flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 rounded-md bg-[#22262e] hover:bg-[#dde2ea] hover:text-[#090a0c] text-white text-xs font-semibold transition-all inline-flex items-center gap-1 cursor-pointer"
                         >
                           <span>Historial</span>
                           <ArrowUpRight className="w-3 h-3" />
@@ -1021,7 +1021,7 @@ export default function AdminClientsSection({
                       <div className="flex items-center gap-1 shrink-0">
                         <a
                           href={`https://wa.me/${selectedClient.cleanPhone}?text=${encodeURIComponent(
-                            `¡Hola ${selectedClient.name}! Te escribimos desde MAS30.`
+                            `¡Hola ${selectedClient.name}! Te escribimos desde CLAP CLUB.`
                           )}`}
                           target="_blank"
                           rel="noreferrer"
@@ -1057,7 +1057,7 @@ export default function AdminClientsSection({
                   <span className="text-[11px] text-[#8a8a8a] block">
                     Gasto Acumulado
                   </span>
-                  <span className="text-lg font-black text-[#ffb5d7]">
+                  <span className="text-lg font-black text-[#dde2ea]">
                     {formatARS(selectedClient.totalSpent)}
                   </span>
                 </div>
@@ -1101,7 +1101,7 @@ export default function AdminClientsSection({
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h4 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                    <ShoppingBag className="w-4 h-4 text-[#ffb5d7]" />
+                    <ShoppingBag className="w-4 h-4 text-[#dde2ea]" />
                     <span>Historial de Compras ({selectedClient.orders.length})</span>
                   </h4>
                   <span className="text-xs text-[#8a8a8a]">
@@ -1224,7 +1224,7 @@ export default function AdminClientsSection({
                                     <p className="font-bold text-white text-[11px] truncate max-w-[130px]">
                                       {t.holderName}
                                     </p>
-                                    <p className="font-mono text-[10px] text-[#ffb5d7]">
+                                    <p className="font-mono text-[10px] text-[#dde2ea]">
                                       Cod: <strong>{t.shortCode}</strong>
                                     </p>
                                   </div>
@@ -1252,7 +1252,7 @@ export default function AdminClientsSection({
                             target="_blank"
                             className="px-3 py-1.5 rounded-lg bg-[#242424] hover:bg-[#303030] text-white text-xs font-medium flex items-center gap-1.5 transition-colors"
                           >
-                            <ExternalLink className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                            <ExternalLink className="w-3.5 h-3.5 text-[#dde2ea]" />
                             <span>Ver Comprobante / Web</span>
                           </Link>
 
@@ -1273,7 +1273,7 @@ export default function AdminClientsSection({
                               }}
                               className="px-3 py-1.5 rounded-lg bg-[#242424] hover:bg-[#303030] text-white text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                             >
-                              <Mail className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                              <Mail className="w-3.5 h-3.5 text-[#dde2ea]" />
                               <span>Reenviar Email</span>
                             </button>
                           )}

@@ -88,7 +88,7 @@ export default function MyOrderTicketsPage() {
   if (loading && !order) {
     return (
       <div className="container py-24 text-center space-y-5">
-        <Loader2 className="w-10 h-10 text-[#ffb5d7] mx-auto animate-spin" />
+        <Loader2 className="w-10 h-10 text-[#dde2ea] mx-auto animate-spin" />
         <h1 className="text-2xl font-normal text-white">
           Buscando tu reserva #{rawCode}...
         </h1>
@@ -99,7 +99,7 @@ export default function MyOrderTicketsPage() {
   if (!order) {
     return (
       <div className="container py-24 text-center space-y-5">
-        <AlertCircle className="w-10 h-10 text-[#ffb5d7] mx-auto" />
+        <AlertCircle className="w-10 h-10 text-[#dde2ea] mx-auto" />
         <h1 className="text-3xl font-normal text-white">
           No encontramos la orden &ldquo;{rawCode}&rdquo;
         </h1>
@@ -167,16 +167,16 @@ export default function MyOrderTicketsPage() {
         </div>
 
         {/* Resumen de la Orden */}
-        <div className="rounded-lg bg-[#1c1c1c] p-6 sm:p-8 space-y-6">
+        <div className="rounded-lg bg-[#131519] border border-white/10 p-6 sm:p-8 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="px-3 py-1 rounded-sm bg-[#353535] font-mono text-sm text-white">
+                <span className="px-3 py-1 rounded-sm bg-[#22262e] font-mono text-sm text-white">
                   {order.orderCode}
                 </span>
                 {order.status === "APROBADA" ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[#AF2C75] text-white text-xs font-medium">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[#2b303a] border border-white/25 text-white text-xs font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#dde2ea]" />
                     Autorizada · {tickets.length} Tickets QR Emitidos
                   </span>
                 ) : order.status === "RECHAZADA" ? (
@@ -185,12 +185,12 @@ export default function MyOrderTicketsPage() {
                     Pago rechazado o vencido
                   </span>
                 ) : order.issueType === "MERCADOPAGO_WEB" ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[#353535] text-sky-300 text-xs font-medium">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[#22262e] text-sky-300 text-xs font-medium">
                     <Clock className="w-3.5 h-3.5" />
                     Pendiente de acreditación de Mercado Pago
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[#353535] text-[#ffb5d7] text-xs font-medium">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[#22262e] text-[#dde2ea] text-xs font-medium">
                     <Clock className="w-3.5 h-3.5" />
                     Pendiente de verificación de transferencia
                   </span>
@@ -200,12 +200,12 @@ export default function MyOrderTicketsPage() {
               <h2 className="text-2xl md:text-3xl font-normal text-white">
                 {order.eventTitle}
               </h2>
-              <p className="text-sm text-[#8a8a8a]">
+              <p className="text-sm text-[#8e95a0]">
                 Titular: <strong className="text-white">{order.buyerName}</strong>
                 {order.buyerDni ? ` (DNI ${order.buyerDni})` : ""} ·{" "}
                 {order.quantity}x {order.tierName} ({totalQRs} QR
                 {totalQRs > 1 ? "s" : ""}) · Total:{" "}
-                <strong className="text-[#ffb5d7]">
+                <strong className="text-[#dde2ea]">
                   {formatARS(order.totalAmount)}
                 </strong>
               </p>
@@ -258,9 +258,9 @@ export default function MyOrderTicketsPage() {
           )}
 
           {order.status === "PENDIENTE" && order.issueType !== "MERCADOPAGO_WEB" && (
-            <div className="p-5 rounded-md bg-[#121212] border border-[#353535]">
+            <div className="p-5 rounded-md bg-[#090a0c] border border-[#2c313a]">
               <div className="space-y-1">
-                <p className="text-sm font-medium text-[#ffb5d7]">
+                <p className="text-sm font-medium text-[#dde2ea]">
                   Transferencia en revisión por el Organizador
                 </p>
                 <p className="text-xs text-[#8a8a8a]">

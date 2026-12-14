@@ -163,7 +163,7 @@ export const INITIAL_ADMIN_USERS: AdminUser[] = [
     id: "usr-superadmin-1",
     username: "superadmin",
     password: "",
-    fullName: "Superadministrador MASTREINTA",
+    fullName: "Superadministrador CLAP CLUB",
     role: "SUPERADMIN",
     assignedEventIds: [],
     active: true,
@@ -203,7 +203,7 @@ export const INITIAL_ADMIN_USERS: AdminUser[] = [
     id: "usr-rrpp-1",
     username: "rrpp1",
     password: "",
-    fullName: "RRPP 1 · Promoción MASTREINTA",
+    fullName: "RRPP 1 · Promoción CLAP CLUB",
     role: "RRPP",
     assignedEventIds: ["evt-halloween-3110"],
     active: true,
@@ -246,16 +246,16 @@ function cleanLegacyStorage() {
 
 export const INITIAL_SETTINGS: BankSettings = {
   bankName: "Banco Galicia / Mercado Pago",
-  accountHolder: "MAS30 PRODUCCIONES",
+  accountHolder: "CLAP CLUB PRODUCCIONES",
   cbu: "0070099920000018493022",
-  alias: "MAS30.EVENTOS.PRO",
+  alias: "CLAPCLUB.EVENTOS.PRO",
   cuit: "30-71849201-9",
   whatsappSupport: "+5491155553030",
-  instagramHandle: "@mas30.eventos",
+  instagramHandle: "@clapclub.eventos",
   adminPin: "3030",
-  shareTitle: "MAS30 | Eventos",
+  shareTitle: "CLAP CLUB | Dinner & Show",
   shareDescription:
-    "Eventos oficiales de MAS30. La fiesta más linda para mayores de 30 años. Entradas con acceso QR individual.",
+    "Eventos oficiales de CLAP CLUB · Dinner & Show. Entradas con acceso QR individual.",
   shareImageUrl: "",
 };
 
@@ -263,7 +263,7 @@ export function createDefaultVenueMap(): VenueMapConfig {
   return {
     enabled: true,
     sectors: [
-      { id: "sec-dj", name: "CABINA DJ / ESCENARIO", x: 50, y: 12, color: "#AF2C75" },
+      { id: "sec-dj", name: "CABINA DJ / ESCENARIO", x: 50, y: 12, color: "#9aa3b2" },
       { id: "sec-pista", name: "PISTA CENTRAL", x: 50, y: 48, color: "#3b82f6" },
       { id: "sec-vip", name: "SECTOR VIP EXCLUSIVO", x: 82, y: 48, color: "#eab308" },
       { id: "sec-livings", name: "LIVINGS & LOUNGE", x: 18, y: 48, color: "#10b981" },
@@ -280,8 +280,8 @@ export function createDefaultVenueMap(): VenueMapConfig {
           { x: 70, y: 15 },
           { x: 30, y: 15 },
         ],
-        color: "#AF2C75",
-        fillColor: "rgba(175, 44, 117, 0.25)",
+        color: "#9aa3b2",
+        fillColor: "rgba(203, 213, 225, 0.22)",
         closed: true,
       },
     ],
@@ -389,30 +389,30 @@ export const INITIAL_EVENTS: EventItem[] = [
       "https://www.google.com/maps?q=PROXIMAMENTE...%20secret%20location%20Florencio%20Varela&output=embed",
     flyerUrl:
       "https://hpbwcewuekxfqlofwpzu.supabase.co/storage/v1/object/public/mas30-cloud-db/flyers/flyer-1792509006051.jpg",
-    flyerGradient: "#ea580c",
+    flyerGradient: "#181b20",
     badge: "Sábado 31/10",
     featured: true,
     ageRestriction:
       "Evento exclusivo para mayores de 18 años. Ingreso con DNI físico y Qr de entrada",
     dressCode: "Disfraz Opcional / Look Dark & Halloween Chic",
     description:
-      "Disfraces, pizza free y mucho modo MASTREINTA!!! Tenés que vivir esta experiencia... ",
-    headerLabel: "MAS30",
+      "Disfraces, pizza free y mucho modo CLAP CLUB!!! Tenés que vivir esta experiencia... ",
+    headerLabel: "CLAP CLUB",
     ticketInfoText: "Solo venta anticipada. No se venderán entradas en puerta. ",
     checkoutNote:
       "Pago por transferencia · El administrador autoriza y emite 1 QR por entrada",
     whatsappMessage:
-      "¡Hola MAS30! Quiero hacer una consulta / comprar entradas para el evento *{evento}* ({fecha}).",
+      "¡Hola CLAP CLUB! Quiero hacer una consulta / comprar entradas para el evento *{evento}* ({fecha}).",
     whatsappLabel: "Whatsapp",
     instagramLabel: "Instagram Oficial",
     tiktokLabel: "Red Social / Video",
     highlights: [
-      "Exclusivo para mayores de 30 años",
+      "Exclusivo CLAP CLUB · Dinner & Show",
       "Ingreso ágil con código QR individual en puerta",
       "Coctelería de autor y sector VIP",
     ],
     lineup: [
-      "DJ Residente MAS30 (Hits 90s & 2000s)",
+      "DJ Residente CLAP CLUB (Hits 90s & 2000s)",
       "Halloween Special Show & Visuales",
       "Bloque Cachengue & Fiesta toda la noche",
     ],
@@ -426,7 +426,7 @@ export const INITIAL_EVENTS: EventItem[] = [
         stock: 400,
         sold: 7,
         includes: [
-          "Acceso General +30",
+          "Acceso General CLAP CLUB",
           "Participación en premios Halloween",
           "Código QR Individual de Puerta",
         ],
@@ -436,7 +436,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     status: "ACTIVO",
     hidden: false,
     organizerWhatsapp: "+54 9 11 3560-0764",
-    instagramUrl: "https://www.instagram.com/mastreinta.eventos/",
+    instagramUrl: "https://www.instagram.com/clapclub.eventos/",
     paymentAccountId: "acc-emanuel-produccion",
     platformFeePercent: 0,
     createdByUsername: "superadmin",
@@ -1003,7 +1003,7 @@ export async function createTransferOrder(input: {
   )
     .join("")
     .toUpperCase();
-  const orderCode = `MAS30-${randomHex}`;
+  const orderCode = `CLAP-${randomHex}`;
 
   const normalizedAttendees: OrderAttendeeInput[] = Array.from(
     { length: totalQrCount },
@@ -1111,7 +1111,7 @@ export async function approveOrderAndGenerateQRs(
 
   const currentAdmin = operator || getCurrentAdminSession() || {
     username: "admin",
-    fullName: "Administrador General MAS30",
+    fullName: "Administrador General CLAP CLUB",
   };
 
   const approvedOrder: OrderItem = {
@@ -1170,7 +1170,7 @@ export async function approveOrderAndGenerateQRs(
         code4 = generateRandomHexToken(4);
       }
       usedCodes.add(code4);
-      const qrCode = `MAS30|TKT|${code4}|${target.orderCode}|${ticketNumber}`;
+      const qrCode = `CLAP|TKT|${code4}|${target.orderCode}|${ticketNumber}`;
       const shortCode = code4;
       const attendee = target.attendees?.[idx] || {
         name:
@@ -1280,7 +1280,7 @@ export async function createManualAdminAccess(
 
   const currentAdmin = operator || getCurrentAdminSession() || {
     username: "admin",
-    fullName: "Administrador General MAS30",
+    fullName: "Administrador General CLAP CLUB",
   };
 
   const qrCountPerUnit = Math.max(1, Number(tier.qrCount) || 1);
@@ -1299,7 +1299,7 @@ export async function createManualAdminAccess(
     quantity: input.quantity,
     buyerName: input.holderName,
     buyerDni: input.holderDni,
-    buyerEmail: input.buyerEmail?.trim() || (input.isCourtesy ? "cortesia@mas30.com" : "manual@mas30.com"),
+    buyerEmail: input.buyerEmail?.trim() || (input.isCourtesy ? "cortesia@clapclub.com" : "manual@clapclub.com"),
     buyerPhone: input.buyerPhone,
     transferSender: input.isCourtesy
       ? `CORTESÍA (${currentAdmin.fullName})`
@@ -1606,7 +1606,7 @@ export interface ScanValidationResult {
 
 export async function validateAndScanQR(
   rawInput: string,
-  operatorName = "Puerta Principal MAS30",
+  operatorName = "Puerta Principal CLAP CLUB",
   doorName = "Puerta Principal",
   operatorUsername?: string
 ): Promise<ScanValidationResult> {
@@ -1667,6 +1667,7 @@ export async function validateAndScanQR(
       idUpper === clean ||
       orderUpper === clean ||
       `MAS30-${clean}` === orderUpper ||
+      `CLAP-${clean}` === orderUpper ||
       (clean.length >= 4 && qrParts.includes(clean)) ||
       (qrUpper.length > 0 && clean.includes(qrUpper)) ||
       (shortUpper.length >= 4 && clean.includes(shortUpper))
@@ -1736,7 +1737,7 @@ export async function validateAndScanQR(
 export async function updateTicketStatus(
   ticketId: string,
   newStatus: "VALIDO" | "USADO" | "BLOQUEADO" | "ANULADO",
-  operatorName = "Administración MAS30",
+  operatorName = "Administración CLAP CLUB",
   doorName = "Panel Admin",
   operatorUsername?: string
 ): Promise<void> {

@@ -372,7 +372,7 @@ export async function createPreference(input: MpPreferenceInput) {
       failure: `${backBase}&res=failure`,
     },
     binary_mode: true, // aprobado o rechazado, sin estados intermedios
-    statement_descriptor: "MAS30",
+    statement_descriptor: "CLAP CLUB",
     expires: true,
     expiration_date_to: input.expiresAt,
   };
@@ -500,7 +500,7 @@ export function uniqueOrderCode(orders: OrderItem[]): string {
   let code = "";
   do {
     // 8 caracteres hexadecimales (~4.300 millones de combinaciones) en lugar de 4 dígitos
-    code = `MAS30-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+    code = `CLAP-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
   } while (used.has(code));
   return code;
 }
@@ -649,7 +649,7 @@ export async function fulfillPaidOrder(
       };
       return {
         id: `tkt-${target.id}-${n}`,
-        qrCode: `MAS30|TKT|${code}|${target.orderCode}|${n}`,
+        qrCode: `CLAP|TKT|${code}|${target.orderCode}|${n}`,
         shortCode: code,
         orderId: target.id,
         orderCode: target.orderCode,

@@ -48,12 +48,12 @@ interface VenueMapEditorProps {
 }
 
 const SECTOR_COLOR_OPTIONS = [
-  { label: "Magenta MAS30", value: "#AF2C75" },
+  { label: "Plata CLAP CLUB", value: "#9aa3b2" },
   { label: "Dorado VIP", value: "#eab308" },
   { label: "Azul Pista", value: "#3b82f6" },
   { label: "Verde Esmeralda", value: "#10b981" },
   { label: "Púrpura Neón", value: "#8b5cf6" },
-  { label: "Rosa Glow", value: "#ffb5d7" },
+  { label: "Platino Glow", value: "#dde2ea" },
   { label: "Cian Eléctrico", value: "#06b6d4" },
   { label: "Naranja Fuego", value: "#f97316" },
 ];
@@ -93,7 +93,7 @@ export default function VenueMapEditor({
   const [isDrawingPolygon, setIsDrawingPolygon] = useState<boolean>(false);
   const [drawingPoints, setDrawingPoints] = useState<VenuePoint[]>([]);
   const [drawingName, setDrawingName] = useState<string>("ESCENARIO PRINCIPAL");
-  const [drawingColor, setDrawingColor] = useState<string>("#AF2C75");
+  const [drawingColor, setDrawingColor] = useState<string>("#9aa3b2");
 
   // Estado de arrastre en el canvas
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -409,7 +409,7 @@ export default function VenueMapEditor({
       x: 50,
       y: 50,
       rotation: 0,
-      color: "#ffb5d7",
+      color: "#dde2ea",
     };
     const updatedSectors = [...sectors, newSec];
     setSectors(updatedSectors);
@@ -429,8 +429,8 @@ export default function VenueMapEditor({
         { x: 72, y: 16 },
         { x: 28, y: 16 },
       ],
-      color: "#AF2C75",
-      fillColor: "rgba(175, 44, 117, 0.28)",
+      color: "#9aa3b2",
+      fillColor: "rgba(203, 213, 225, 0.22)",
       closed: true,
     };
     const updated = [...polygons, newPoly];
@@ -622,13 +622,13 @@ export default function VenueMapEditor({
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="p-2 rounded-lg bg-[#AF2C75]/20 text-[#ffb5d7]">
+              <span className="p-2 rounded-lg bg-white/10 text-[#dde2ea]">
                 <MapPin className="w-5 h-5" />
               </span>
               <div>
                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
                   Plano del Lugar, Escenarios & Mesas Reservables
-                  <span className="text-[11px] font-normal px-2 py-0.5 rounded-full bg-[#AF2C75]/20 text-[#ffb5d7] border border-[#AF2C75]/40 font-mono">
+                  <span className="text-[11px] font-normal px-2 py-0.5 rounded-full bg-white/10 text-[#dde2ea] border border-white/25 font-mono">
                     {spots.length} mesas · {polygons.length} escenarios/zonas
                   </span>
                 </h3>
@@ -649,7 +649,7 @@ export default function VenueMapEditor({
                   setEnabled(val);
                   onSaveMap({ enabled: val, sectors, spots, polygons });
                 }}
-                className="w-4 h-4 rounded accent-[#AF2C75]"
+                className="w-4 h-4 rounded accent-[#dde2ea]"
               />
               <span>Habilitar Mapa en Web Pública</span>
             </label>
@@ -713,10 +713,10 @@ export default function VenueMapEditor({
             </span>
           </div>
           <div className="col-span-2 sm:col-span-1 bg-[#121212] p-3 rounded-lg border border-[#262626]">
-            <span className="text-[11px] uppercase tracking-wider text-[#ffb5d7] block">
+            <span className="text-[11px] uppercase tracking-wider text-[#dde2ea] block">
               Recaudación Potencial
             </span>
-            <span className="text-lg font-bold font-mono text-[#ffb5d7]">
+            <span className="text-lg font-bold font-mono text-[#dde2ea]">
               {formatARS(potentialRevenue)}
             </span>
           </div>
@@ -728,7 +728,7 @@ export default function VenueMapEditor({
         <button
           type="button"
           onClick={handleAddMesaPreset}
-          className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold bg-[#222222] hover:bg-[#2c2c2c] text-white border border-[#353535] transition-all cursor-pointer hover:border-[#ffb5d7]/50"
+          className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold bg-[#222222] hover:bg-[#2c2c2c] text-white border border-[#353535] transition-all cursor-pointer hover:border-[#dde2ea]/50"
         >
           <Circle className="w-3.5 h-3.5 text-blue-400" />
           <span>+ Mesa (8 personas · $50.000)</span>
@@ -737,7 +737,7 @@ export default function VenueMapEditor({
         <button
           type="button"
           onClick={handleAddLivingPreset}
-          className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold bg-[#222222] hover:bg-[#2c2c2c] text-white border border-[#353535] transition-all cursor-pointer hover:border-[#ffb5d7]/50"
+          className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold bg-[#222222] hover:bg-[#2c2c2c] text-white border border-[#353535] transition-all cursor-pointer hover:border-[#dde2ea]/50"
         >
           <Square className="w-3.5 h-3.5 text-emerald-400" />
           <span>+ Living VIP (10 personas · $100.000)</span>
@@ -755,9 +755,9 @@ export default function VenueMapEditor({
         <button
           type="button"
           onClick={handleAddSectorLabel}
-          className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold bg-[#222222] hover:bg-[#2c2c2c] text-white border border-[#353535] transition-all cursor-pointer hover:border-[#ffb5d7]"
+          className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold bg-[#222222] hover:bg-[#2c2c2c] text-white border border-[#353535] transition-all cursor-pointer hover:border-[#dde2ea]"
         >
-          <Tag className="w-3.5 h-3.5 text-[#ffb5d7]" />
+          <Tag className="w-3.5 h-3.5 text-[#dde2ea]" />
           <span>+ Etiqueta de Sector</span>
         </button>
 
@@ -767,9 +767,9 @@ export default function VenueMapEditor({
         <button
           type="button"
           onClick={handleAddStagePreset}
-          className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-bold bg-[#291322] hover:bg-[#3d1832] text-[#ffb5d7] border border-[#AF2C75]/60 transition-all cursor-pointer"
+          className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-bold bg-[#1a1d24] hover:bg-[#232730] text-[#dde2ea] border border-white/25 transition-all cursor-pointer"
         >
-          <Pentagon className="w-3.5 h-3.5 text-[#AF2C75]" />
+          <Pentagon className="w-3.5 h-3.5 text-[#dde2ea]" />
           <span>+ Escenario Poligonal</span>
         </button>
 
@@ -788,7 +788,7 @@ export default function VenueMapEditor({
           className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
             isDrawingPolygon
               ? "bg-rose-950 text-rose-300 border border-rose-600 animate-pulse"
-              : "bg-gradient-to-r from-[#AF2C75] to-[#8b5cf6] text-white hover:brightness-110 shadow-lg"
+              : "bg-gradient-to-r from-[#2c313b] to-[#4b5563] text-white border border-white/20 hover:brightness-110 shadow-lg"
           }`}
         >
           <PenTool className="w-3.5 h-3.5" />
@@ -798,15 +798,15 @@ export default function VenueMapEditor({
 
       {/* BANNER INFORMATIVO EN MODO DIBUJO ACTIVO */}
       {isDrawingPolygon && (
-        <div className="rounded-xl bg-gradient-to-r from-[#291322] to-[#1a1528] border-2 border-[#AF2C75] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xl animate-in fade-in duration-200">
+        <div className="rounded-xl bg-gradient-to-r from-[#1a1d24] to-[#131519] border-2 border-[#9aa3b2] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xl animate-in fade-in duration-200">
           <div className="flex items-center gap-3">
-            <span className="p-2 rounded-lg bg-[#AF2C75] text-white">
+            <span className="p-2 rounded-lg bg-[#2b303a] border border-white/20 text-white">
               <PenTool className="w-5 h-5 animate-bounce" />
             </span>
             <div>
               <h4 className="text-sm font-bold text-white flex items-center gap-2">
                 Modo Dibujo por Puntos Activo
-                <span className="text-xs px-2 py-0.5 rounded-full bg-[#AF2C75] text-white font-mono">
+                <span className="text-xs px-2 py-0.5 rounded-full bg-[#2b303a] border border-white/20 text-white font-mono">
                   {drawingPoints.length} puntos marcados
                 </span>
               </h4>
@@ -822,7 +822,7 @@ export default function VenueMapEditor({
               value={drawingName}
               onChange={(e) => setDrawingName(e.target.value)}
               placeholder="Nombre (ej: ESCENARIO PRINCIPAL)"
-              className="bg-[#121212] border border-[#353535] rounded-lg px-2.5 py-1.5 text-xs text-white w-48 focus:outline-none focus:border-[#ffb5d7]"
+              className="bg-[#121212] border border-[#353535] rounded-lg px-2.5 py-1.5 text-xs text-white w-48 focus:outline-none focus:border-[#dde2ea]"
             />
             {drawingPoints.length > 0 && (
               <button
@@ -857,7 +857,7 @@ export default function VenueMapEditor({
         >
           <div className="flex items-center justify-between text-xs text-[#8a8a8a] px-1">
             <span className="flex items-center gap-1.5">
-              <Move className="w-3.5 h-3.5 text-[#ffb5d7]" />
+              <Move className="w-3.5 h-3.5 text-[#dde2ea]" />
               Arrastra mesas o sectores para posicionarlos. Haz clic sobre un elemento o escenario para editar su tamaño, rotación y puntos.
             </span>
             <span className="hidden sm:inline font-mono">
@@ -873,12 +873,12 @@ export default function VenueMapEditor({
             onMouseLeave={handleCanvasMouseUp}
             className={`relative w-full aspect-[16/10] sm:aspect-[16/9] bg-[#0f0f0f] border-2 rounded-2xl overflow-hidden shadow-2xl select-none ${
               isDrawingPolygon
-                ? "cursor-crosshair border-[#AF2C75] ring-2 ring-[#AF2C75]/40"
+                ? "cursor-crosshair border-[#dde2ea] ring-2 ring-[#dde2ea]/40"
                 : "border-[#2b2b2b]"
             }`}
             style={{
               backgroundImage: `
-                radial-gradient(circle at 50% 15%, rgba(175, 44, 117, 0.22) 0%, transparent 60%),
+                radial-gradient(circle at 50% 15%, rgba(203, 213, 225, 0.16) 0%, transparent 60%),
                 radial-gradient(circle at 85% 50%, rgba(234, 179, 8, 0.15) 0%, transparent 50%),
                 radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.12) 0%, transparent 50%),
                 linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
@@ -903,7 +903,7 @@ export default function VenueMapEditor({
             >
               <defs>
                 <filter id="glow-pink" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="0" dy="0" stdDeviation="1.5" floodColor="#ffb5d7" floodOpacity="0.8" />
+                  <feDropShadow dx="0" dy="0" stdDeviation="1.5" floodColor="#dde2ea" floodOpacity="0.8" />
                 </filter>
                 <filter id="glow-selected" x="-20%" y="-20%" width="140%" height="140%">
                   <feDropShadow dx="0" dy="0" stdDeviation="2" floodColor="#ffffff" floodOpacity="0.9" />
@@ -913,7 +913,7 @@ export default function VenueMapEditor({
               {/* Polígonos guardados */}
               {polygons.map((poly) => {
                 const isSelected = selectedPolygonId === poly.id;
-                const strokeColor = poly.color || "#AF2C75";
+                const strokeColor = poly.color || "#9aa3b2";
                 const fillColor = poly.fillColor || `${strokeColor}33`;
                 const center = getPolygonCenter(poly.points);
 
@@ -1004,7 +1004,7 @@ export default function VenueMapEditor({
                       });
                     }}
                     title={`Vértice #${idx + 1} (arrastrar para moldear)`}
-                    className="absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-white border-2 border-[#AF2C75] flex items-center justify-center text-[9px] font-black text-[#AF2C75] shadow-2xl cursor-move z-30 hover:scale-125 transition-transform"
+                    className="absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-white border-2 border-[#2b303a] flex items-center justify-center text-[9px] font-black text-[#2b303a] shadow-2xl cursor-move z-30 hover:scale-125 transition-transform"
                     style={{ left: `${pt.x}%`, top: `${pt.y}%` }}
                   >
                     {idx + 1}
@@ -1035,9 +1035,9 @@ export default function VenueMapEditor({
                     left: `${sec.x}%`,
                     top: `${sec.y}%`,
                     transform: `translate(-50%, -50%) rotate(${rot}deg)`,
-                    backgroundColor: `${sec.color || "#ffb5d7"}22`,
-                    border: `1.5px dashed ${sec.color || "#ffb5d7"}`,
-                    color: sec.color || "#ffb5d7",
+                    backgroundColor: `${sec.color || "#dde2ea"}22`,
+                    border: `1.5px dashed ${sec.color || "#dde2ea"}`,
+                    color: sec.color || "#dde2ea",
                   }}
                 >
                   {sec.name}
@@ -1090,7 +1090,7 @@ export default function VenueMapEditor({
                     isRect ? "rounded-xl border-2 p-1.5" : "rounded-full border-2 p-1"
                   } ${statusBg} ${
                     isSelected
-                      ? "ring-4 ring-[#ffb5d7] shadow-2xl z-30"
+                      ? "ring-4 ring-[#dde2ea] shadow-2xl z-30"
                       : "hover:brightness-110"
                   }`}
                   style={{
@@ -1134,7 +1134,7 @@ export default function VenueMapEditor({
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-[#2a2a2a] pb-3">
                   <div className="flex items-center gap-2">
-                    <Edit2 className="w-4 h-4 text-[#ffb5d7]" />
+                    <Edit2 className="w-4 h-4 text-[#dde2ea]" />
                     <h4 className="text-sm font-bold text-white">
                       Editar Lugar / Mesa
                     </h4>
@@ -1160,14 +1160,14 @@ export default function VenueMapEditor({
                         setSpotForm({ ...spotForm, name: e.target.value })
                       }
                       placeholder="Ej: Mesa 5, Living VIP 1, Sector Gold"
-                      className="w-full bg-[#121212] border border-[#353535] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#ffb5d7]"
+                      className="w-full bg-[#121212] border border-[#353535] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#dde2ea]"
                     />
                   </div>
 
                   {/* SECCIÓN NUEVA: TAMAÑO Y DIMENSIONES */}
                   <div className="p-3 rounded-lg bg-[#121212] border border-[#2e2e2e] space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-[11px] font-bold text-[#ffb5d7] uppercase tracking-wider flex items-center gap-1.5">
+                      <label className="text-[11px] font-bold text-[#dde2ea] uppercase tracking-wider flex items-center gap-1.5">
                         <Maximize2 className="w-3.5 h-3.5" />
                         <span>Tamaño de la Mesa / Lugar (px)</span>
                       </label>
@@ -1200,7 +1200,7 @@ export default function VenueMapEditor({
                                 spotForm.shape === "circle" ? newW : spotForm.height,
                             });
                           }}
-                          className="w-full accent-[#ffb5d7] cursor-pointer"
+                          className="w-full accent-[#dde2ea] cursor-pointer"
                         />
                       </div>
 
@@ -1225,7 +1225,7 @@ export default function VenueMapEditor({
                                 spotForm.shape === "circle" ? newH : spotForm.width,
                             });
                           }}
-                          className="w-full accent-[#ffb5d7] cursor-pointer"
+                          className="w-full accent-[#dde2ea] cursor-pointer"
                         />
                       </div>
                     </div>
@@ -1260,7 +1260,7 @@ export default function VenueMapEditor({
                   {/* SECCIÓN NUEVA: ROTACIÓN DEL ELEMENTO */}
                   <div className="p-3 rounded-lg bg-[#121212] border border-[#2e2e2e] space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-[11px] font-bold text-[#ffb5d7] uppercase tracking-wider flex items-center gap-1.5">
+                      <label className="text-[11px] font-bold text-[#dde2ea] uppercase tracking-wider flex items-center gap-1.5">
                         <Compass className="w-3.5 h-3.5" />
                         <span>Rotación del Elemento</span>
                       </label>
@@ -1281,7 +1281,7 @@ export default function VenueMapEditor({
                           rotation: parseInt(e.target.value) || 0,
                         })
                       }
-                      className="w-full accent-[#ffb5d7] cursor-pointer"
+                      className="w-full accent-[#dde2ea] cursor-pointer"
                     />
 
                     {/* Botones de giro rápido */}
@@ -1326,7 +1326,7 @@ export default function VenueMapEditor({
                             type: e.target.value as VenueSpotType,
                           })
                         }
-                        className="w-full bg-[#121212] border border-[#353535] rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#ffb5d7]"
+                        className="w-full bg-[#121212] border border-[#353535] rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#dde2ea]"
                       >
                         <option value="MESA">Mesa</option>
                         <option value="LIVING">Living</option>
@@ -1348,7 +1348,7 @@ export default function VenueMapEditor({
                             shape: e.target.value as "circle" | "rect",
                           })
                         }
-                        className="w-full bg-[#121212] border border-[#353535] rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#ffb5d7]"
+                        className="w-full bg-[#121212] border border-[#353535] rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#dde2ea]"
                       >
                         <option value="circle">Circular</option>
                         <option value="rect">Rectangular</option>
@@ -1367,14 +1367,14 @@ export default function VenueMapEditor({
                         setSpotForm({ ...spotForm, sectorName: e.target.value })
                       }
                       placeholder="Ej: PISTA CENTRAL, SECTOR VIP"
-                      className="w-full bg-[#121212] border border-[#353535] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#ffb5d7]"
+                      className="w-full bg-[#121212] border border-[#353535] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#dde2ea]"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="text-[11px] font-semibold text-[#8a8a8a] uppercase tracking-wider block mb-1 flex items-center gap-1">
-                        <Users className="w-3 h-3 text-[#ffb5d7]" />
+                        <Users className="w-3 h-3 text-[#dde2ea]" />
                         <span>Accesos (QRs)</span>
                       </label>
                       <input
@@ -1387,13 +1387,13 @@ export default function VenueMapEditor({
                             capacity: Math.max(1, parseInt(e.target.value) || 1),
                           })
                         }
-                        className="w-full bg-[#121212] border border-[#353535] rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-[#ffb5d7]"
+                        className="w-full bg-[#121212] border border-[#353535] rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-[#dde2ea]"
                       />
                     </div>
 
                     <div>
                       <label className="text-[11px] font-semibold text-[#8a8a8a] uppercase tracking-wider block mb-1 flex items-center gap-1">
-                        <DollarSign className="w-3 h-3 text-[#ffb5d7]" />
+                        <DollarSign className="w-3 h-3 text-[#dde2ea]" />
                         <span>Precio Total ($)</span>
                       </label>
                       <input
@@ -1407,14 +1407,14 @@ export default function VenueMapEditor({
                             price: Math.max(0, parseInt(e.target.value) || 0),
                           })
                         }
-                        className="w-full bg-[#121212] border border-[#353535] rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-[#ffb5d7]"
+                        className="w-full bg-[#121212] border border-[#353535] rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-[#dde2ea]"
                       />
                     </div>
                   </div>
 
                   <div>
                     <label className="text-[11px] font-semibold text-[#8a8a8a] uppercase tracking-wider block mb-1 flex items-center gap-1">
-                      <Gift className="w-3 h-3 text-[#ffb5d7]" />
+                      <Gift className="w-3 h-3 text-[#dde2ea]" />
                       <span>Beneficios Adicionales (Perks)</span>
                     </label>
                     <textarea
@@ -1424,7 +1424,7 @@ export default function VenueMapEditor({
                         setSpotForm({ ...spotForm, perks: e.target.value })
                       }
                       placeholder="Ej: 10 espumantes Baron B + camarero exclusivo + acceso VIP sin fila"
-                      className="w-full bg-[#121212] border border-[#353535] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#ffb5d7]"
+                      className="w-full bg-[#121212] border border-[#353535] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#dde2ea]"
                     />
                   </div>
 
@@ -1487,7 +1487,7 @@ export default function VenueMapEditor({
                       className="py-2 px-3 rounded-lg text-xs font-bold bg-[#262626] hover:bg-[#333] border border-[#444] text-white flex items-center gap-1.5 transition-colors cursor-pointer"
                       title="Copiar mesa (duplica precio, accesos y dimensiones)"
                     >
-                      <Copy className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                      <Copy className="w-3.5 h-3.5 text-[#dde2ea]" />
                       <span>Copiar</span>
                     </button>
                     <button
@@ -1508,7 +1508,7 @@ export default function VenueMapEditor({
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-[#2a2a2a] pb-3">
                   <div className="flex items-center gap-2">
-                    <Pentagon className="w-4 h-4 text-[#ffb5d7]" />
+                    <Pentagon className="w-4 h-4 text-[#dde2ea]" />
                     <h4 className="text-sm font-bold text-white">
                       Editar Elemento / Escenario
                     </h4>
@@ -1534,13 +1534,13 @@ export default function VenueMapEditor({
                         setPolygonForm({ ...polygonForm, name: e.target.value })
                       }
                       placeholder="Ej: ESCENARIO PRINCIPAL, CABINA DJ"
-                      className="w-full bg-[#121212] border border-[#353535] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#ffb5d7]"
+                      className="w-full bg-[#121212] border border-[#353535] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#dde2ea]"
                     />
                   </div>
 
                   <div className="p-3 rounded-lg bg-[#121212] border border-[#2e2e2e] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-[#ffb5d7] uppercase tracking-wider">
+                      <span className="text-[11px] font-bold text-[#dde2ea] uppercase tracking-wider">
                         Vértices del Polígono ({polygonForm.points.length} puntos)
                       </span>
                       <span className="text-[10px] text-white/50">
@@ -1553,7 +1553,7 @@ export default function VenueMapEditor({
                           key={`form-pt-${idx}`}
                           className="flex items-center justify-between gap-2 p-1.5 rounded bg-[#1c1c1c] border border-[#2e2e2e] text-xs font-mono"
                         >
-                          <span className="text-[#ffb5d7] font-bold">
+                          <span className="text-[#dde2ea] font-bold">
                             #{idx + 1}:
                           </span>
                           <span className="text-white/80">
@@ -1621,7 +1621,7 @@ export default function VenueMapEditor({
                       className="py-2 px-3 rounded-lg text-xs font-bold bg-[#262626] hover:bg-[#333] border border-[#444] text-white flex items-center gap-1.5 transition-colors cursor-pointer"
                       title="Copiar elemento"
                     >
-                      <Copy className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                      <Copy className="w-3.5 h-3.5 text-[#dde2ea]" />
                       <span>Copiar</span>
                     </button>
                     <button
@@ -1642,7 +1642,7 @@ export default function VenueMapEditor({
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-[#2a2a2a] pb-3">
                   <div className="flex items-center gap-2">
-                    <Tag className="w-4 h-4 text-[#ffb5d7]" />
+                    <Tag className="w-4 h-4 text-[#dde2ea]" />
                     <h4 className="text-sm font-bold text-white">
                       Editar Etiqueta de Sector
                     </h4>
@@ -1668,14 +1668,14 @@ export default function VenueMapEditor({
                         setSectorForm({ ...sectorForm, name: e.target.value })
                       }
                       placeholder="Ej: PISTA CENTRAL, SECTOR VIP"
-                      className="w-full bg-[#121212] border border-[#353535] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#ffb5d7]"
+                      className="w-full bg-[#121212] border border-[#353535] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#dde2ea]"
                     />
                   </div>
 
                   {/* ROTACIÓN DE LA ETIQUETA */}
                   <div className="p-3 rounded-lg bg-[#121212] border border-[#2e2e2e] space-y-2">
                     <div className="flex items-center justify-between">
-                      <label className="text-[11px] font-bold text-[#ffb5d7] uppercase tracking-wider flex items-center gap-1.5">
+                      <label className="text-[11px] font-bold text-[#dde2ea] uppercase tracking-wider flex items-center gap-1.5">
                         <RotateCw className="w-3.5 h-3.5" />
                         <span>Rotación de la Etiqueta</span>
                       </label>
@@ -1696,7 +1696,7 @@ export default function VenueMapEditor({
                           rotation: parseInt(e.target.value) || 0,
                         })
                       }
-                      className="w-full accent-[#ffb5d7] cursor-pointer"
+                      className="w-full accent-[#dde2ea] cursor-pointer"
                     />
 
                     <div className="grid grid-cols-4 gap-1">
@@ -1768,7 +1768,7 @@ export default function VenueMapEditor({
                       className="py-2 px-3 rounded-lg text-xs font-bold bg-[#262626] hover:bg-[#333] border border-[#444] text-white flex items-center gap-1.5 transition-colors cursor-pointer"
                       title="Copiar etiqueta"
                     >
-                      <Copy className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                      <Copy className="w-3.5 h-3.5 text-[#dde2ea]" />
                       <span>Copiar</span>
                     </button>
                     <button
@@ -1792,7 +1792,7 @@ export default function VenueMapEditor({
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#2a2a2a] pb-4">
           <div>
             <h4 className="text-sm font-bold text-white flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#ffb5d7]" />
+              <Users className="w-4 h-4 text-[#dde2ea]" />
               Listado de Mesas y Lugares Destacados
             </h4>
             <p className="text-xs text-[#8a8a8a]">
@@ -1849,7 +1849,7 @@ export default function VenueMapEditor({
                     <td className="py-3 px-3 font-semibold text-white">
                       <div className="flex items-center gap-2">
                         {spot.shape === "rect" ? (
-                          <Square className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                          <Square className="w-3.5 h-3.5 text-[#dde2ea]" />
                         ) : (
                           <Circle className="w-3.5 h-3.5 text-blue-400" />
                         )}
@@ -1865,7 +1865,7 @@ export default function VenueMapEditor({
                       {spot.rotation ? ` · ${spot.rotation}°` : ""}
                     </td>
                     <td className="py-3 px-3">
-                      <span className="font-mono font-bold px-2 py-0.5 rounded bg-black/40 text-[#ffb5d7] border border-[#ffb5d7]/30">
+                      <span className="font-mono font-bold px-2 py-0.5 rounded bg-black/40 text-[#dde2ea] border border-[#dde2ea]/30">
                         {spot.capacity} accesos
                       </span>
                     </td>
@@ -1902,7 +1902,7 @@ export default function VenueMapEditor({
                         <button
                           type="button"
                           onClick={() => handleDuplicateSpot(spot)}
-                          className="px-2 py-1 rounded bg-[#252525] hover:bg-[#333] text-[#ffb5d7] hover:text-white text-[11px] font-medium transition-colors cursor-pointer flex items-center gap-1"
+                          className="px-2 py-1 rounded bg-[#252525] hover:bg-[#333] text-[#dde2ea] hover:text-white text-[11px] font-medium transition-colors cursor-pointer flex items-center gap-1"
                           title="Copiar / Duplicar mesa con precio y accesos"
                         >
                           <Copy className="w-3 h-3" />

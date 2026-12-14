@@ -235,7 +235,7 @@ export async function readCloudState(): Promise<Record<string, unknown> | null> 
               totalInOrder: Number(row.total_in_order) || 1,
               unitPrice: Number(row.unit_price) || 0,
               generatedByUsername: row.generated_by_username || "superadmin",
-              generatedByName: row.generated_by_name || "Superadministrador MASTREINTA",
+              generatedByName: row.generated_by_name || "Superadministrador CLAP CLUB",
               status: row.status || "VALIDO",
               scannedAt: row.scanned_at || undefined,
               scannedBy: row.scanned_by || undefined,

@@ -45,16 +45,18 @@ async function buildDoorPassPngBlob(
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
 
-  ctx.fillStyle = "#141414";
+  ctx.fillStyle = "#111317";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  ctx.fillStyle = "#AF2C75";
+  ctx.fillStyle = "#22262e";
   ctx.fillRect(0, 0, canvas.width, 96);
+  ctx.fillStyle = "#d8dde6";
+  ctx.fillRect(0, 94, canvas.width, 2);
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 24px sans-serif";
-  ctx.fillText("MASTREINTA · ACCESO CONTROL PUERTA", 36, 58);
+  ctx.fillText("CLAP CLUB · ACCESO CONTROL PUERTA", 36, 58);
 
-  ctx.fillStyle = "#ffb5d7";
+  ctx.fillStyle = "#dde2ea";
   ctx.font = "bold 18px sans-serif";
   ctx.fillText(doorLabel.toUpperCase(), 36, 146);
 
@@ -82,7 +84,7 @@ async function buildDoorPassPngBlob(
   ctx.drawImage(qrImg, 138, 288, 364, 364);
 
   ctx.textAlign = "center";
-  ctx.fillStyle = "#ffb5d7";
+  ctx.fillStyle = "#dde2ea";
   ctx.font = "bold 17px sans-serif";
   ctx.fillText(
     "ESCANEÁ PARA HABILITAR CONTROL DE PUERTA",
@@ -225,17 +227,17 @@ export default function DoorAccessQRModal({
   const whatsappHref =
     passUrl && selectedEvent
       ? `https://wa.me/?text=${encodeURIComponent(
-          `Control de Puerta MASTREINTA · *${selectedEvent.title}* (${selectedEvent.dateLabel})\nAbrí este enlace en el celular para habilitar el escáner QR exclusivo de este evento:\n${passUrl}`
+          `Control de Puerta CLAP CLUB · *${selectedEvent.title}* (${selectedEvent.dateLabel})\nAbrí este enlace en el celular para habilitar el escáner QR exclusivo de este evento:\n${passUrl}`
         )}`
       : "#";
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div className="w-full max-w-lg rounded-xl bg-[#1c1c1c] border border-[#353535] p-5 sm:p-6 space-y-4 my-auto">
+      <div className="w-full max-w-lg rounded-xl bg-[#131519] border border-[#2c313a] p-5 sm:p-6 space-y-4 my-auto">
         <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
           <div>
             <h3 className="text-lg font-medium text-white flex items-center gap-2">
-              <QrCode className="w-5 h-5 text-[#ffb5d7]" />
+              <QrCode className="w-5 h-5 text-[#dde2ea]" />
               QR de Acceso · Control de Puerta
             </h3>
             <p className="text-xs text-[#8a8a8a] mt-0.5">
@@ -264,7 +266,7 @@ export default function DoorAccessQRModal({
               <select
                 value={selectedEventId}
                 onChange={(e) => setSelectedEventId(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-md bg-[#121212] border border-[#353535] text-xs text-white focus:border-[#ffb5d7] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-md bg-[#090a0c] border border-[#2c313a] text-xs text-white focus:border-[#dde2ea] focus:outline-none"
               >
                 {events.map((ev) => (
                   <option key={ev.id} value={ev.id}>
@@ -298,7 +300,7 @@ export default function DoorAccessQRModal({
 
             {loading ? (
               <div className="py-10 text-center space-y-2">
-                <Loader2 className="w-8 h-8 text-[#ffb5d7] animate-spin mx-auto" />
+                <Loader2 className="w-8 h-8 text-[#dde2ea] animate-spin mx-auto" />
                 <p className="text-xs text-[#8a8a8a]">
                   Generando QR exclusivo del evento...
                 </p>
@@ -350,7 +352,7 @@ export default function DoorAccessQRModal({
                       onChange={(e) => setDoorLabelInput(e.target.value)}
                       maxLength={60}
                       placeholder="Puerta Principal"
-                      className="w-full px-3 py-2 rounded bg-[#121212] border border-[#353535] text-xs text-white focus:border-[#ffb5d7] focus:outline-none"
+                      className="w-full px-3 py-2 rounded bg-[#090a0c] border border-[#2c313a] text-xs text-white focus:border-[#dde2ea] focus:outline-none"
                     />
                   </div>
                   <button
@@ -405,7 +407,7 @@ export default function DoorAccessQRModal({
                     href={passUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="py-2.5 px-3 rounded-md bg-[#AF2C75] hover:brightness-110 text-white text-xs font-medium flex items-center justify-center gap-1.5"
+                    className="py-2.5 px-3 rounded-md bg-[#2b303a] border border-white/20 hover:bg-[#363c48] text-white text-xs font-medium flex items-center justify-center gap-1.5"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     Abrir escáner

@@ -111,7 +111,7 @@ export async function POST(req: Request) {
       bodyResendFrom ||
       cloudSettings.resendFromEmail ||
       process.env.RESEND_FROM_EMAIL ||
-      "MAS30 Eventos <onboarding@resend.dev>"
+      "CLAP CLUB Eventos <onboarding@resend.dev>"
     ).trim();
 
     // Resolver URL base pública (para links y recursos públicos)
@@ -264,23 +264,23 @@ export async function POST(req: Request) {
         const qrItem = qrAttachments[idx];
         const qrImgSrc = useCidImages ? `cid:${qrItem.cid}` : qrItem.fallbackUrl;
         return `
-          <div style="background:#1c1c1c;border:1px solid #353535;border-radius:10px;overflow:hidden;margin-bottom:20px;color:#ffffff;font-family:Poppins,Arial,sans-serif;">
-            <div style="background:#AF2C75;padding:12px 18px;">
-              <strong style="color:#ffffff;font-size:13px;letter-spacing:1px;">MAS30 · TICKET QR (${t.ticketNumber || idx + 1}/${t.totalInOrder || tickets.length})</strong>
+          <div style="background:#131519;border:1px solid #2c313a;border-radius:10px;overflow:hidden;margin-bottom:20px;color:#ffffff;font-family:Poppins,Arial,sans-serif;">
+            <div style="background:#22262e;border-bottom:2px solid #dde2ea;padding:12px 18px;">
+              <strong style="color:#ffffff;font-size:13px;letter-spacing:1px;">CLAP CLUB · TICKET QR (${t.ticketNumber || idx + 1}/${t.totalInOrder || tickets.length})</strong>
             </div>
             <div style="padding:20px;text-align:center;">
-              <p style="color:#ffb5d7;font-size:12px;text-transform:uppercase;margin:0 0 4px;">${esc(t.tierName || "Entrada")}</p>
+              <p style="color:#dde2ea;font-size:12px;text-transform:uppercase;margin:0 0 4px;">${esc(t.tierName || "Entrada")}</p>
               <h3 style="color:#ffffff;font-size:22px;margin:0 0 6px;">${esc(eventTitle)}</h3>
-              <p style="color:#b0b0b0;font-size:13px;margin:0 0 16px;">${esc(eventDateLabel)} · ${esc(eventTime)} · ${esc(eventVenue)}</p>
-              <div style="background:#121212;padding:10px 14px;border-radius:6px;margin-bottom:16px;text-align:left;">
-                <div style="font-size:11px;color:#8a8a8a;text-transform:uppercase;">ASISTENTE / ACCESO</div>
+              <p style="color:#a3abb7;font-size:13px;margin:0 0 16px;">${esc(eventDateLabel)} · ${esc(eventTime)} · ${esc(eventVenue)}</p>
+              <div style="background:#090a0c;padding:10px 14px;border-radius:6px;margin-bottom:16px;text-align:left;">
+                <div style="font-size:11px;color:#8e95a0;text-transform:uppercase;">ASISTENTE / ACCESO</div>
                 <div style="font-size:15px;color:#ffffff;font-weight:bold;">${esc(t.holderName)}${t.holderDni ? ` (DNI ${esc(t.holderDni)})` : ""}</div>
               </div>
               <div style="background:#ffffff;display:inline-block;padding:14px;border-radius:8px;">
                 <img src="${esc(qrImgSrc)}" alt="QR ${esc(t.shortCode)}" width="220" height="220" style="display:block;margin:0 auto;" />
               </div>
-              <div style="margin:16px auto 0;background:#121212;border:1px solid #ffb5d7;border-radius:6px;padding:10px 18px;display:inline-block;">
-                <div style="font-size:11px;color:#ffb5d7;text-transform:uppercase;letter-spacing:1px;">Código Alfanumérico (4 dígitos)</div>
+              <div style="margin:16px auto 0;background:#090a0c;border:1px solid #dde2ea;border-radius:6px;padding:10px 18px;display:inline-block;">
+                <div style="font-size:11px;color:#dde2ea;text-transform:uppercase;letter-spacing:1px;">Código Alfanumérico (4 dígitos)</div>
                 <div style="font-family:monospace;font-size:26px;font-weight:bold;color:#ffffff;letter-spacing:5px;margin-top:2px;">${esc(t.shortCode)}</div>
               </div>
             </div>
@@ -290,19 +290,19 @@ export async function POST(req: Request) {
       .join("");
 
     const htmlBody = `
-      <div style="background:#121212;padding:32px 16px;color:#ffffff;font-family:Poppins,Arial,sans-serif;">
+      <div style="background:#090a0c;padding:32px 16px;color:#ffffff;font-family:Poppins,Arial,sans-serif;">
         <div style="max-width:560px;margin:0 auto;">
           ${flyerHeaderHtml}
-          <h1 style="color:#ffb5d7;font-size:26px;margin:0 0 10px;">¡Tus entradas QR para ${esc(eventTitle)}!</h1>
+          <h1 style="color:#dde2ea;font-size:26px;margin:0 0 10px;">¡Tus entradas QR para ${esc(eventTitle)}!</h1>
           <p style="color:#cccccc;font-size:14px;line-height:1.6;margin:0 0 20px;">
-            Hola <strong>${esc(buyerName)}</strong>, tu orden <strong>${esc(orderCode)}</strong> fue autorizada por <strong>MAS30</strong>.
+            Hola <strong>${esc(buyerName)}</strong>, tu orden <strong>${esc(orderCode)}</strong> fue autorizada por <strong>CLAP CLUB</strong>.
             En la puerta del evento podés presentar cualquiera de los dos: el <strong>código QR</strong> o tu <strong>código alfanumérico de 4 dígitos</strong>.
           </p>
           <div style="margin:24px 0;">
             ${ticketsHtml}
           </div>
           <div style="text-align:center;margin-top:24px;">
-            <a href="${esc(ticketUrl)}" style="background:#ffb5d7;color:#121212;text-decoration:none;padding:14px 28px;border-radius:4px;font-weight:bold;font-size:14px;display:inline-block;">
+            <a href="${esc(ticketUrl)}" style="background:#dde2ea;color:#090a0c;text-decoration:none;padding:14px 28px;border-radius:4px;font-weight:bold;font-size:14px;display:inline-block;">
               Ver y Descargar Mis Entradas Online
             </a>
           </div>
@@ -331,7 +331,7 @@ export async function POST(req: Request) {
 
       if (flyerBuffer) {
         attachments.push({
-          filename: `Flyer-${(eventTitle || "MAS30").replace(/[^a-zA-Z0-9_-]/g, "_")}.${flyerExt}`,
+          filename: `Flyer-${(eventTitle || "CLAP-CLUB").replace(/[^a-zA-Z0-9_-]/g, "_")}.${flyerExt}`,
           content: flyerBuffer,
           contentType: flyerMimeType,
           cid: "event-flyer@mas30",
@@ -348,9 +348,9 @@ export async function POST(req: Request) {
       }
 
       await transporter.sendMail({
-        from: `"MAS30 Eventos" <${smtpUser}>`,
+        from: `"CLAP CLUB Eventos" <${smtpUser}>`,
         to: toEmail,
-        subject: `Tus Entradas QR para ${eventTitle} (${orderCode}) · MAS30`,
+        subject: `Tus Entradas QR para ${eventTitle} (${orderCode}) · CLAP CLUB`,
         html: htmlBody,
         attachments,
       });
@@ -371,7 +371,7 @@ export async function POST(req: Request) {
 
       if (flyerBuffer) {
         resendAttachments.push({
-          filename: `Flyer-${(eventTitle || "MAS30").replace(/[^a-zA-Z0-9_-]/g, "_")}.${flyerExt}`,
+          filename: `Flyer-${(eventTitle || "CLAP-CLUB").replace(/[^a-zA-Z0-9_-]/g, "_")}.${flyerExt}`,
           content: flyerBuffer.toString("base64"),
         });
       }
@@ -392,7 +392,7 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           from: activeResendFrom,
           to: [toEmail],
-          subject: `Tus Entradas QR para ${eventTitle} (${orderCode}) · MAS30`,
+          subject: `Tus Entradas QR para ${eventTitle} (${orderCode}) · CLAP CLUB`,
           html: htmlBody,
           attachments: resendAttachments,
         }),

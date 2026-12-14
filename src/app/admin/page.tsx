@@ -281,7 +281,7 @@ export default function AdminDashboardPage() {
   const [evFlyerUrl, setEvFlyerUrl] = useState(
     "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1000&q=85"
   );
-  const [evFlyerColor, setEvFlyerColor] = useState("#AF2C75");
+  const [evFlyerColor, setEvFlyerColor] = useState("#181b20");
   const [evBadge, setEvBadge] = useState("Preventa Activa");
   const [evDressCode, setEvDressCode] = useState("Elegante Nocturno");
   const [evDescription, setEvDescription] = useState("");
@@ -290,7 +290,7 @@ export default function AdminDashboardPage() {
   const [evOrganizerWhatsapp, setEvOrganizerWhatsapp] =
     useState("+5491155553030");
   const [evInstagramUrl, setEvInstagramUrl] = useState(
-    "https://instagram.com/mas30.eventos"
+    "https://instagram.com/clapclub.eventos"
   );
   const [evTiktokUrl, setEvTiktokUrl] = useState("");
   // Cobros online (Mercado Pago)
@@ -317,17 +317,17 @@ export default function AdminDashboardPage() {
   const setEvText = (key: EventTextKey, value: string) =>
     setEvTexts((prev) => ({ ...prev, [key]: value }));
   const [evLineupText, setEvLineupText] = useState(
-    "DJ Residente MAS30\nInvitado Especial Retro Set"
+    "DJ Residente CLAP CLUB\nInvitado Especial Retro Set"
   );
   const [evTiers, setEvTiers] = useState<TicketTier[]>([
     {
       id: "tier-1",
-      name: "Entrada General MAS30",
+      name: "Entrada General CLAP CLUB",
       description: "Acceso general con 1 código QR individual.",
       price: 10000,
       stock: 400,
       sold: 0,
-      includes: ["Acceso General +30", "Código QR Individual"],
+      includes: ["Acceso General CLAP CLUB", "Código QR Individual"],
     },
   ]);
   const [eventSavedMsg, setEventSavedMsg] = useState<string>("");
@@ -343,7 +343,7 @@ export default function AdminDashboardPage() {
   const [editingInquiryId, setEditingInquiryId] = useState<string | null>(null);
   const [faqEventId, setFaqEventId] = useState<string>("ALL");
   const [faqAuthorName, setFaqAuthorName] = useState<string>(
-    "Preguntas Frecuentes MAS30"
+    "Preguntas Frecuentes CLAP CLUB"
   );
   const [faqQuestion, setFaqQuestion] = useState<string>("");
   const [faqAnswer, setFaqAnswer] = useState<string>("");
@@ -618,12 +618,12 @@ export default function AdminDashboardPage() {
     overrideEmail?: string
   ) => {
     let targetEmail = (overrideEmail || order.buyerEmail || "").trim();
-    if (!targetEmail || targetEmail === "cortesia@mas30.com" || targetEmail === "manual@mas30.com") {
+    if (!targetEmail || targetEmail === "cortesia@mas30.com" || targetEmail === "manual@mas30.com" || targetEmail === "cortesia@clapclub.com" || targetEmail === "manual@clapclub.com") {
       const prompted =
         typeof window !== "undefined"
           ? window.prompt(
               `Ingresá el email para enviar los accesos de la orden ${order.orderCode}:`,
-              order.buyerEmail && !order.buyerEmail.endsWith("@mas30.com") ? order.buyerEmail : ""
+              order.buyerEmail && !order.buyerEmail.endsWith("@mas30.com") && !order.buyerEmail.endsWith("@clapclub.com") ? order.buyerEmail : ""
             )
           : null;
       if (!prompted || !prompted.trim()) {
@@ -1195,7 +1195,7 @@ export default function AdminDashboardPage() {
       publishAt: evPublishAt.trim() || undefined,
       organizerWhatsapp: evOrganizerWhatsapp.trim() || "+5491155553030",
       instagramUrl:
-        evInstagramUrl.trim() || "https://instagram.com/mas30.eventos",
+        evInstagramUrl.trim() || "https://instagram.com/clapclub.eventos",
       tiktokUrl: evTiktokUrl.trim() || undefined,
       paymentAccountId: evPaymentAccountId || undefined,
       mpEnabled: evMpEnabled,
@@ -1272,7 +1272,7 @@ export default function AdminDashboardPage() {
     setEvVenueCity(ev.venueCity || "");
     setEvMapQuery(ev.mapQuery || "");
     setEvFlyerUrl(ev.flyerUrl);
-    setEvFlyerColor(ev.flyerGradient || "#AF2C75");
+    setEvFlyerColor(ev.flyerGradient || "#181b20");
     setEvBadge(ev.badge);
     setEvDressCode(ev.dressCode);
     setEvDescription(ev.description || "");
@@ -1290,7 +1290,7 @@ export default function AdminDashboardPage() {
     setEvPublishAt(ev.publishAt || "");
     setEvOrganizerWhatsapp(ev.organizerWhatsapp || "+5491155553030");
     setEvInstagramUrl(
-      ev.instagramUrl || "https://instagram.com/mas30.eventos"
+      ev.instagramUrl || "https://instagram.com/clapclub.eventos"
     );
     setEvTiktokUrl(ev.tiktokUrl || "");
     setEvPaymentAccountId(ev.paymentAccountId || "");
@@ -1369,7 +1369,7 @@ export default function AdminDashboardPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `Padron-Puerta-MAS30-${getArgentinaDateKey()}.csv`;
+    a.download = `Padron-Puerta-CLAP-CLUB-${getArgentinaDateKey()}.csv`;
     a.click();
   };
 
@@ -1427,7 +1427,7 @@ export default function AdminDashboardPage() {
       <html lang="es">
       <head>
         <meta charset="utf-8" />
-        <title>Padron-Puerta-MAS30-${getArgentinaDateKey()}</title>
+        <title>Padron-Puerta-CLAP-CLUB-${getArgentinaDateKey()}</title>
         <style>
           @page {
             size: A4 landscape;
@@ -1529,7 +1529,7 @@ export default function AdminDashboardPage() {
       <body>
         <div class="header">
           <div>
-            <h1 class="title">MASTREINTA · Padrón de Accesos para Puerta</h1>
+            <h1 class="title">CLAP CLUB · Padrón de Accesos para Puerta</h1>
             <p class="subtitle">${eventTitleHeader}</p>
           </div>
           <div class="meta">
@@ -1566,7 +1566,7 @@ export default function AdminDashboardPage() {
         </table>
 
         <div class="footer">
-          <span>Sistema de Validación de Tickets MASTREINTA · Padrón de accesos para control de puerta</span>
+          <span>Sistema de Validación de Tickets CLAP CLUB · Padrón de accesos para control de puerta</span>
           <span>Página 1</span>
         </div>
 
@@ -1655,7 +1655,7 @@ export default function AdminDashboardPage() {
     const rows = approvedOrdersForRendicion.map((o) => [
       o.approvedAt ? new Date(o.approvedAt).toLocaleString("es-AR") : "-",
       `@${o.approvedByUsername || "admin"}`,
-      `"${o.approvedByName || "Administrador General MAS30"}"`,
+      `"${o.approvedByName || "Administrador General CLAP CLUB"}"`,
       o.orderCode,
       `"${o.eventTitle}"`,
       `"${o.buyerName}"`,
@@ -1674,7 +1674,7 @@ export default function AdminDashboardPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `Rendicion-Caja-MAS30-${getArgentinaDateKey()}.csv`;
+    a.download = `Rendicion-Caja-CLAP-CLUB-${getArgentinaDateKey()}.csv`;
     a.click();
   };
 
@@ -1720,7 +1720,7 @@ export default function AdminDashboardPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `Visitas-Diarias-Eventos-MAS30-${getArgentinaDateKey()}.csv`;
+    a.download = `Visitas-Diarias-Eventos-CLAP-CLUB-${getArgentinaDateKey()}.csv`;
     a.click();
   };
 
@@ -1772,14 +1772,14 @@ export default function AdminDashboardPage() {
       <div className="bg-dark-background text-white min-h-screen flex items-center justify-center p-4">
         <div className="w-full max-w-md rounded-xl bg-[#1c1c1c] border border-[#353535] p-8 space-y-6 shadow-2xl">
           <div className="space-y-2 text-center">
-            <div className="h-10 px-3 rounded bg-[#f5f4f0] inline-flex items-center justify-center mx-auto mb-1 overflow-hidden">
+            <div className="h-14 px-4 py-2 rounded bg-[#0a0b0d] border border-white/15 inline-flex items-center justify-center mx-auto mb-1 overflow-hidden">
               <img
-                src="/logo-mas30.png"
-                alt="MASTREINTA"
+                src="/logo-clap-club.png"
+                alt="CLAP CLUB"
                 className="h-full w-auto object-contain"
               />
             </div>
-            <p className="text-xs uppercase tracking-widest text-[#ffb5d7]">
+            <p className="text-xs uppercase tracking-widest text-[#dde2ea]">
               Panel de Control · Acceso Restringido
             </p>
             <h1 className="text-2xl font-normal text-white">
@@ -1808,7 +1808,7 @@ export default function AdminDashboardPage() {
                 onChange={(e) => setLoginUsername(e.target.value)}
                 autoComplete="username"
                 placeholder="Ingresá tu usuario"
-                className="w-full px-3.5 py-2.5 rounded-md bg-[#121212] border border-[#353535] text-sm text-white outline-none focus:border-[#ffb5d7]"
+                className="w-full px-3.5 py-2.5 rounded-md bg-[#121212] border border-[#353535] text-sm text-white outline-none focus:border-[#dde2ea]"
               />
             </div>
 
@@ -1823,7 +1823,7 @@ export default function AdminDashboardPage() {
                 onChange={(e) => setLoginPassword(e.target.value)}
                 autoComplete="current-password"
                 placeholder="••••••••"
-                className="w-full px-3.5 py-2.5 rounded-md bg-[#121212] border border-[#353535] text-sm text-white outline-none focus:border-[#ffb5d7]"
+                className="w-full px-3.5 py-2.5 rounded-md bg-[#121212] border border-[#353535] text-sm text-white outline-none focus:border-[#dde2ea]"
               />
             </div>
 
@@ -1851,7 +1851,7 @@ export default function AdminDashboardPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1.5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-[#AF2C75] text-white text-xs font-medium">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-[#2b303a] border border-white/20 text-white text-xs font-medium">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 Operador activo: {currentUser.fullName} (@{currentUser.username})
               </span>
@@ -1874,17 +1874,17 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={() => setSidebarOpen((prev) => !prev)}
-              className="px-3.5 py-2.5 rounded-[3px] bg-[#1c1c1c] border border-[#353535] hover:border-[#ffb5d7]/50 text-white font-medium text-xs flex items-center gap-2 cursor-pointer transition-all"
+              className="px-3.5 py-2.5 rounded-[3px] bg-[#1c1c1c] border border-[#353535] hover:border-[#dde2ea]/50 text-white font-medium text-xs flex items-center gap-2 cursor-pointer transition-all"
               title={sidebarOpen ? "Ocultar menú lateral" : "Mostrar menú lateral"}
             >
               {sidebarOpen ? (
                 <>
-                  <PanelLeftClose className="w-4 h-4 text-[#ffb5d7]" />
+                  <PanelLeftClose className="w-4 h-4 text-[#dde2ea]" />
                   <span>Ocultar Menú</span>
                 </>
               ) : (
                 <>
-                  <PanelLeftOpen className="w-4 h-4 text-[#ffb5d7]" />
+                  <PanelLeftOpen className="w-4 h-4 text-[#dde2ea]" />
                   <span>Mostrar Menú</span>
                 </>
               )}
@@ -1900,7 +1900,7 @@ export default function AdminDashboardPage() {
                   );
                 }
               }}
-              className="px-4 py-2.5 rounded-[3px] bg-[#1c1c1c] border border-[#ffb5d7]/40 text-[#ffb5d7] hover:bg-[#252525] font-medium text-xs flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 rounded-[3px] bg-[#1c1c1c] border border-[#dde2ea]/40 text-[#dde2ea] hover:bg-[#252525] font-medium text-xs flex items-center gap-2 cursor-pointer"
             >
               <Database className="w-4 h-4" />
               Sincronizar PC con Celulares
@@ -1944,7 +1944,7 @@ export default function AdminDashboardPage() {
             <span className="text-xs text-[#8a8a8a] block">
               Transferencias Pendientes
             </span>
-            <p className="text-3xl font-normal text-[#ffb5d7]">
+            <p className="text-3xl font-normal text-[#dde2ea]">
               {pendingOrdersCount}
             </p>
             <p className="text-xs text-[#8a8a8a]">
@@ -1970,14 +1970,14 @@ export default function AdminDashboardPage() {
             </span>
             <p className="text-3xl font-normal text-white">
               {totalSoldTickets}{" "}
-              <span className="text-sm text-[#ffb5d7]">
+              <span className="text-sm text-[#dde2ea]">
                 ({scopedTickets.length} QRs · {scannedTicketsCount} en puerta)
               </span>
             </p>
             <p className="text-xs text-emerald-400">
               Disponibles: {availableTicketsStock} entradas en stock
               {pendingTicketsReserved > 0 && (
-                <span className="text-[#ffb5d7] font-medium">
+                <span className="text-[#dde2ea] font-medium">
                   {" "}· {pendingTicketsReserved} reservadas
                 </span>
               )}
@@ -1991,7 +1991,7 @@ export default function AdminDashboardPage() {
             <p className="text-3xl font-normal text-white">
               {scopedInquiries.length}
             </p>
-            <p className="text-xs text-[#ffb5d7]">
+            <p className="text-xs text-[#dde2ea]">
               {pendingInquiriesCount} sin responder
             </p>
           </div>
@@ -2004,7 +2004,7 @@ export default function AdminDashboardPage() {
             <aside className="w-full lg:w-72 shrink-0 rounded-xl bg-[#181818] border border-[#2e2e2e] p-3 space-y-2 lg:sticky lg:top-6 shadow-2xl z-20">
               <div className="flex items-center justify-between px-3 py-2 border-b border-[#2e2e2e] mb-1">
                 <span className="text-xs uppercase tracking-wider font-semibold text-[#8a8a8a] flex items-center gap-2">
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#dde2ea]" />
                   Menú de Pestañas
                 </span>
                 <button
@@ -2173,7 +2173,7 @@ export default function AdminDashboardPage() {
                         <div className="flex items-center gap-2.5 min-w-0">
                           <Icon
                             className={`w-4 h-4 shrink-0 ${
-                              isActive ? "text-[#1c1c1c]" : "text-[#ffb5d7]"
+                              isActive ? "text-[#1c1c1c]" : "text-[#dde2ea]"
                             }`}
                           />
                           <span className="truncate">{tab.label}</span>
@@ -2183,7 +2183,7 @@ export default function AdminDashboardPage() {
                             className={`text-[11px] px-2 py-0.5 rounded-full font-mono font-bold shrink-0 ${
                               isActive
                                 ? "bg-black/20 text-[#1c1c1c]"
-                                : "bg-[#252525] text-[#ffb5d7]"
+                                : "bg-[#252525] text-[#dde2ea]"
                             }`}
                           >
                             {tab.count}
@@ -2203,9 +2203,9 @@ export default function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setSidebarOpen(true)}
-                  className="inline-flex items-center gap-2 text-xs font-medium text-white hover:text-[#ffb5d7] cursor-pointer"
+                  className="inline-flex items-center gap-2 text-xs font-medium text-white hover:text-[#dde2ea] cursor-pointer"
                 >
-                  <PanelLeftOpen className="w-4 h-4 text-[#ffb5d7]" />
+                  <PanelLeftOpen className="w-4 h-4 text-[#dde2ea]" />
                   <span>Mostrar menú lateral de pestañas</span>
                 </button>
                 <span className="text-xs text-[#8a8a8a]">
@@ -2250,7 +2250,7 @@ export default function AdminDashboardPage() {
                     className="p-2 rounded-lg bg-[#242424] hover:bg-[#303030] text-white border border-[#353535] transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold"
                     title="Volver al Hub de Eventos"
                   >
-                    <ArrowLeft className="w-4 h-4 text-[#ffb5d7]" />
+                    <ArrowLeft className="w-4 h-4 text-[#dde2ea]" />
                     <span>Volver a Mis Eventos</span>
                   </button>
 
@@ -2259,7 +2259,7 @@ export default function AdminDashboardPage() {
                       <h2 className="text-base sm:text-lg font-extrabold text-white">
                         {selectedEvent.title}
                       </h2>
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#AF2C75]/20 text-[#ffb5d7] border border-[#AF2C75]/40 font-mono">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 text-[#dde2ea] border border-white/25 font-mono">
                         {selectedEvent.badge || selectedEvent.dateLabel}
                       </span>
                       {(selectedEvent.archived || selectedEvent.status === "ARCHIVADO") && (
@@ -2270,7 +2270,7 @@ export default function AdminDashboardPage() {
                       )}
                     </div>
                     <p className="text-xs text-[#8a8a8a] flex items-center gap-1.5 mt-0.5">
-                      <MapPin className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                      <MapPin className="w-3.5 h-3.5 text-[#dde2ea]" />
                       <span>{selectedEvent.venueName} · {selectedEvent.time}</span>
                     </p>
                   </div>
@@ -2298,7 +2298,7 @@ export default function AdminDashboardPage() {
                           }
                         }
                       }}
-                      className="bg-[#121212] border border-[#353535] rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#ffb5d7]"
+                      className="bg-[#121212] border border-[#353535] rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#dde2ea]"
                     >
                       <option value="__ALL__">← Volver al Hub</option>
                       {visibleEvents.map((ev) => (
@@ -2317,10 +2317,10 @@ export default function AdminDashboardPage() {
                           handleLoadEventToEdit(selectedEvent);
                           setActiveTab("eventos");
                         }}
-                        className="p-2 rounded-lg bg-[#AF2C75]/25 hover:bg-[#AF2C75]/40 border border-[#AF2C75]/60 text-white text-xs flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
+                        className="p-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
                         title="Configurar precios, pagos (Alias/CBU/MP) y detalles del evento"
                       >
-                        <Settings className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                        <Settings className="w-3.5 h-3.5 text-[#dde2ea]" />
                         <span>Configurar Pagos & Evento</span>
                       </button>
 
@@ -2353,7 +2353,7 @@ export default function AdminDashboardPage() {
                     className="p-2 rounded-lg bg-[#222] hover:bg-[#2c2c2c] border border-[#353535] text-white text-xs flex items-center gap-1.5 transition-colors"
                     title="Ver página pública del evento"
                   >
-                    <ExternalLink className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                    <ExternalLink className="w-3.5 h-3.5 text-[#dde2ea]" />
                     <span className="hidden sm:inline">Ver en Web</span>
                   </Link>
                 </div>
@@ -2366,7 +2366,7 @@ export default function AdminDashboardPage() {
                 <div className="rounded-xl bg-[#181818] border border-[#2e2e2e] p-6 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                   <div className="space-y-1">
                     <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
-                      <Calendar className="w-6 h-6 text-[#ffb5d7]" />
+                      <Calendar className="w-6 h-6 text-[#dde2ea]" />
                       Mis Eventos Habilitados
                     </h2>
                     <p className="text-xs text-[#8a8a8a]">
@@ -2468,7 +2468,7 @@ export default function AdminDashboardPage() {
                     return (
                       <div
                         key={ev.id}
-                        className="rounded-2xl bg-[#181818] border border-[#2e2e2e] hover:border-[#ffb5d7]/50 transition-all overflow-hidden shadow-2xl flex flex-col justify-between group"
+                        className="rounded-2xl bg-[#181818] border border-[#2e2e2e] hover:border-[#dde2ea]/50 transition-all overflow-hidden shadow-2xl flex flex-col justify-between group"
                       >
                         <div>
                           {/* Flyer / Portada */}
@@ -2486,7 +2486,7 @@ export default function AdminDashboardPage() {
                             )}
                             <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-black/40 to-transparent" />
                             <div className="absolute top-3 left-3 flex items-center gap-2 flex-wrap">
-                              <span className="px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider bg-black/70 backdrop-blur text-[#ffb5d7] border border-[#ffb5d7]/40 shadow-lg font-mono">
+                              <span className="px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider bg-black/70 backdrop-blur text-[#dde2ea] border border-[#dde2ea]/40 shadow-lg font-mono">
                                 {ev.badge || ev.dateLabel}
                               </span>
                               {(ev.archived || ev.status === "ARCHIVADO") ? (
@@ -2522,11 +2522,11 @@ export default function AdminDashboardPage() {
                           {/* Info del Evento */}
                           <div className="p-5 space-y-4">
                             <div>
-                              <h3 className="text-lg font-bold text-white group-hover:text-[#ffb5d7] transition-colors truncate">
+                              <h3 className="text-lg font-bold text-white group-hover:text-[#dde2ea] transition-colors truncate">
                                 {ev.title}
                               </h3>
                               <p className="text-xs text-[#8a8a8a] flex items-center gap-1.5 mt-1">
-                                <MapPin className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                                <MapPin className="w-3.5 h-3.5 text-[#dde2ea]" />
                                 <span className="truncate">
                                   {ev.venueName} · {ev.dateLabel}
                                 </span>
@@ -2548,7 +2548,7 @@ export default function AdminDashboardPage() {
                                 <span className="text-[10px] uppercase text-[#8a8a8a] block">
                                   Accesos / QRs
                                 </span>
-                                <strong className="text-sm font-mono text-[#ffb5d7]">
+                                <strong className="text-sm font-mono text-[#dde2ea]">
                                   {evTickets.length} emitidos ({evUsedTickets} en puerta)
                                 </strong>
                               </div>
@@ -2606,7 +2606,7 @@ export default function AdminDashboardPage() {
                                   <button
                                     type="button"
                                     onClick={() => openDoorQrForEvent(ev.id)}
-                                    className="text-[#ffb5d7] hover:text-white flex items-center gap-1 cursor-pointer font-medium"
+                                    className="text-[#dde2ea] hover:text-white flex items-center gap-1 cursor-pointer font-medium"
                                     title="Generar o compartir QR de acceso para control de puerta de este evento"
                                   >
                                     <QrCode className="w-3.5 h-3.5" />
@@ -2723,7 +2723,7 @@ export default function AdminDashboardPage() {
                       <select
                         value={orderEventFilter}
                         onChange={(e) => setOrderEventFilter(e.target.value)}
-                        className="bg-[#121212] border border-[#353535] text-white text-xs rounded px-3 py-1.5 focus:border-[#ffb5d7] focus:outline-none cursor-pointer max-w-[220px] truncate"
+                        className="bg-[#121212] border border-[#353535] text-white text-xs rounded px-3 py-1.5 focus:border-[#dde2ea] focus:outline-none cursor-pointer max-w-[220px] truncate"
                       >
                         <option value="TODOS">Todos los eventos ({visibleOrders.length})</option>
                         {visibleEvents.map((ev) => {
@@ -2810,12 +2810,12 @@ export default function AdminDashboardPage() {
                           {order.orderCode}
                         </span>
                         {order.status === "PENDIENTE" && (
-                          <span className="px-2 py-0.5 rounded bg-[#353535] text-[#ffb5d7] text-xs font-medium">
+                          <span className="px-2 py-0.5 rounded bg-[#353535] text-[#dde2ea] text-xs font-medium">
                             Pendiente de Verificación
                           </span>
                         )}
                         {order.status === "APROBADA" && (
-                          <span className="px-2 py-0.5 rounded bg-[#AF2C75] text-white text-xs font-medium">
+                          <span className="px-2 py-0.5 rounded bg-[#2b303a] border border-white/20 text-white text-xs font-medium">
                             ✓ Autorizada ({orderTickets.length} QRs)
                           </span>
                         )}
@@ -2871,7 +2871,7 @@ export default function AdminDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleOpenEditOrder(order)}
-                            className="p-1 rounded bg-[#252525] hover:bg-[#353535] text-[#ffb5d7] cursor-pointer"
+                            className="p-1 rounded bg-[#252525] hover:bg-[#353535] text-[#dde2ea] cursor-pointer"
                             title="Editar datos del cliente (nombre, teléfono, email, DNI)"
                           >
                             <Pencil className="w-3 h-3" />
@@ -2880,7 +2880,7 @@ export default function AdminDashboardPage() {
                             {order.buyerDni ? `DNI ${order.buyerDni} · ` : ""}
                             {order.buyerPhone}
                           </span>
-                          {order.buyerEmail && !order.buyerEmail.endsWith("@mas30.com") ? (
+                          {order.buyerEmail && !order.buyerEmail.endsWith("@mas30.com") && !order.buyerEmail.endsWith("@clapclub.com") ? (
                             <span className="text-white/90">· {order.buyerEmail}</span>
                           ) : (
                             <button
@@ -2899,7 +2899,7 @@ export default function AdminDashboardPage() {
                             <span className="text-[#8a8a8a]">({orderTotalQRs} QR{orderTotalQRs > 1 ? "s" : ""})</span>
                           </span>
                           {order.notes && (
-                            <span className="text-[#ffb5d7] italic">· Nota: &ldquo;{order.notes}&rdquo;</span>
+                            <span className="text-[#dde2ea] italic">· Nota: &ldquo;{order.notes}&rdquo;</span>
                           )}
                         </div>
                       </div>
@@ -2912,13 +2912,13 @@ export default function AdminDashboardPage() {
                             onSubmit={(e) => handleSaveInlineAmount(order.id, e)}
                             className="flex items-center gap-1.5"
                           >
-                            <span className="text-[#ffb5d7] font-semibold">$</span>
+                            <span className="text-[#dde2ea] font-semibold">$</span>
                             <input
                               type="number"
                               min={0}
                               value={inlineAmount}
                               onChange={(e) => setInlineAmount(e.target.value)}
-                              className="w-24 px-2 py-0.5 rounded bg-[#222] border border-[#ffb5d7] text-white text-xs font-mono outline-none"
+                              className="w-24 px-2 py-0.5 rounded bg-[#222] border border-[#dde2ea] text-white text-xs font-mono outline-none"
                               autoFocus
                             />
                             <button
@@ -2937,7 +2937,7 @@ export default function AdminDashboardPage() {
                           </form>
                         ) : (
                           <div className="flex items-center gap-1.5">
-                            <strong className="text-[#ffb5d7] text-sm sm:text-base font-mono">
+                            <strong className="text-[#dde2ea] text-sm sm:text-base font-mono">
                               {formatARS(order.totalAmount)}
                             </strong>
                             <button
@@ -2946,10 +2946,10 @@ export default function AdminDashboardPage() {
                                 setInlineEditingOrderId(order.id);
                                 setInlineAmount(String(order.totalAmount ?? 0));
                               }}
-                              className="p-1 rounded hover:bg-[#252525] text-[#8a8a8a] hover:text-[#ffb5d7] cursor-pointer transition-colors"
+                              className="p-1 rounded hover:bg-[#252525] text-[#8a8a8a] hover:text-[#dde2ea] cursor-pointer transition-colors"
                               title="Editar monto que abonó el cliente"
                             >
-                              <Pencil className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                              <Pencil className="w-3.5 h-3.5 text-[#dde2ea]" />
                             </button>
                           </div>
                         )}
@@ -2977,7 +2977,7 @@ export default function AdminDashboardPage() {
                             className="px-3 py-2 rounded-[3px] bg-[#2a2a2a] hover:bg-[#383838] text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer"
                             title="Editar datos del cliente y monto"
                           >
-                            <Pencil className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                            <Pencil className="w-3.5 h-3.5 text-[#dde2ea]" />
                             Editar Datos / Monto
                           </button>
                           <button
@@ -3018,7 +3018,7 @@ export default function AdminDashboardPage() {
                             }
                             className="px-3 py-1.5 rounded-[3px] bg-[#2c2c2c] hover:bg-[#3a3a3a] text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer"
                           >
-                            <QrCode className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                            <QrCode className="w-3.5 h-3.5 text-[#dde2ea]" />
                             {isExpanded
                               ? "Ocultar QRs"
                               : `Ver ${orderTickets.length} QRs`}
@@ -3044,7 +3044,7 @@ export default function AdminDashboardPage() {
                             }
                             className="px-3 py-1.5 rounded-[3px] bg-[#2a2a2a] hover:bg-[#383838] text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                           >
-                            <Mail className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                            <Mail className="w-3.5 h-3.5 text-[#dde2ea]" />
                             {sendingEmailOrderCode === order.orderCode
                               ? "Enviando..."
                               : "Enviar QR por Email"}
@@ -3056,7 +3056,7 @@ export default function AdminDashboardPage() {
                             className="px-3 py-1.5 rounded-[3px] bg-[#252525] hover:bg-[#333] text-white/80 hover:text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer sm:ml-auto"
                             title="Editar datos del comprador, email o monto"
                           >
-                            <Pencil className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                            <Pencil className="w-3.5 h-3.5 text-[#dde2ea]" />
                             Editar Datos / Monto
                           </button>
                         </>
@@ -3067,7 +3067,7 @@ export default function AdminDashboardPage() {
                       <div
                         className={`p-3 rounded-md text-xs flex flex-wrap items-center justify-between gap-2 ${
                           emailStatusByOrder[order.orderCode].ok
-                            ? "bg-[#121212] border border-[#ffb5d7]/40 text-[#ffb5d7]"
+                            ? "bg-[#121212] border border-[#dde2ea]/40 text-[#dde2ea]"
                             : "bg-red-950/50 border border-red-500/40 text-red-200"
                         }`}
                       >
@@ -3087,10 +3087,10 @@ export default function AdminDashboardPage() {
 
                     {isExpanded && orderTickets.length > 0 && (
                       <div className="pt-4 border-t border-white/10 space-y-3">
-                        <p className="text-xs text-[#ffb5d7]">
+                        <p className="text-xs text-[#dde2ea]">
                           Códigos QR individuales emitidos para {order.orderCode} por{" "}
                           <strong>
-                            {order.approvedByName || "Administrador General MAS30"}{" "}
+                            {order.approvedByName || "Administrador General CLAP CLUB"}{" "}
                             (@{order.approvedByUsername || "admin"})
                           </strong>
                           :
@@ -3116,7 +3116,7 @@ export default function AdminDashboardPage() {
             <div className="rounded-lg bg-[#1c1c1c] p-6 sm:p-8 space-y-6">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[#ffb5d7] text-xs uppercase">
+                  <div className="flex items-center gap-2 text-[#dde2ea] text-xs uppercase">
                     <Wallet className="w-4 h-4" />
                     Control de Caja & Auditoría de QRs
                   </div>
@@ -3169,13 +3169,13 @@ export default function AdminDashboardPage() {
                     }
                     className={`rounded-lg p-5 border transition-all cursor-pointer space-y-3 ${
                       rendicionUserFilter === item.user.username
-                        ? "bg-[#121212] border-[#ffb5d7]"
+                        ? "bg-[#121212] border-[#dde2ea]"
                         : "bg-[#121212]/70 border-[#353535] hover:border-white/40"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-[11px] font-mono text-[#ffb5d7] block">
+                        <span className="text-[11px] font-mono text-[#dde2ea] block">
                           @{item.user.username} · {item.user.role}
                         </span>
                         <h3 className="text-base font-medium text-white">
@@ -3191,7 +3191,7 @@ export default function AdminDashboardPage() {
                       <span className="text-xs text-[#8a8a8a]">
                         Total a Rendir:
                       </span>
-                      <span className="text-2xl font-medium text-[#ffb5d7]">
+                      <span className="text-2xl font-medium text-[#dde2ea]">
                         {formatARS(item.totalMoneyToRender)}
                       </span>
                     </div>
@@ -3229,7 +3229,7 @@ export default function AdminDashboardPage() {
                     <button
                       type="button"
                       onClick={() => setRendicionUserFilter("TODOS")}
-                      className="text-xs text-[#ffb5d7] underline cursor-pointer"
+                      className="text-xs text-[#dde2ea] underline cursor-pointer"
                     >
                       Ver todos los usuarios
                     </button>
@@ -3269,9 +3269,9 @@ export default function AdminDashboardPage() {
                           <td className="py-3 px-4">
                             <span className="font-medium text-white block">
                               {ord.approvedByName ||
-                                "Administrador General MAS30"}
+                                "Administrador General CLAP CLUB"}
                             </span>
-                            <span className="font-mono text-[11px] text-[#ffb5d7]">
+                            <span className="font-mono text-[11px] text-[#dde2ea]">
                               @{ord.approvedByUsername || "admin"}
                             </span>
                           </td>
@@ -3295,11 +3295,11 @@ export default function AdminDashboardPage() {
                                 Cortesía ($0)
                               </span>
                             ) : ord.issueType === "VENTA_MANUAL_ADMIN" ? (
-                              <span className="px-2 py-0.5 rounded bg-[#AF2C75]/40 text-[#ffb5d7] text-[11px]">
+                              <span className="px-2 py-0.5 rounded bg-white/15 text-[#dde2ea] text-[11px]">
                                 Venta Directa
                               </span>
                             ) : (
-                              <span className="px-2 py-0.5 rounded bg-[#AF2C75] text-white text-[11px]">
+                              <span className="px-2 py-0.5 rounded bg-[#2b303a] border border-white/20 text-white text-[11px]">
                                 Transferencia
                               </span>
                             )}
@@ -3307,7 +3307,7 @@ export default function AdminDashboardPage() {
                           <td className="py-3 px-4 text-center font-medium text-white">
                             {ord.quantity} QR(s)
                           </td>
-                          <td className="py-3 px-4 text-right font-medium text-[#ffb5d7] text-sm">
+                          <td className="py-3 px-4 text-right font-medium text-[#dde2ea] text-sm">
                             {formatARS(ord.totalAmount)}
                           </td>
                         </tr>
@@ -3378,14 +3378,14 @@ export default function AdminDashboardPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 items-end">
                   <div className="flex flex-col justify-end">
                     <label className="text-xs text-[#8a8a8a] mb-1.5 h-5 flex items-center truncate">
-                      Encabezado (Ej: MAS30)
+                      Encabezado (Ej: CLAP CLUB)
                     </label>
                     <input
                       type="text"
                       value={evTexts.headerLabel}
                       onChange={(e) => setEvText("headerLabel", e.target.value)}
-                      placeholder="MAS30 (dejá vacío para ocultar)"
-                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#ffb5d7]"
+                      placeholder="CLAP CLUB (dejá vacío para ocultar)"
+                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#dde2ea]"
                     />
                   </div>
                   <div className="flex flex-col justify-end">
@@ -3398,7 +3398,7 @@ export default function AdminDashboardPage() {
                       value={evTitle}
                       onChange={(e) => setEvTitle(e.target.value)}
                       placeholder="Ej: HALLOWEEN"
-                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#ffb5d7]"
+                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#dde2ea]"
                     />
                   </div>
                   <div className="flex flex-col justify-end">
@@ -3408,7 +3408,7 @@ export default function AdminDashboardPage() {
                     <select
                       value={evCategory}
                       onChange={(e) => setEvCategory(e.target.value)}
-                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#ffb5d7]"
+                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#dde2ea]"
                     >
                       <option value="Fiestas">Fiestas</option>
                       <option value="Festivales">Festivales</option>
@@ -3439,7 +3439,7 @@ export default function AdminDashboardPage() {
                       required
                       value={evDateLabel}
                       onChange={(e) => setEvDateLabel(e.target.value)}
-                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#ffb5d7]"
+                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#dde2ea]"
                     />
                   </div>
                   <div className="flex flex-col justify-end">
@@ -3451,7 +3451,7 @@ export default function AdminDashboardPage() {
                       required
                       value={evShortDate}
                       onChange={(e) => setEvShortDate(e.target.value)}
-                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#ffb5d7]"
+                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#dde2ea]"
                     />
                   </div>
                   <div className="flex flex-col justify-end">
@@ -3463,7 +3463,7 @@ export default function AdminDashboardPage() {
                       required
                       value={evTime}
                       onChange={(e) => setEvTime(e.target.value)}
-                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#ffb5d7]"
+                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#dde2ea]"
                     />
                   </div>
                 </div>
@@ -3479,7 +3479,7 @@ export default function AdminDashboardPage() {
                       value={evVenueName}
                       onChange={(e) => setEvVenueName(e.target.value)}
                       placeholder="CROBAR PALERMO"
-                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#ffb5d7]"
+                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#dde2ea]"
                     />
                   </div>
                   <div className="flex flex-col justify-end">
@@ -3492,7 +3492,7 @@ export default function AdminDashboardPage() {
                       value={evVenueAddress}
                       onChange={(e) => setEvVenueAddress(e.target.value)}
                       placeholder="Av. Marcelino Freyre s/n, Palermo"
-                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#ffb5d7]"
+                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#dde2ea]"
                     />
                   </div>
                   <div className="flex flex-col justify-end">
@@ -3504,7 +3504,7 @@ export default function AdminDashboardPage() {
                       value={evVenueCity}
                       onChange={(e) => setEvVenueCity(e.target.value)}
                       placeholder="Buenos Aires"
-                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#ffb5d7]"
+                      className="w-full h-10 px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white outline-none focus:border-[#dde2ea]"
                     />
                   </div>
                 </div>
@@ -3579,7 +3579,7 @@ export default function AdminDashboardPage() {
                 {/* Textos de la Sección "Información" del Evento */}
                 <div className="p-4 rounded-md bg-[#121212] border border-[#353535] space-y-3.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs uppercase text-[#ffb5d7] block">
+                    <span className="text-xs uppercase text-[#dde2ea] block">
                       Textos de &ldquo;Información&rdquo; del Evento
                     </span>
                     <span className="text-[10px] text-[#8a8a8a]">
@@ -3610,7 +3610,7 @@ export default function AdminDashboardPage() {
                       rows={3}
                       value={evDescription}
                       onChange={(e) => setEvDescription(e.target.value)}
-                      placeholder="Ej: Disfraces, pizza free y mucho modo MASTREINTA..."
+                      placeholder="Ej: Disfraces, pizza free y mucho modo CLAP CLUB..."
                       className="w-full px-3.5 py-2.5 rounded-md bg-[#1c1c1c] border border-[#353535] text-xs text-white"
                     />
                   </div>
@@ -3618,7 +3618,7 @@ export default function AdminDashboardPage() {
                   <div>
                     <label className="block text-xs text-[#8a8a8a] mb-1">
                       3° Línea · Texto de entradas y QR (ícono QR · usá{" "}
-                      <code className="text-[#ffb5d7]">{"{precio}"}</code> para
+                      <code className="text-[#dde2ea]">{"{precio}"}</code> para
                       mostrar el valor más bajo automáticamente)
                     </label>
                     <textarea
@@ -3650,7 +3650,7 @@ export default function AdminDashboardPage() {
 
                 {/* Visibilidad, Ocultar y Fecha de Lanzamiento Automático */}
                 <div className="p-4 rounded-md bg-[#121212] border border-[#353535] space-y-3.5">
-                  <span className="text-xs uppercase text-[#ffb5d7] block">
+                  <span className="text-xs uppercase text-[#dde2ea] block">
                     Visibilidad & Lanzamiento Automático
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
@@ -3684,11 +3684,11 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {/* CONFIGURACIÓN INTEGRAL DE MEDIOS DE PAGO DEL EVENTO (ALIAS, CBU Y MERCADO PAGO) */}
-                <div className="p-5 rounded-xl bg-[#151515] border-2 border-[#ffb5d7]/30 space-y-5">
+                <div className="p-5 rounded-xl bg-[#151515] border-2 border-[#dde2ea]/30 space-y-5">
                   <div className="border-b border-white/10 pb-3 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <span className="text-xs uppercase tracking-wider text-[#ffb5d7] font-bold block flex items-center gap-1.5">
-                        <Wallet className="w-4 h-4 text-[#ffb5d7]" />
+                      <span className="text-xs uppercase tracking-wider text-[#dde2ea] font-bold block flex items-center gap-1.5">
+                        <Wallet className="w-4 h-4 text-[#dde2ea]" />
                         Configuración de Medios de Pago del Evento
                       </span>
                       <p className="text-xs text-[#8a8a8a] mt-0.5">
@@ -3734,8 +3734,8 @@ export default function AdminDashboardPage() {
                               alias: e.target.value,
                             })
                           }
-                          placeholder="Ej: MAS30.EVENTOS"
-                          className="w-full px-3 py-2 rounded bg-[#121212] border border-[#353535] text-xs font-mono text-white focus:border-[#ffb5d7] outline-none"
+                          placeholder="Ej: CLAPCLUB.EVENTOS"
+                          className="w-full px-3 py-2 rounded bg-[#121212] border border-[#353535] text-xs font-mono text-white focus:border-[#dde2ea] outline-none"
                         />
                       </div>
                       <div>
@@ -3752,7 +3752,7 @@ export default function AdminDashboardPage() {
                             })
                           }
                           placeholder="Ej: 00000031000..."
-                          className="w-full px-3 py-2 rounded bg-[#121212] border border-[#353535] text-xs font-mono text-white focus:border-[#ffb5d7] outline-none"
+                          className="w-full px-3 py-2 rounded bg-[#121212] border border-[#353535] text-xs font-mono text-white focus:border-[#dde2ea] outline-none"
                         />
                       </div>
                     </div>
@@ -3788,7 +3788,7 @@ export default function AdminDashboardPage() {
                               accountHolder: e.target.value,
                             })
                           }
-                          placeholder="Ej: MAS30 Producciones"
+                          placeholder="Ej: CLAP CLUB Producciones"
                           className="w-full px-3 py-2 rounded bg-[#121212] border border-[#353535] text-xs text-white"
                         />
                       </div>
@@ -3952,7 +3952,7 @@ export default function AdminDashboardPage() {
 
               {/* WhatsApp del Organizador y Redes Sociales del Evento */}
                 <div className="p-4 rounded-md bg-[#121212] border border-[#353535] space-y-3.5">
-                  <span className="text-xs uppercase text-[#ffb5d7] block">
+                  <span className="text-xs uppercase text-[#dde2ea] block">
                     WhatsApp del Organizador & Redes Sociales del Evento
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -3978,7 +3978,7 @@ export default function AdminDashboardPage() {
                         type="text"
                         value={evInstagramUrl}
                         onChange={(e) => setEvInstagramUrl(e.target.value)}
-                        placeholder="https://instagram.com/mas30.eventos"
+                        placeholder="https://instagram.com/clapclub.eventos"
                         className="w-full px-3 py-2 rounded bg-[#1c1c1c] border border-[#353535] text-xs text-white"
                       />
                     </div>
@@ -3990,7 +3990,7 @@ export default function AdminDashboardPage() {
                         type="text"
                         value={evTiktokUrl}
                         onChange={(e) => setEvTiktokUrl(e.target.value)}
-                        placeholder="https://tiktok.com/@mas30"
+                        placeholder="https://tiktok.com/@clapclub"
                         className="w-full px-3 py-2 rounded bg-[#1c1c1c] border border-[#353535] text-xs text-white"
                       />
                     </div>
@@ -4044,8 +4044,8 @@ export default function AdminDashboardPage() {
                   <div>
                     <label className="block text-xs text-[#8a8a8a] mb-1">
                       Mensaje automático de WhatsApp (podés usar{" "}
-                      <code className="text-[#ffb5d7]">{"{evento}"}</code> y{" "}
-                      <code className="text-[#ffb5d7]">{"{fecha}"}</code>)
+                      <code className="text-[#dde2ea]">{"{evento}"}</code> y{" "}
+                      <code className="text-[#dde2ea]">{"{fecha}"}</code>)
                     </label>
                     <input
                       type="text"
@@ -4061,7 +4061,7 @@ export default function AdminDashboardPage() {
                 {/* Tandas de Precios */}
                 <div className="space-y-2.5 pt-2 border-t border-white/10">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs text-[#ffb5d7]">
+                    <label className="text-xs text-[#dde2ea]">
                       Precios y Tandas de Entradas
                     </label>
                     <button
@@ -4154,7 +4154,7 @@ export default function AdminDashboardPage() {
                           />
                         </div>
                         <div className="sm:col-span-2">
-                          <span className="block text-[10px] text-[#ffb5d7] mb-0.5">
+                          <span className="block text-[10px] text-[#dde2ea] mb-0.5">
                             Cant. QR / Accesos
                           </span>
                           <input
@@ -4178,7 +4178,7 @@ export default function AdminDashboardPage() {
                               )
                             }
                             placeholder="QRs (ej: 4)"
-                            className="w-full px-2.5 py-1.5 rounded bg-[#1c1c1c] border border-[#ffb5d7]/40 text-xs font-medium text-white"
+                            className="w-full px-2.5 py-1.5 rounded bg-[#1c1c1c] border border-[#dde2ea]/40 text-xs font-medium text-white"
                           />
                         </div>
                         <button
@@ -4226,7 +4226,7 @@ export default function AdminDashboardPage() {
                               : 0;
                             return (
                               <>
-                                <span className="text-[#ffb5d7] font-medium">
+                                <span className="text-[#dde2ea] font-medium">
                                   Vendidos: {actualTierSold}
                                 </span>
                                 <span className="text-white/30">|</span>
@@ -4332,7 +4332,7 @@ export default function AdminDashboardPage() {
                     className={`p-4 rounded-lg bg-[#1c1c1c] border flex items-center gap-4 ${
                       isPublicNow
                         ? "border-transparent"
-                        : "border-[#ffb5d7]/30 opacity-80"
+                        : "border-[#dde2ea]/30 opacity-80"
                     }`}
                   >
                     <div className="w-16 h-16 rounded overflow-hidden shrink-0">
@@ -4344,7 +4344,7 @@ export default function AdminDashboardPage() {
                           {ev.dateLabel}
                         </span>
                         {ev.createdByUsername && (
-                          <span className="px-1.5 py-0.5 rounded bg-[#353535] text-[10px] text-[#ffb5d7] font-mono">
+                          <span className="px-1.5 py-0.5 rounded bg-[#353535] text-[10px] text-[#dde2ea] font-mono">
                             @{ev.createdByUsername}
                           </span>
                         )}
@@ -4353,7 +4353,7 @@ export default function AdminDashboardPage() {
                             Oculto
                           </span>
                         ) : isScheduledFuture ? (
-                          <span className="px-2 py-0.5 rounded bg-[#353535] text-[#ffb5d7] text-[10px] font-medium inline-flex items-center gap-1">
+                          <span className="px-2 py-0.5 rounded bg-[#353535] text-[#dde2ea] text-[10px] font-medium inline-flex items-center gap-1">
                             <Clock className="w-3 h-3" />
                             Sale:{" "}
                             {new Date(ev.publishAt!).toLocaleString("es-AR", {
@@ -4399,7 +4399,7 @@ export default function AdminDashboardPage() {
                           return (
                             <>
                               <div className="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-white/10">
-                                <span className="text-[#ffb5d7] font-medium">
+                                <span className="text-[#dde2ea] font-medium">
                                   Vendidos: {totalSold} ({eventQRsIssued} QRs)
                                 </span>
                                 <span className="text-emerald-400 font-medium">
@@ -4413,14 +4413,14 @@ export default function AdminDashboardPage() {
                                     {analytics.eventStats[ev.id]?.views || 0}
                                   </strong>
                                   {analytics.eventStats[ev.id]?.dailyVisits?.[getArgentinaDateKey()] ? (
-                                    <span className="text-[10px] text-[#ffb5d7] ml-1 font-mono">
+                                    <span className="text-[10px] text-[#dde2ea] ml-1 font-mono">
                                       (Hoy: {analytics.eventStats[ev.id]?.dailyVisits?.[getArgentinaDateKey()]})
                                     </span>
                                   ) : null}
                                 </span>
                                 <span>
                                   💬 Clics WhatsApp:{" "}
-                                  <strong className="text-[#ffb5d7]">
+                                  <strong className="text-[#dde2ea]">
                                     {analytics.eventStats[ev.id]?.whatsappClicks || 0}
                                   </strong>
                                 </span>
@@ -4451,7 +4451,7 @@ export default function AdminDashboardPage() {
                                         {t.name}
                                       </span>
                                       <span className="shrink-0">
-                                        <strong className="text-[#ffb5d7]">
+                                        <strong className="text-[#dde2ea]">
                                           {tierActualSold} vend.
                                         </strong>{" "}
                                         ·{" "}
@@ -4478,7 +4478,7 @@ export default function AdminDashboardPage() {
                           Editar
                         </button>
 
-                        <label className="px-2.5 py-1 rounded-sm bg-[#AF2C75]/30 hover:bg-[#AF2C75]/50 border border-[#ffb5d7]/30 text-xs text-[#ffb5d7] flex items-center gap-1 cursor-pointer transition-colors">
+                        <label className="px-2.5 py-1 rounded-sm bg-white/10 hover:bg-white/20 border border-white/25 text-xs text-[#dde2ea] flex items-center gap-1 cursor-pointer transition-colors">
                           <Upload className="w-3 h-3" />
                           <span>
                             {uploadingEventFlyerId === ev.id
@@ -4573,7 +4573,7 @@ export default function AdminDashboardPage() {
             <div className="rounded-lg bg-[#1c1c1c] p-6 sm:p-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[#ffb5d7] text-xs uppercase font-medium">
+                  <div className="flex items-center gap-2 text-[#dde2ea] text-xs uppercase font-medium">
                     <BarChart3 className="w-4 h-4" />
                     Tráfico en Tiempo Real & Visibilidad
                   </div>
@@ -4584,7 +4584,7 @@ export default function AdminDashboardPage() {
                     <span>
                       Mide el ingreso de personas a la web y las visitas a cada evento día por día.
                     </span>
-                    <span className="px-2 py-0.5 rounded bg-[#252525] text-[#ffb5d7] text-[11px] font-mono">
+                    <span className="px-2 py-0.5 rounded bg-[#252525] text-[#dde2ea] text-[11px] font-mono">
                       Zona horaria: Buenos Aires (GMT-3)
                     </span>
                   </div>
@@ -4641,7 +4641,7 @@ export default function AdminDashboardPage() {
                       <p className="text-3xl font-medium text-white">
                         {analytics.totalSiteVisits}
                       </p>
-                      <p className="text-xs text-[#ffb5d7]">
+                      <p className="text-xs text-[#dde2ea]">
                         Hoy ({formatArgentinaDate(todayKey, { includeWeekday: true })}): {todayVisits} visitas
                       </p>
                     </div>
@@ -4662,7 +4662,7 @@ export default function AdminDashboardPage() {
                       <span className="text-xs text-[#8a8a8a] block">
                         Vistas de Eventos (Flyers Abiertos)
                       </span>
-                      <p className="text-3xl font-medium text-[#ffb5d7]">
+                      <p className="text-3xl font-medium text-[#dde2ea]">
                         {totalEventViews}
                       </p>
                       <p className="text-xs text-[#8a8a8a]">
@@ -4785,7 +4785,7 @@ export default function AdminDashboardPage() {
                                       Visible en Web
                                     </span>
                                   ) : (
-                                    <span className="px-2 py-0.5 rounded bg-[#353535] text-[#ffb5d7] text-[11px]">
+                                    <span className="px-2 py-0.5 rounded bg-[#353535] text-[#dde2ea] text-[11px]">
                                       Programado
                                     </span>
                                   )}
@@ -4794,12 +4794,12 @@ export default function AdminDashboardPage() {
                                   <span className="text-base font-semibold text-white block">
                                     {st.views}
                                   </span>
-                                  <span className="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] bg-[#ffb5d7]/10 text-[#ffb5d7] font-medium font-mono">
+                                  <span className="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] bg-[#dde2ea]/10 text-[#dde2ea] font-medium font-mono">
                                     Hoy: {todayCount}
                                   </span>
                                   <div className="w-24 mx-auto h-1.5 rounded-full bg-[#2a2a2a] overflow-hidden mt-1">
                                     <div
-                                      className="h-full bg-[#ffb5d7]"
+                                      className="h-full bg-[#dde2ea]"
                                       style={{ width: `${pct}%` }}
                                     />
                                   </div>
@@ -4811,7 +4811,7 @@ export default function AdminDashboardPage() {
                                         [ev.id]: !prev[ev.id],
                                       }))
                                     }
-                                    className="mt-1 text-[11px] text-[#ffb5d7] hover:underline inline-flex items-center gap-1 font-medium cursor-pointer"
+                                    className="mt-1 text-[11px] text-[#dde2ea] hover:underline inline-flex items-center gap-1 font-medium cursor-pointer"
                                   >
                                     {isExpanded
                                       ? "Ocultar días ▲"
@@ -4823,7 +4823,7 @@ export default function AdminDashboardPage() {
                                   pág.
                                 </td>
                                 <td className="py-3.5 px-4 text-center">
-                                  <span className="px-2.5 py-1 rounded bg-[#252525] text-[#ffb5d7] font-medium">
+                                  <span className="px-2.5 py-1 rounded bg-[#252525] text-[#dde2ea] font-medium">
                                     {st.whatsappClicks || 0}
                                   </span>
                                 </td>
@@ -4859,7 +4859,7 @@ export default function AdminDashboardPage() {
                                         </div>
                                         <span className="text-xs text-[#8a8a8a]">
                                           Total acumulado:{" "}
-                                          <strong className="text-[#ffb5d7]">
+                                          <strong className="text-[#dde2ea]">
                                             {st.views}
                                           </strong>{" "}
                                           visitas | Hoy:{" "}
@@ -4890,7 +4890,7 @@ export default function AdminDashboardPage() {
                                                   key={dKey}
                                                   className={`p-2.5 rounded border text-center transition-all ${
                                                     isDayToday
-                                                      ? "bg-[#ffb5d7]/10 border-[#ffb5d7]/50 ring-1 ring-[#ffb5d7]/30"
+                                                      ? "bg-[#dde2ea]/10 border-[#dde2ea]/50 ring-1 ring-[#dde2ea]/30"
                                                       : "bg-[#161616] border-[#303030]"
                                                   }`}
                                                 >
@@ -4903,7 +4903,7 @@ export default function AdminDashboardPage() {
                                                       }
                                                     </span>
                                                     {isDayToday && (
-                                                      <span className="px-1 py-0.2 rounded bg-[#ffb5d7] text-black font-semibold text-[9px]">
+                                                      <span className="px-1 py-0.2 rounded bg-[#dde2ea] text-black font-semibold text-[9px]">
                                                         HOY
                                                       </span>
                                                     )}
@@ -4911,7 +4911,7 @@ export default function AdminDashboardPage() {
                                                   <span className="text-xs text-white block font-mono font-medium">
                                                     {formatArgentinaDate(dKey)}
                                                   </span>
-                                                  <strong className="text-lg text-[#ffb5d7] block mt-0.5">
+                                                  <strong className="text-lg text-[#dde2ea] block mt-0.5">
                                                     {count}
                                                   </strong>
                                                   <span className="text-[10px] text-[#8a8a8a] block">
@@ -4940,7 +4940,7 @@ export default function AdminDashboardPage() {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="space-y-0.5">
                     <h3 className="text-base font-medium text-white flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-[#ffb5d7]" />
+                      <Calendar className="w-4 h-4 text-[#dde2ea]" />
                       Detalle Día por Día de Visitas por Evento
                     </h3>
                     <p className="text-xs text-[#8a8a8a]">
@@ -4954,7 +4954,7 @@ export default function AdminDashboardPage() {
                     <select
                       value={dailyVisitsEventFilter}
                       onChange={(e) => setDailyVisitsEventFilter(e.target.value)}
-                      className="bg-[#121212] border border-[#353535] text-white text-xs rounded px-3 py-1.5 focus:border-[#ffb5d7] focus:outline-none"
+                      className="bg-[#121212] border border-[#353535] text-white text-xs rounded px-3 py-1.5 focus:border-[#dde2ea] focus:outline-none"
                     >
                       <option value="TODOS">Todos los eventos (Comparativa)</option>
                       {visibleEvents.map((ev) => (
@@ -5008,7 +5008,7 @@ export default function AdminDashboardPage() {
                                   {ev.title}
                                 </th>
                               ))}
-                              <th className="py-3 px-4 text-center text-[#ffb5d7]">
+                              <th className="py-3 px-4 text-center text-[#dde2ea]">
                                 Total Vistas Eventos
                               </th>
                             </tr>
@@ -5024,7 +5024,7 @@ export default function AdminDashboardPage() {
                                 <tr
                                   key={dKey}
                                   className={`hover:bg-[#1c1c1c] ${
-                                    isToday ? "bg-[#ffb5d7]/5 font-semibold" : ""
+                                    isToday ? "bg-[#dde2ea]/5 font-semibold" : ""
                                   }`}
                                 >
                                   <td className="py-3 px-4">
@@ -5035,7 +5035,7 @@ export default function AdminDashboardPage() {
                                         })}
                                       </span>
                                       {isToday && (
-                                        <span className="px-1.5 py-0.5 rounded bg-[#ffb5d7] text-black text-[9px] font-bold uppercase">
+                                        <span className="px-1.5 py-0.5 rounded bg-[#dde2ea] text-black text-[9px] font-bold uppercase">
                                           Hoy
                                         </span>
                                       )}
@@ -5065,7 +5065,7 @@ export default function AdminDashboardPage() {
                                         className="py-3 px-4 text-center"
                                       >
                                         {c > 0 ? (
-                                          <span className="px-2 py-0.5 rounded bg-[#ffb5d7]/15 text-[#ffb5d7] font-semibold">
+                                          <span className="px-2 py-0.5 rounded bg-[#dde2ea]/15 text-[#dde2ea] font-semibold">
                                             {c}
                                           </span>
                                         ) : (
@@ -5076,7 +5076,7 @@ export default function AdminDashboardPage() {
                                       </td>
                                     );
                                   })}
-                                  <td className="py-3 px-4 text-center text-[#ffb5d7] font-semibold">
+                                  <td className="py-3 px-4 text-center text-[#dde2ea] font-semibold">
                                     {dayEventsTotal > 0 ? (
                                       dayEventsTotal
                                     ) : (
@@ -5123,7 +5123,7 @@ export default function AdminDashboardPage() {
                           <span className="text-[11px] text-[#8a8a8a] block">
                             Visitas Totales
                           </span>
-                          <span className="text-xl font-bold text-[#ffb5d7]">
+                          <span className="text-xl font-bold text-[#dde2ea]">
                             {eventTotal}
                           </span>
                         </div>
@@ -5181,7 +5181,7 @@ export default function AdminDashboardPage() {
                                       key={dKey}
                                       className={`hover:bg-[#1c1c1c] ${
                                         isToday
-                                          ? "bg-[#ffb5d7]/5 font-semibold"
+                                          ? "bg-[#dde2ea]/5 font-semibold"
                                           : ""
                                       }`}
                                     >
@@ -5193,7 +5193,7 @@ export default function AdminDashboardPage() {
                                             })}
                                           </span>
                                           {isToday && (
-                                            <span className="px-1.5 py-0.5 rounded bg-[#ffb5d7] text-black text-[9px] font-bold">
+                                            <span className="px-1.5 py-0.5 rounded bg-[#dde2ea] text-black text-[9px] font-bold">
                                               HOY
                                             </span>
                                           )}
@@ -5203,7 +5203,7 @@ export default function AdminDashboardPage() {
                                         </span>
                                       </td>
                                       <td className="py-3 px-4 text-center">
-                                        <span className="text-base font-bold text-[#ffb5d7]">
+                                        <span className="text-base font-bold text-[#dde2ea]">
                                           {count}
                                         </span>
                                       </td>
@@ -5213,7 +5213,7 @@ export default function AdminDashboardPage() {
                                       <td className="py-3 px-4">
                                         <div className="w-full max-w-xs h-2 rounded-full bg-[#2a2a2a] overflow-hidden">
                                           <div
-                                            className="h-full bg-[#ffb5d7]"
+                                            className="h-full bg-[#dde2ea]"
                                             style={{ width: `${pct}%` }}
                                           />
                                         </div>
@@ -5252,7 +5252,7 @@ export default function AdminDashboardPage() {
                             key={dateStr}
                             className={`p-3 rounded-md border text-center transition-all ${
                               isToday
-                                ? "bg-[#ffb5d7]/10 border-[#ffb5d7]/50 ring-1 ring-[#ffb5d7]/30"
+                                ? "bg-[#dde2ea]/10 border-[#dde2ea]/50 ring-1 ring-[#dde2ea]/30"
                                 : "bg-[#121212] border-[#353535]"
                             }`}
                           >
@@ -5266,7 +5266,7 @@ export default function AdminDashboardPage() {
                             <span className="text-xs text-white block font-mono font-medium">
                               {formatArgentinaDate(dateStr)}
                             </span>
-                            <strong className="text-lg text-[#ffb5d7] block mt-1">
+                            <strong className="text-lg text-[#dde2ea] block mt-1">
                               {count}
                             </strong>
                             <span className="text-[10px] text-[#8a8a8a] block">
@@ -5288,7 +5288,7 @@ export default function AdminDashboardPage() {
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1">
                 <h2 className="text-2xl font-normal text-white flex items-center gap-2">
-                  <QrCode className="w-6 h-6 text-[#ffb5d7]" />
+                  <QrCode className="w-6 h-6 text-[#dde2ea]" />
                   Padrón de Tickets QR Individuales
                   <span className="text-sm font-mono text-[#8a8a8a]">
                     ({filteredTickets.length} de {visibleTickets.length})
@@ -5332,7 +5332,7 @@ export default function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={handleExportTicketsPDF}
-                  className="px-3.5 py-2 rounded-[3px] bg-[#ffb5d7] hover:bg-[#ffb5d7]/90 text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-all shadow-sm"
+                  className="px-3.5 py-2 rounded-[3px] bg-[#dde2ea] hover:bg-[#dde2ea]/90 text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-all shadow-sm"
                   title="Exportar padrón filtrado para imprimir o guardar como PDF"
                 >
                   <Printer className="w-4 h-4" />
@@ -5376,7 +5376,7 @@ export default function AdminDashboardPage() {
                   <select
                     value={ticketEventFilter}
                     onChange={(e) => setTicketEventFilter(e.target.value)}
-                    className="bg-[#121212] border border-[#353535] text-white text-xs rounded px-3 py-1.5 focus:border-[#ffb5d7] focus:outline-none cursor-pointer max-w-[240px] truncate"
+                    className="bg-[#121212] border border-[#353535] text-white text-xs rounded px-3 py-1.5 focus:border-[#dde2ea] focus:outline-none cursor-pointer max-w-[240px] truncate"
                   >
                     <option value="TODOS">Todos los Eventos ({visibleTickets.length})</option>
                     {visibleEvents.map((ev) => {
@@ -5495,7 +5495,7 @@ export default function AdminDashboardPage() {
                                 {t.buyerPhone && (
                                   <span>Tel: {t.buyerPhone}</span>
                                 )}
-                                {t.buyerEmail && !t.buyerEmail.endsWith("@mas30.com") && (
+                                {t.buyerEmail && !t.buyerEmail.endsWith("@mas30.com") && !t.buyerEmail.endsWith("@clapclub.com") && (
                                   <span>Email: {t.buyerEmail}</span>
                                 )}
                               </div>
@@ -5511,7 +5511,7 @@ export default function AdminDashboardPage() {
                                 {t.eventDateLabel}
                               </span>
                             </td>
-                            <td className="py-3 px-4 text-[#ffb5d7]">
+                            <td className="py-3 px-4 text-[#dde2ea]">
                               {t.tierName}
                             </td>
                             <td className="py-3 px-4 text-center">
@@ -5520,7 +5520,7 @@ export default function AdminDashboardPage() {
                                   <Check className="w-3 h-3" /> Válido
                                 </span>
                               ) : isUsed ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-pink-950 text-pink-300 border border-pink-800/40 text-[11px] font-semibold">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#2b303a] text-[#dde2ea] border border-white/20 text-[11px] font-semibold">
                                   ✓ Ingresado
                                 </span>
                               ) : (
@@ -5532,7 +5532,7 @@ export default function AdminDashboardPage() {
                             <td className="py-3 px-4 text-center text-xs whitespace-nowrap">
                               {t.scannedAt ? (
                                 <div className="space-y-0.5 inline-block text-left">
-                                  <span className="text-[#ffb5d7] font-medium block">
+                                  <span className="text-[#dde2ea] font-medium block">
                                     {formatArgentinaDateTime(t.scannedAt)}
                                   </span>
                                   <div className="flex items-center gap-1.5 text-[10px]">
@@ -5617,7 +5617,7 @@ export default function AdminDashboardPage() {
                       
                       {/* BARRA DE CONTROL DE ACCESO INFERIOR */}
                       {isUsed && t.scannedAt && (
-                        <div className="px-3 py-1.5 bg-[#0e0e0e] border-t border-[#222] text-[10px] text-[#ffb5d7] flex flex-wrap items-center justify-between gap-1">
+                        <div className="px-3 py-1.5 bg-[#0e0e0e] border-t border-[#222] text-[10px] text-[#dde2ea] flex flex-wrap items-center justify-between gap-1">
                           <span className="flex items-center gap-1">
                             <Clock className="w-3 h-3" />
                             {formatArgentinaDateTime(t.scannedAt)}
@@ -5640,7 +5640,7 @@ export default function AdminDashboardPage() {
                               VÁLIDO
                             </span>
                           ) : isUsed ? (
-                            <span className="px-2 py-0.5 rounded bg-pink-950 text-pink-300 text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded bg-[#2b303a] text-[#dde2ea] border border-white/20 text-[10px] font-bold">
                               INGRESADO
                             </span>
                           ) : (
@@ -5713,7 +5713,7 @@ export default function AdminDashboardPage() {
             <div className="lg:col-span-5 rounded-lg bg-[#1c1c1c] p-6 sm:p-8 space-y-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-xs uppercase text-[#ffb5d7] block mb-1">
+                  <span className="text-xs uppercase text-[#dde2ea] block mb-1">
                     Preguntas Frecuentes (FAQ) & Consultas
                   </span>
                   <h2 className="text-2xl font-normal text-white">
@@ -5728,12 +5728,12 @@ export default function AdminDashboardPage() {
                     onClick={() => {
                       setEditingInquiryId(null);
                       setFaqEventId("ALL");
-                      setFaqAuthorName("Preguntas Frecuentes MAS30");
+                      setFaqAuthorName("Preguntas Frecuentes CLAP CLUB");
                       setFaqQuestion("");
                       setFaqAnswer("");
                       setFaqIsPublic(true);
                     }}
-                    className="text-xs text-[#ffb5d7] underline cursor-pointer"
+                    className="text-xs text-[#dde2ea] underline cursor-pointer"
                   >
                     Cancelar edición
                   </button>
@@ -5741,7 +5741,7 @@ export default function AdminDashboardPage() {
               </div>
 
               {faqSavedMsg && (
-                <div className="p-3 rounded bg-[#353535] text-xs text-[#ffb5d7]">
+                <div className="p-3 rounded bg-[#353535] text-xs text-[#dde2ea]">
                   {faqSavedMsg}
                 </div>
               )}
@@ -5761,10 +5761,10 @@ export default function AdminDashboardPage() {
                     eventTitle:
                       faqEventId === "ALL"
                         ? "Todos los Eventos (General)"
-                        : selectedEv?.title || "Evento MAS30",
+                        : selectedEv?.title || "Evento CLAP CLUB",
                     name:
-                      faqAuthorName.trim() || "Preguntas Frecuentes MAS30",
-                    email: existing?.email || "info@mas30.com",
+                      faqAuthorName.trim() || "Preguntas Frecuentes CLAP CLUB",
+                    email: existing?.email || "info@clapclub.com",
                     phone: existing?.phone || "+5491155553030",
                     message: faqQuestion.trim(),
                     reply: faqAnswer.trim() || undefined,
@@ -5779,7 +5779,7 @@ export default function AdminDashboardPage() {
                   setEditingInquiryId(null);
                   setFaqQuestion("");
                   setFaqAnswer("");
-                  setFaqAuthorName("Preguntas Frecuentes MAS30");
+                  setFaqAuthorName("Preguntas Frecuentes CLAP CLUB");
                   setFaqSavedMsg(
                     editingInquiryId
                       ? "✓ Pregunta y respuesta actualizada con éxito."
@@ -5817,7 +5817,7 @@ export default function AdminDashboardPage() {
                     type="text"
                     value={faqAuthorName}
                     onChange={(e) => setFaqAuthorName(e.target.value)}
-                    placeholder="Ej: Preguntas Frecuentes MAS30 o nombre del asistente"
+                    placeholder="Ej: Preguntas Frecuentes CLAP CLUB o nombre del asistente"
                     className="w-full px-3.5 py-2.5 rounded-md bg-[#121212] border border-[#353535] text-xs text-white"
                   />
                 </div>
@@ -5838,7 +5838,7 @@ export default function AdminDashboardPage() {
 
                 <div>
                   <label className="block text-xs text-[#8a8a8a] mb-1">
-                    Respuesta Oficial de MAS30
+                    Respuesta Oficial de CLAP CLUB
                   </label>
                   <textarea
                     rows={4}
@@ -5885,7 +5885,7 @@ export default function AdminDashboardPage() {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="px-2.5 py-1 rounded-sm bg-[#353535] text-xs text-[#ffb5d7]">
+                        <span className="px-2.5 py-1 rounded-sm bg-[#353535] text-xs text-[#dde2ea]">
                           {inq.eventId === "ALL" || !inq.eventTitle
                             ? "Todos los Eventos"
                             : `Evento: ${inq.eventTitle}`}
@@ -5893,7 +5893,7 @@ export default function AdminDashboardPage() {
                         <span
                           className={`px-2 py-0.5 rounded-sm text-[11px] ${
                             inq.isPublic && inq.reply
-                              ? "bg-[#AF2C75] text-white"
+                              ? "bg-[#2b303a] border border-white/20 text-white"
                               : "bg-[#121212] text-[#8a8a8a]"
                           }`}
                         >
@@ -5935,7 +5935,7 @@ export default function AdminDashboardPage() {
 
                     <div className="text-xs text-[#8a8a8a]">
                       Autor: <strong className="text-white">{inq.name}</strong>
-                      {inq.email && inq.email !== "info@mas30.com"
+                      {inq.email && inq.email !== "info@mas30.com" && inq.email !== "info@clapclub.com"
                         ? ` · ${inq.email}`
                         : ""}
                     </div>
@@ -5963,7 +5963,7 @@ export default function AdminDashboardPage() {
                               [inq.id]: e.target.value,
                             }))
                           }
-                          placeholder="Escribir o editar respuesta oficial de MAS30..."
+                          placeholder="Escribir o editar respuesta oficial de CLAP CLUB..."
                           className="flex-1 px-3.5 py-2.5 rounded-md bg-[#121212] border border-[#353535] text-xs text-white"
                         />
                         <button
@@ -5990,8 +5990,8 @@ export default function AdminDashboardPage() {
         {activeTab === "usuarios_roles" && (isSuper || permissions.canManageUsers) && (
           <div className="space-y-10">
             {/* BANNER INFORMATIVO */}
-            <div className="rounded-lg bg-gradient-to-r from-[#2a1322] via-[#1c1c1c] to-[#1c1c1c] p-6 sm:p-8 border border-[#ffb5d7]/30 space-y-3">
-              <div className="flex items-center gap-2 text-[#ffb5d7] text-xs uppercase tracking-wider">
+            <div className="rounded-lg bg-gradient-to-r from-[#2a1322] via-[#1c1c1c] to-[#1c1c1c] p-6 sm:p-8 border border-[#dde2ea]/30 space-y-3">
+              <div className="flex items-center gap-2 text-[#dde2ea] text-xs uppercase tracking-wider">
                 <Users className="w-4 h-4" />
                 Panel de Usuarios & Control de Accesos
               </div>
@@ -6008,7 +6008,7 @@ export default function AdminDashboardPage() {
               {/* Formulario Usuario */}
               <div className="lg:col-span-5 rounded-lg bg-[#1c1c1c] p-6 sm:p-8 space-y-5">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-[#ffb5d7] text-xs uppercase">
+                  <div className="flex items-center gap-2 text-[#dde2ea] text-xs uppercase">
                     <UserCheck className="w-4 h-4" />
                     {editingUserId ? "Editar Usuario & Asignación" : "Nuevo Usuario"}
                   </div>
@@ -6118,7 +6118,7 @@ export default function AdminDashboardPage() {
                         type="email"
                         value={newUserEmail}
                         onChange={(e) => setNewUserEmail(e.target.value)}
-                        placeholder="Ej: operador@mastreinta.com"
+                        placeholder="Ej: operador@clapclub.com"
                         className="w-full px-3.5 py-2.5 rounded-md bg-[#121212] border border-[#353535] text-xs text-white"
                       />
                     </div>
@@ -6135,7 +6135,7 @@ export default function AdminDashboardPage() {
                           <button
                             type="button"
                             onClick={() => setUserAssignedEventIds(events.map((e) => e.id))}
-                            className="text-[11px] text-[#ffb5d7] hover:underline"
+                            className="text-[11px] text-[#dde2ea] hover:underline"
                           >
                             Todos
                           </button>
@@ -6236,7 +6236,7 @@ export default function AdminDashboardPage() {
                               <span className="text-sm font-medium text-white">
                                 {u.fullName}
                               </span>
-                              <span className="px-2 py-0.5 rounded bg-[#353535] text-[10px] text-[#ffb5d7] font-mono">
+                              <span className="px-2 py-0.5 rounded bg-[#353535] text-[10px] text-[#dde2ea] font-mono">
                                 {roleDef?.label || u.role}
                               </span>
                               {isUserSuper && (
@@ -6250,15 +6250,15 @@ export default function AdminDashboardPage() {
                               {u.email && (
                                 <> · Email: <strong className="text-white">{u.email}</strong></>
                               )}
-                              {" "}· Clave: <strong className="text-[#ffb5d7]">••••••••</strong>
+                              {" "}· Clave: <strong className="text-[#dde2ea]">••••••••</strong>
                             </p>
                           </div>
 
                           <div className="flex items-center gap-2">
                             {u.email && (
                               <a
-                                href={`mailto:${u.email}?subject=${encodeURIComponent("Accesos al Panel MAS30")}&body=${encodeURIComponent(`¡Hola ${u.fullName}!\n\nTe compartimos los datos de acceso al panel de control de MASTREINTA:\n\n• Panel: ${typeof window !== "undefined" ? window.location.origin : "https://mastreinta.vercel.app"}/admin\n• Usuario: ${u.username}\n• Rol: ${roleDef?.label || u.role}\n\nIngresá con tu usuario y contraseña designada.`)}`}
-                                className="p-1.5 rounded bg-[#252525] hover:bg-[#353535] text-[#ffb5d7] cursor-pointer"
+                                href={`mailto:${u.email}?subject=${encodeURIComponent("Accesos al Panel CLAP CLUB")}&body=${encodeURIComponent(`¡Hola ${u.fullName}!\n\nTe compartimos los datos de acceso al panel de control de CLAP CLUB:\n\n• Panel: ${typeof window !== "undefined" ? window.location.origin : "https://mastreinta.vercel.app"}/admin\n• Usuario: ${u.username}\n• Rol: ${roleDef?.label || u.role}\n\nIngresá con tu usuario y contraseña designada.`)}`}
+                                className="p-1.5 rounded bg-[#252525] hover:bg-[#353535] text-[#dde2ea] cursor-pointer"
                                 title="Enviar credenciales de acceso por email"
                               >
                                 <Mail className="w-3.5 h-3.5" />
@@ -6338,7 +6338,7 @@ export default function AdminDashboardPage() {
             <div className="pt-8 border-t border-[#353535]/80 space-y-4">
               <div className="space-y-1">
                 <h3 className="text-xl font-normal text-white flex items-center gap-2">
-                  <SlidersHorizontal className="w-5 h-5 text-[#ffb5d7]" />
+                  <SlidersHorizontal className="w-5 h-5 text-[#dde2ea]" />
                   Definición de Roles & Plantillas de Permisos
                 </h3>
                 <p className="text-xs text-[#8a8a8a]">
@@ -6349,7 +6349,7 @@ export default function AdminDashboardPage() {
               {/* Formulario Rol */}
               <div className="lg:col-span-5 rounded-lg bg-[#1c1c1c] p-6 sm:p-8 space-y-5">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-[#ffb5d7] text-xs uppercase">
+                  <div className="flex items-center gap-2 text-[#dde2ea] text-xs uppercase">
                     <SlidersHorizontal className="w-4 h-4" />
                     {editingRoleId ? "Modificar Rol" : "Nuevo Rol Personalizado"}
                   </div>
@@ -6445,7 +6445,7 @@ export default function AdminDashboardPage() {
 
                     {/* Bloque: Reservas y Ventas */}
                     <div className="p-3 rounded bg-[#121212] border border-[#353535] space-y-2">
-                      <span className="text-[11px] text-[#ffb5d7] font-medium block">
+                      <span className="text-[11px] text-[#dde2ea] font-medium block">
                         Órdenes & Ventas
                       </span>
                       <label className="flex items-center gap-2 text-xs text-white/90 cursor-pointer">
@@ -6494,7 +6494,7 @@ export default function AdminDashboardPage() {
 
                     {/* Bloque: Eventos */}
                     <div className="p-3 rounded bg-[#121212] border border-[#353535] space-y-2">
-                      <span className="text-[11px] text-[#ffb5d7] font-medium block">
+                      <span className="text-[11px] text-[#dde2ea] font-medium block">
                         Eventos
                       </span>
                       <label className="flex items-center gap-2 text-xs text-white/90 cursor-pointer">
@@ -6529,7 +6529,7 @@ export default function AdminDashboardPage() {
 
                     {/* Bloque: Usuarios & Seguridad */}
                     <div className="p-3 rounded bg-[#121212] border border-[#353535] space-y-2">
-                      <span className="text-[11px] text-[#ffb5d7] font-medium block">
+                      <span className="text-[11px] text-[#dde2ea] font-medium block">
                         Usuarios & Seguridad
                       </span>
                       <label className="flex items-center gap-2 text-xs text-white/90 cursor-pointer">
@@ -6550,7 +6550,7 @@ export default function AdminDashboardPage() {
 
                     {/* Bloque: Auditoría, Analíticas & QRs */}
                     <div className="p-3 rounded bg-[#121212] border border-[#353535] space-y-2">
-                      <span className="text-[11px] text-[#ffb5d7] font-medium block">
+                      <span className="text-[11px] text-[#dde2ea] font-medium block">
                         Auditoría, Visitas & QRs
                       </span>
                       <label className="flex items-center gap-2 text-xs text-white/90 cursor-pointer">
@@ -6627,7 +6627,7 @@ export default function AdminDashboardPage() {
 
                     {/* Bloque: Lector QR de Puerta */}
                     <div className="p-3 rounded bg-[#121212] border border-[#353535] space-y-2">
-                      <span className="text-[11px] text-[#ffb5d7] font-medium block">
+                      <span className="text-[11px] text-[#dde2ea] font-medium block">
                         Lector QR de Entrada (Puerta)
                       </span>
                       <label className="flex items-center gap-2 text-xs text-white/90 cursor-pointer">
@@ -6708,7 +6708,7 @@ export default function AdminDashboardPage() {
                             <span className="text-sm font-medium text-white">
                               {r.label}
                             </span>
-                            <span className="px-2 py-0.5 rounded bg-[#353535] text-[10px] text-[#ffb5d7] font-mono">
+                            <span className="px-2 py-0.5 rounded bg-[#353535] text-[10px] text-[#dde2ea] font-mono">
                               {r.name}
                             </span>
                             {r.isSystem && (
@@ -6826,7 +6826,7 @@ export default function AdminDashboardPage() {
                 Datos Bancarios para Transferencias
               </h2>
               {configSaved && (
-                <div className="p-3 rounded bg-[#353535] text-xs text-[#ffb5d7]">
+                <div className="p-3 rounded bg-[#353535] text-xs text-[#dde2ea]">
                   ✓ Datos actualizados.
                 </div>
               )}
@@ -6917,7 +6917,7 @@ export default function AdminDashboardPage() {
             </div>
 
             <div className="lg:col-span-5 rounded-lg bg-[#1c1c1c] p-6 sm:p-8 space-y-4">
-              <div className="flex items-center gap-2 text-[#ffb5d7] text-xs uppercase">
+              <div className="flex items-center gap-2 text-[#dde2ea] text-xs uppercase">
                 <Database className="w-4 h-4" />
                 Supabase Cloud · Proyecto mastreinta
               </div>
@@ -6933,7 +6933,7 @@ export default function AdminDashboardPage() {
                     {DEFAULT_SUPABASE_URL}
                   </div>
                 </div>
-                <p className="text-xs text-[#ffb5d7] leading-relaxed">
+                <p className="text-xs text-[#dde2ea] leading-relaxed">
                   Por seguridad, el navegador ya no se conecta directamente a la
                   base de datos con la clave pública. Toda lectura y escritura
                   pasa por el servidor con una sesión de operador autenticada.
@@ -6951,8 +6951,8 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* CONFIGURACIÓN DE ENVÍO AUTOMÁTICO DE EMAILS (FLYER + QR) */}
-            <div className="lg:col-span-12 rounded-lg bg-[#1c1c1c] p-6 sm:p-8 space-y-5 border border-[#ffb5d7]/30">
-              <div className="flex items-center gap-2 text-[#ffb5d7] text-xs uppercase">
+            <div className="lg:col-span-12 rounded-lg bg-[#1c1c1c] p-6 sm:p-8 space-y-5 border border-[#dde2ea]/30">
+              <div className="flex items-center gap-2 text-[#dde2ea] text-xs uppercase">
                 <Mail className="w-4 h-4" />
                 Envío Automático de Entradas por Email (Flyer + QRs + Código 4 Dígitos)
               </div>
@@ -6965,13 +6965,13 @@ export default function AdminDashboardPage() {
                 <strong className="text-white">imágenes de los códigos QR</strong> y el{" "}
                 <strong className="text-white">código de 4 dígitos</strong> a cualquier comprador,
                 completá tu cuenta de{" "}
-                <strong className="text-[#ffb5d7]">Gmail con Contraseña de Aplicación</strong>{" "}
+                <strong className="text-[#dde2ea]">Gmail con Contraseña de Aplicación</strong>{" "}
                 (recomendado, gratis y sin límites de dominio) o una clave de{" "}
                 <strong className="text-white">Resend API</strong>.
               </p>
 
               {emailConfigSaved && (
-                <div className="p-3 rounded bg-[#353535] text-xs text-[#ffb5d7]">
+                <div className="p-3 rounded bg-[#353535] text-xs text-[#dde2ea]">
                   ✓ Configuración de correo guardada en la nube.
                 </div>
               )}
@@ -6980,7 +6980,7 @@ export default function AdminDashboardPage() {
                 <div
                   className={`p-3 rounded text-xs ${
                     testEmailStatus.ok
-                      ? "bg-[#121212] border border-[#ffb5d7]/50 text-[#ffb5d7]"
+                      ? "bg-[#121212] border border-[#dde2ea]/50 text-[#dde2ea]"
                       : "bg-red-950/60 border border-red-500/40 text-red-200"
                   }`}
                 >
@@ -7001,7 +7001,7 @@ export default function AdminDashboardPage() {
                   {/* OPCIÓN 1: GMAIL / SMTP */}
                   <div className="p-5 rounded-lg bg-[#121212] border border-[#353535] space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold uppercase text-[#ffb5d7]">
+                      <span className="text-xs font-semibold uppercase text-[#dde2ea]">
                         Opción 1 (Recomendada) · Gmail / SMTP
                       </span>
                       <span className="text-[11px] px-2 py-0.5 rounded bg-[#353535] text-white/80">
@@ -7011,7 +7011,7 @@ export default function AdminDashboardPage() {
 
                     <div>
                       <label className="block text-xs text-[#8a8a8a] mb-1">
-                        Correo Gmail Remitente (ej: mas30eventos@gmail.com)
+                        Correo Gmail Remitente (ej: clapclubeventos@gmail.com)
                       </label>
                       <input
                         type="email"
@@ -7049,11 +7049,11 @@ export default function AdminDashboardPage() {
                           href="https://myaccount.google.com/apppasswords"
                           target="_blank"
                           rel="noreferrer"
-                          className="text-[#ffb5d7] underline"
+                          className="text-[#dde2ea] underline"
                         >
                           myaccount.google.com/apppasswords
                         </a>
-                        , creá una clave llamada <strong>MAS30</strong> y pegá las 16 letras acá.
+                        , creá una clave llamada <strong>CLAP CLUB</strong> y pegá las 16 letras acá.
                       </p>
                     </div>
                   </div>
@@ -7100,7 +7100,7 @@ export default function AdminDashboardPage() {
                             resendFromEmail: e.target.value,
                           })
                         }
-                        placeholder="MAS30 Eventos <entradas@tudominio.com>"
+                        placeholder="CLAP CLUB Eventos <entradas@tudominio.com>"
                         className="w-full px-3.5 py-2.5 rounded-md bg-[#1c1c1c] border border-[#353535] text-xs text-white"
                       />
                     </div>
@@ -7138,8 +7138,8 @@ export default function AdminDashboardPage() {
                           },
                           body: JSON.stringify({
                             toEmail: testRecipient,
-                            buyerName: "Prueba Admin MAS30",
-                            orderCode: "MAS30-TEST",
+                            buyerName: "Prueba Admin CLAP CLUB",
+                            orderCode: "CLAP-TEST",
                             eventId: sampleEvent.id,
                             eventTitle: sampleEvent.title,
                             eventDateLabel: sampleEvent.dateLabel,
@@ -7150,10 +7150,10 @@ export default function AdminDashboardPage() {
                               {
                                 ticketNumber: 1,
                                 totalInOrder: 1,
-                                holderName: "Invitado Prueba MAS30",
+                                holderName: "Invitado Prueba CLAP CLUB",
                                 holderDni: "",
-                                shortCode: "M30X",
-                                qrCode: "MAS30-TICKET|MAS30-TEST|1|M30X",
+                                shortCode: "CC0X",
+                                qrCode: "CLAP-TICKET|CLAP-TEST|1|CC0X",
                                 tierName:
                                   sampleEvent.ticketTiers[0]?.name ||
                                   "Entrada General",
@@ -7216,7 +7216,7 @@ export default function AdminDashboardPage() {
                 WhatsApp, Instagram, Facebook, etc.
               </p>
               {shareSaved && (
-                <div className="p-3 rounded bg-[#353535] text-xs text-[#ffb5d7]">
+                <div className="p-3 rounded bg-[#353535] text-xs text-[#dde2ea]">
                   ✓ Vista previa actualizada. WhatsApp puede tardar en mostrar
                   el cambio en links ya compartidos.
                 </div>
@@ -7334,7 +7334,7 @@ export default function AdminDashboardPage() {
                       )}
                       <div className="p-2.5 space-y-1">
                         <p className="text-sm font-semibold text-white">
-                          {bankSettings.shareTitle || "MAS30 | Eventos"}
+                          {bankSettings.shareTitle || "CLAP CLUB | Dinner & Show"}
                         </p>
                         <p className="text-xs text-white/70 line-clamp-2">
                           {bankSettings.shareDescription}
@@ -7512,7 +7512,7 @@ export default function AdminDashboardPage() {
                 )}
 
                 {manualEmail.trim() && (
-                  <label className="flex items-center gap-2 text-xs text-[#ffb5d7] cursor-pointer pt-1">
+                  <label className="flex items-center gap-2 text-xs text-[#dde2ea] cursor-pointer pt-1">
                     <input
                       type="checkbox"
                       checked={manualSendEmail}
@@ -7544,7 +7544,7 @@ export default function AdminDashboardPage() {
                 <h3 className="text-xl font-normal text-white">
                   Editar Datos de la Orden
                 </h3>
-                <span className="font-mono text-xs text-[#ffb5d7]">
+                <span className="font-mono text-xs text-[#dde2ea]">
                   {editingOrder.orderCode} · {editingOrder.eventTitle}
                 </span>
               </div>

@@ -392,14 +392,14 @@ export default function EventDetailPage() {
 
   return (
     <div className="bg-dark-background text-white min-h-screen pb-16">
-      {/* LAYOUT SPLIT IDÉNTICO AL DETALLE DE EVENTO DE BRESH.COM */}
+      {/* LAYOUT SPLIT */}
       <div className="relative overflow-hidden">
-        <div className="bg-[#AF2C75] absolute w-1/2 h-full hidden lg:block" />
+        <div className="bg-gradient-to-b from-[#232730] via-[#191c23] to-[#121419] border-r border-white/10 absolute w-1/2 h-full hidden lg:block" />
 
         <div className="container grid lg:grid-cols-2 overflow-hidden relative z-10">
-          {/* COLUMNA IZQUIERDA (#AF2C75) */}
+          {/* COLUMNA IZQUIERDA */}
           <div className="py-8 md:py-12 lg:pr-12 flex flex-col min-w-0 relative">
-            <div className="bg-[#AF2C75] absolute top-0 -left-8 -right-8 h-full lg:hidden -z-10" />
+            <div className="bg-gradient-to-b from-[#232730] to-[#14171c] absolute top-0 -left-8 -right-8 h-full lg:hidden -z-10" />
 
             <div className="flex justify-end mb-6 lg:hidden">
               <Link href="/" className="flex items-center gap-1 text-sm">
@@ -451,9 +451,9 @@ export default function EventDetailPage() {
                     target="_blank"
                     rel="noreferrer"
                     onClick={() => trackVisit("whatsapp_click", event.id)}
-                    className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#121212] hover:bg-[#1e1e1e] text-white text-xs font-medium border border-white/15 transition-colors"
+                    className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#090a0c] hover:bg-[#161920] text-white text-xs font-medium border border-white/15 transition-colors"
                   >
-                    <MessageCircle className="w-4 h-4 text-[#ffb5d7]" />
+                    <MessageCircle className="w-4 h-4 text-[#dde2ea]" />
                     {getEventText(event, "whatsappLabel")}
                   </a>
 
@@ -464,8 +464,8 @@ export default function EventDetailPage() {
                       if (navigator.share) {
                         try {
                           await navigator.share({
-                            title: `MAS30 · ${event.title}`,
-                            text: `${event.title} (${event.dateLabel}) en MAS30`,
+                            title: `CLAP CLUB · ${event.title}`,
+                            text: `${event.title} (${event.dateLabel}) en CLAP CLUB`,
                             url: shareUrl,
                           });
                           return;
@@ -488,13 +488,13 @@ export default function EventDetailPage() {
                   <a
                     href={
                       event.instagramUrl ||
-                      "https://instagram.com/mas30.eventos"
+                      "https://instagram.com/clapclub.eventos"
                     }
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-black/30 hover:bg-black/45 text-white text-xs transition-colors"
                   >
-                    <Instagram className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                    <Instagram className="w-3.5 h-3.5 text-[#dde2ea]" />
                     {getEventText(event, "instagramLabel")}
                   </a>
                   {event.tiktokUrl && (
@@ -504,7 +504,7 @@ export default function EventDetailPage() {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-black/30 hover:bg-black/45 text-white text-xs transition-colors"
                     >
-                      <ExternalLink className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                      <ExternalLink className="w-3.5 h-3.5 text-[#dde2ea]" />
                       {getEventText(event, "tiktokLabel")}
                     </a>
                   )}
@@ -554,11 +554,11 @@ export default function EventDetailPage() {
                         .join(", ")}
                     </p>
                   </div>
-                  <div className="rounded-t-lg bg-[#1A1A1A] flex items-center gap-3 p-3">
-                    <div className="h-8 px-2 rounded bg-[#f5f4f0] flex items-center justify-center overflow-hidden shrink-0">
+                  <div className="rounded-t-lg bg-[#131519] border border-white/10 border-b-0 flex items-center gap-3 p-3">
+                    <div className="h-9 px-2.5 py-1 rounded bg-[#0a0b0d] border border-white/15 flex items-center justify-center overflow-hidden shrink-0">
                       <img
-                        src="/logo-mas30.png"
-                        alt="MASTREINTA"
+                        src="/logo-clap-club.png"
+                        alt="CLAP CLUB"
                         className="h-full w-auto object-contain"
                       />
                     </div>
@@ -566,7 +566,7 @@ export default function EventDetailPage() {
                       {event.venueName}
                     </span>
                   </div>
-                  <div className="rounded-b-lg overflow-hidden h-56 bg-[#1c1c1c]">
+                  <div className="rounded-b-lg overflow-hidden h-56 bg-[#131519]">
                     <iframe
                       src={
                         event.mapEmbedUrl ||
@@ -599,7 +599,7 @@ export default function EventDetailPage() {
             {/* BLOQUE DE RESERVA POR TRANSFERENCIA Y ACCESO QR */}
             <div
               id="reservar"
-              className="bg-[#1c1c1c] rounded-lg p-6 sm:p-8 space-y-6"
+              className="bg-[#131519] border border-white/10 rounded-lg p-6 sm:p-8 space-y-6"
             >
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
@@ -607,12 +607,12 @@ export default function EventDetailPage() {
                     Entradas & Accesos QR
                   </h2>
                   {getEventText(event, "checkoutNote") && (
-                    <p className="text-xs text-[#8a8a8a] mt-1">
+                    <p className="text-xs text-[#8e95a0] mt-1">
                       {getEventText(event, "checkoutNote")}
                     </p>
                   )}
                 </div>
-                <QrCode className="w-7 h-7 text-[#ffb5d7]" />
+                <QrCode className="w-7 h-7 text-[#dde2ea]" />
               </div>
 
               {/* PLANO DEL LUGAR, MESAS Y SECTORES (SI ESTÁ HABILITADO) */}
@@ -630,16 +630,16 @@ export default function EventDetailPage() {
 
               {/* LUGAR O MESA SELECCIONADA EN EL PLANO */}
               {selectedSpot ? (
-                <div className="p-4 rounded-xl bg-[#221820] border-2 border-[#AF2C75] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xl">
+                <div className="p-4 rounded-xl bg-[#191d24] border-2 border-[#9aa3b2] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xl">
                   <div className="space-y-1">
-                    <span className="text-[11px] uppercase tracking-wider text-[#ffb5d7] font-bold block">
+                    <span className="text-[11px] uppercase tracking-wider text-[#dde2ea] font-bold block">
                       📍 Lugar Seleccionado en el Plano
                     </span>
                     <h3 className="text-base font-extrabold text-white">
                       {selectedSpot.name} {selectedSpot.sectorName ? `· ${selectedSpot.sectorName}` : ""}
                     </h3>
-                    <p className="text-xs text-[#b0b0b0]">
-                      Incluye <strong>{selectedSpot.capacity} accesos QR individuales</strong> · Total: <strong className="text-[#ffb5d7] font-mono">{formatARS(selectedSpot.price)}</strong>
+                    <p className="text-xs text-[#b0b7c2]">
+                      Incluye <strong>{selectedSpot.capacity} accesos QR individuales</strong> · Total: <strong className="text-[#dde2ea] font-mono">{formatARS(selectedSpot.price)}</strong>
                     </p>
                     {selectedSpot.perks && (
                       <p className="text-xs text-amber-300 font-medium pt-0.5">
@@ -651,7 +651,7 @@ export default function EventDetailPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedSpot(null)}
-                    className="self-start sm:self-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2a2a2a] hover:bg-[#353535] text-[#ffb5d7] border border-[#ffb5d7]/30 transition-colors cursor-pointer"
+                    className="self-start sm:self-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#22262e] hover:bg-[#2d323d] text-[#dde2ea] border border-[#dde2ea]/30 transition-colors cursor-pointer"
                   >
                     ✕ Cambiar a Entrada General
                   </button>
@@ -660,7 +660,7 @@ export default function EventDetailPage() {
                 <>
                   {/* 1. Selector de Tandas Generales */}
                   <div className="space-y-2.5">
-                    <label className="text-xs uppercase text-[#8a8a8a] block">
+                    <label className="text-xs uppercase text-[#8e95a0] block">
                       1. Elegí tu entrada general
                     </label>
                     {event.ticketTiers.map((tier) => {
@@ -672,8 +672,8 @@ export default function EventDetailPage() {
                           onClick={() => setSelectedTierId(tier.id)}
                           className={`p-4 rounded-md cursor-pointer transition-colors flex items-center justify-between gap-4 ${
                             isSelected
-                              ? "bg-[#353535] border border-[#ffb5d7]"
-                              : "bg-[#121212] border border-[#2a2a2a] hover:bg-[#242424]"
+                              ? "bg-[#22262e] border border-[#dde2ea]"
+                              : "bg-[#090a0c] border border-[#242830] hover:bg-[#171a20]"
                           }`}
                         >
                           <div className="space-y-1">
@@ -681,15 +681,15 @@ export default function EventDetailPage() {
                               <span className="font-medium text-base text-white">
                                 {tier.name}
                               </span>
-                              <span className="text-[11px] px-2 py-0.5 rounded-sm bg-[#1c1c1c] text-white/70">
+                              <span className="text-[11px] px-2 py-0.5 rounded-sm bg-[#131519] text-white/70">
                                 Quedan {available}
                               </span>
                             </div>
-                            <p className="text-xs text-[#8a8a8a]">
+                            <p className="text-xs text-[#8e95a0]">
                               {tier.description}
                             </p>
                           </div>
-                          <span className="text-lg font-medium text-[#ffb5d7] shrink-0">
+                          <span className="text-lg font-medium text-[#dde2ea] shrink-0">
                             {formatARS(tier.price)}
                           </span>
                         </div>
@@ -698,12 +698,12 @@ export default function EventDetailPage() {
                   </div>
 
                   {/* 2. Cantidad */}
-                  <div className="p-4 rounded-md bg-[#121212] border border-[#2a2a2a] flex items-center justify-between">
+                  <div className="p-4 rounded-md bg-[#090a0c] border border-[#242830] flex items-center justify-between">
                     <div>
                       <span className="text-sm font-medium block">
                         2. Cantidad de Entradas
                       </span>
-                      <span className="text-xs text-[#8a8a8a]">
+                      <span className="text-xs text-[#8e95a0]">
                         {qrCountPerUnit > 1
                           ? `Cada unidad incluye ${qrCountPerUnit} QRs (Total: ${totalQRs} códigos QR)`
                           : "Cada entrada genera su propio código QR personal"}
@@ -713,7 +713,7 @@ export default function EventDetailPage() {
                       <button
                         type="button"
                         onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                        className="w-9 h-9 rounded-sm bg-[#252525] text-white font-medium cursor-pointer"
+                        className="w-9 h-9 rounded-sm bg-[#1e2229] text-white font-medium cursor-pointer"
                       >
                         -
                       </button>
@@ -723,7 +723,7 @@ export default function EventDetailPage() {
                       <button
                         type="button"
                         onClick={() => setQuantity(Math.min(10, quantity + 1))}
-                        className="w-9 h-9 rounded-sm bg-[#252525] text-white font-medium cursor-pointer"
+                        className="w-9 h-9 rounded-sm bg-[#1e2229] text-white font-medium cursor-pointer"
                       >
                         +
                       </button>
@@ -742,10 +742,10 @@ export default function EventDetailPage() {
                 className="space-y-4"
               >
                 <div className="flex items-center justify-between border-t border-white/10 pt-4">
-                  <span className="text-xs uppercase text-[#8a8a8a]">
+                  <span className="text-xs uppercase text-[#8e95a0]">
                     3. Tus Datos para las Entradas
                   </span>
-                  <span className="text-lg font-medium text-[#ffb5d7]">
+                  <span className="text-lg font-medium text-[#dde2ea]">
                     Total: {formatARS(paymentMethod === "mercadopago" && mpAvailable ? mpTotal : totalAmount)}
                   </span>
                 </div>
@@ -756,7 +756,7 @@ export default function EventDetailPage() {
                   value={buyerName}
                   onChange={(e) => setBuyerName(e.target.value)}
                   placeholder="Nombre y Apellido *"
-                  className="w-full px-3.5 py-2.5 rounded-md bg-[#121212] border border-[#353535] text-sm text-white placeholder:text-[#8a8a8a] focus:border-[#ffb5d7] focus:outline-none transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-md bg-[#090a0c] border border-[#2c313a] text-sm text-white placeholder:text-[#8e95a0] focus:border-[#dde2ea] focus:outline-none transition-colors"
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -766,7 +766,7 @@ export default function EventDetailPage() {
                     value={buyerPhone}
                     onChange={(e) => setBuyerPhone(e.target.value)}
                     placeholder="WhatsApp *"
-                    className="px-3.5 py-2.5 rounded-md bg-[#121212] border border-[#353535] text-sm text-white placeholder:text-[#8a8a8a] focus:border-[#ffb5d7] focus:outline-none transition-colors"
+                    className="px-3.5 py-2.5 rounded-md bg-[#090a0c] border border-[#2c313a] text-sm text-white placeholder:text-[#8e95a0] focus:border-[#dde2ea] focus:outline-none transition-colors"
                   />
                   <input
                     type="email"
@@ -774,14 +774,14 @@ export default function EventDetailPage() {
                     value={buyerEmail}
                     onChange={(e) => setBuyerEmail(e.target.value)}
                     placeholder="Email (recibirás los QRs) *"
-                    className="px-3.5 py-2.5 rounded-md bg-[#121212] border border-[#353535] text-sm text-white placeholder:text-[#8a8a8a] focus:border-[#ffb5d7] focus:outline-none transition-colors"
+                    className="px-3.5 py-2.5 rounded-md bg-[#090a0c] border border-[#2c313a] text-sm text-white placeholder:text-[#8e95a0] focus:border-[#dde2ea] focus:outline-none transition-colors"
                   />
                 </div>
 
                 {totalQRs > 1 && (
-                  <div className="p-3.5 rounded-md bg-[#121212] border border-[#2a2a2a] space-y-2">
+                  <div className="p-3.5 rounded-md bg-[#090a0c] border border-[#242830] space-y-2">
                     <p className="text-xs text-white/80 flex items-center gap-1.5">
-                      <Users className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                      <Users className="w-3.5 h-3.5 text-[#dde2ea]" />
                       Nombres para cada QR individual ({totalQRs} accesos):
                     </p>
                     {attendees.map((att, idx) => (
@@ -793,7 +793,7 @@ export default function EventDetailPage() {
                             handleAttendeeChange(idx, "name", e.target.value)
                           }
                           placeholder={`Nombre Invitado QR #${idx + 1}`}
-                          className="w-full px-2.5 py-1.5 rounded bg-[#1c1c1c] text-xs text-white border border-[#2a2a2a]"
+                          className="w-full px-2.5 py-1.5 rounded bg-[#131519] text-xs text-white border border-[#242830]"
                         />
                       </div>
                     ))}
@@ -805,16 +805,16 @@ export default function EventDetailPage() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Nota opcional (cumpleaños, dudas, etc.)"
-                  className="w-full px-3.5 py-2 rounded-md bg-[#121212] border border-[#353535] text-xs text-white placeholder:text-[#8a8a8a]"
+                  className="w-full px-3.5 py-2 rounded-md bg-[#090a0c] border border-[#2c313a] text-xs text-white placeholder:text-[#8e95a0]"
                 />
 
                 {/* Selector de Método de Pago si el evento tiene Mercado Pago habilitado */}
                 {mpAvailable && (
                   <div className="pt-2">
-                    <label className="text-xs uppercase text-[#8a8a8a] block mb-2">
+                    <label className="text-xs uppercase text-[#8e95a0] block mb-2">
                       4. Elegí tu medio de pago
                     </label>
-                    <div className="grid grid-cols-2 gap-2 p-1 bg-[#141414] rounded-lg border border-white/10">
+                    <div className="grid grid-cols-2 gap-2 p-1 bg-[#0e1014] rounded-lg border border-white/10">
                       <button
                         type="button"
                         onClick={() => {
@@ -840,7 +840,7 @@ export default function EventDetailPage() {
                         }}
                         className={`py-2.5 px-3 rounded-md text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                           paymentMethod === "transfer"
-                            ? "bg-[#ffb5d7] text-[#1c1c1c] shadow-md font-bold"
+                            ? "bg-[#dde2ea] text-[#090a0c] shadow-md font-bold"
                             : "text-white/60 hover:text-white"
                         }`}
                       >
@@ -853,12 +853,12 @@ export default function EventDetailPage() {
 
                 {/* DATOS BANCARIOS (Si es transferencia o el evento no tiene MP) */}
                 {(paymentMethod === "transfer" || !mpAvailable) && (
-                  <div className="p-4 rounded-md bg-[#121212] border border-[#353535] space-y-2.5">
+                  <div className="p-4 rounded-md bg-[#090a0c] border border-[#2c313a] space-y-2.5">
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-white/60 uppercase">
-                        Transferir Total a MASTREINTA:
+                        Transferir Total a CLAP CLUB:
                       </span>
-                      <span className="text-lg font-semibold text-[#ffb5d7]">
+                      <span className="text-lg font-semibold text-[#dde2ea]">
                         {formatARS(totalAmount)}
                       </span>
                     </div>
@@ -961,7 +961,7 @@ export default function EventDetailPage() {
                       </a>
                       <Link
                         href={`/mi-entrada/${encodeURIComponent(createdOrderCode)}`}
-                        className="px-3.5 py-2 rounded bg-[#2a2a2a] hover:bg-[#353535] text-[#ffb5d7] text-xs font-semibold inline-flex items-center gap-1.5 border border-[#ffb5d7]/30"
+                        className="px-3.5 py-2 rounded bg-[#22262e] hover:bg-[#2d323d] text-[#dde2ea] text-xs font-semibold inline-flex items-center gap-1.5 border border-[#dde2ea]/30"
                       >
                         <QrCode className="w-4 h-4" />
                         Ver estado de mi entrada (#{createdOrderCode})
@@ -1026,7 +1026,7 @@ export default function EventDetailPage() {
                     <button
                       type="submit"
                       disabled={submittingOrder}
-                      className="w-full py-4 px-4 rounded-xl bg-gradient-to-r from-[#ffb5d7] to-[#f472b6] hover:brightness-105 active:scale-[0.99] text-[#1c1c1c] font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-xl transition-all cursor-pointer disabled:opacity-50"
+                      className="w-full py-4 px-4 rounded-xl bg-gradient-to-r from-[#f1f4f8] via-[#dde2ea] to-[#b8c0cc] hover:brightness-105 active:scale-[0.99] text-[#090a0c] font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-xl transition-all cursor-pointer disabled:opacity-50"
                     >
                       {submittingOrder ? (
                         <>
@@ -1035,14 +1035,14 @@ export default function EventDetailPage() {
                         </>
                       ) : (
                         <>
-                          <MessageCircle className="w-5 h-5 text-[#1c1c1c]" />
+                          <MessageCircle className="w-5 h-5 text-[#090a0c]" />
                           <span>Enviar Comprobante por WhatsApp ({formatARS(totalAmount)})</span>
                         </>
                       )}
                     </button>
 
                     <p className="text-[11px] text-white/50 text-center">
-                      Al presionar se registrará tu orden en el sistema de MASTREINTA y se abrirá WhatsApp para que envíes el comprobante. El organizador verificará y autorizará tus QRs.
+                      Al presionar se registrará tu orden en el sistema de CLAP CLUB y se abrirá WhatsApp para que envíes el comprobante. El organizador verificará y autorizará tus QRs.
                     </p>
                   </div>
                 )}
@@ -1050,30 +1050,30 @@ export default function EventDetailPage() {
             </div>
 
             {/* PREGUNTAS DEL EVENTO */}
-            <div className="bg-[#1c1c1c] rounded-lg p-6 space-y-4">
+            <div className="bg-[#131519] border border-white/10 rounded-lg p-6 space-y-4">
               <h3 className="text-xl font-normal flex items-center gap-2">
-                <MessageSquare className="w-5 h-5 text-[#ffb5d7]" />
+                <MessageSquare className="w-5 h-5 text-[#dde2ea]" />
                 Preguntas sobre este evento
               </h3>
 
               {questions.map((q) => (
                 <div
                   key={q.id}
-                  className="p-3.5 rounded-md bg-[#121212] space-y-1 text-xs"
+                  className="p-3.5 rounded-md bg-[#090a0c] space-y-1 text-xs"
                 >
                   <p className="text-white">
                     <strong>{q.name}:</strong> &ldquo;{q.message}&rdquo;
                   </p>
                   {q.reply && (
-                    <p className="text-[#ffb5d7]">
-                      <strong>MAS30:</strong> {q.reply}
+                    <p className="text-[#dde2ea]">
+                      <strong>CLAP CLUB:</strong> {q.reply}
                     </p>
                   )}
                 </div>
               ))}
 
               {qSent ? (
-                <p className="text-xs text-[#ffb5d7]">
+                <p className="text-xs text-[#dde2ea]">
                   ✓ Tu pregunta fue enviada al Administrador.
                 </p>
               ) : (

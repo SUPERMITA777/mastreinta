@@ -385,16 +385,16 @@ export default function DoorTokenScannerPage() {
 
   if (loadingSession) {
     return (
-      <div className="fixed inset-0 z-50 bg-[#121212] text-white h-[100dvh] w-full flex items-center justify-center p-6">
+      <div className="fixed inset-0 z-50 bg-[#090a0c] text-white h-[100dvh] w-full flex items-center justify-center p-6">
         <div className="text-center space-y-4">
-          <div className="h-10 px-3 rounded bg-[#f5f4f0] inline-flex items-center justify-center mx-auto overflow-hidden">
+          <div className="h-12 px-3 py-1.5 rounded bg-[#0a0b0d] border border-white/15 inline-flex items-center justify-center mx-auto overflow-hidden">
             <img
-              src="/logo-mas30.png"
-              alt="MASTREINTA"
+              src="/logo-clap-club.png"
+              alt="CLAP CLUB"
               className="h-full w-auto object-contain"
             />
           </div>
-          <Loader2 className="w-8 h-8 text-[#ffb5d7] animate-spin mx-auto" />
+          <Loader2 className="w-8 h-8 text-[#dde2ea] animate-spin mx-auto" />
           <p className="text-sm text-white/80">Validando acceso de puerta...</p>
         </div>
       </div>
@@ -403,16 +403,16 @@ export default function DoorTokenScannerPage() {
 
   if (sessionError || !session) {
     return (
-      <div className="fixed inset-0 z-50 bg-[#121212] text-white h-[100dvh] w-full flex items-center justify-center p-4">
-        <div className="w-full max-w-sm rounded-xl bg-[#1c1c1c] border border-[#353535] p-6 text-center space-y-4">
-          <div className="h-9 px-3 rounded bg-[#f5f4f0] inline-flex items-center justify-center mx-auto overflow-hidden">
+      <div className="fixed inset-0 z-50 bg-[#090a0c] text-white h-[100dvh] w-full flex items-center justify-center p-4">
+        <div className="w-full max-w-sm rounded-xl bg-[#131519] border border-[#2c313a] p-6 text-center space-y-4">
+          <div className="h-11 px-3 py-1.5 rounded bg-[#0a0b0d] border border-white/15 inline-flex items-center justify-center mx-auto overflow-hidden">
             <img
-              src="/logo-mas30.png"
-              alt="MASTREINTA"
+              src="/logo-clap-club.png"
+              alt="CLAP CLUB"
               className="h-full w-auto object-contain"
             />
           </div>
-          <Lock className="w-10 h-10 text-[#ffb5d7] mx-auto" />
+          <Lock className="w-10 h-10 text-[#dde2ea] mx-auto" />
           <h1 className="text-lg font-semibold text-white">
             Acceso de Puerta No Disponible
           </h1>
@@ -423,7 +423,7 @@ export default function DoorTokenScannerPage() {
           <button
             type="button"
             onClick={() => void loadSession()}
-            className="w-full py-2.5 px-4 rounded-md bg-soft-pink text-[#1c1c1c] font-semibold text-xs inline-flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-2.5 px-4 rounded-md bg-soft-pink text-[#090a0c] font-semibold text-xs inline-flex items-center justify-center gap-2 cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" />
             Reintentar
@@ -443,7 +443,7 @@ export default function DoorTokenScannerPage() {
     ? "bg-emerald-600 text-white"
     : isError
     ? "bg-red-600 text-white"
-    : "bg-[#121212] text-white";
+    : "bg-[#090a0c] text-white";
 
   const scannedByDisplay =
     lastResult?.ticket?.scannedByName ||
@@ -537,11 +537,11 @@ export default function DoorTokenScannerPage() {
                 onChange={(e) => setOperatorDraft(e.target.value)}
                 placeholder="Tu nombre o puesto (ej: Puerta VIP)"
                 maxLength={60}
-                className="flex-1 min-w-0 px-2.5 py-1 rounded bg-[#121212] border border-white/25 text-xs text-white outline-none focus:border-[#ffb5d7]"
+                className="flex-1 min-w-0 px-2.5 py-1 rounded bg-[#090a0c] border border-white/25 text-xs text-white outline-none focus:border-[#dde2ea]"
               />
               <button
                 type="submit"
-                className="px-2.5 py-1 rounded bg-soft-pink text-[#1c1c1c] text-xs font-semibold flex items-center gap-1 cursor-pointer shrink-0"
+                className="px-2.5 py-1 rounded bg-soft-pink text-[#090a0c] text-xs font-semibold flex items-center gap-1 cursor-pointer shrink-0"
               >
                 <Check className="w-3.5 h-3.5" />
                 Guardar
@@ -554,7 +554,7 @@ export default function DoorTokenScannerPage() {
         <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-2.5 overflow-hidden">
           <div
             className={`relative aspect-square w-full max-w-[250px] sm:max-w-[280px] max-h-full shrink min-h-[140px] rounded-2xl overflow-hidden bg-black border-4 shadow-2xl flex items-center justify-center ${
-              isSuccess || isError ? "border-white" : "border-[#ffb5d7]"
+              isSuccess || isError ? "border-white" : "border-[#dde2ea]"
             }`}
           >
             <video
@@ -571,7 +571,7 @@ export default function DoorTokenScannerPage() {
             {cameraActive && (
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                 <div className="w-4/5 h-4/5 border-2 border-white/70 rounded-xl relative">
-                  <div className="absolute inset-x-2 top-1/2 h-0.5 bg-[#ffb5d7] animate-pulse" />
+                  <div className="absolute inset-x-2 top-1/2 h-0.5 bg-[#dde2ea] animate-pulse" />
                 </div>
               </div>
             )}
@@ -580,10 +580,10 @@ export default function DoorTokenScannerPage() {
               <button
                 type="button"
                 onClick={startCamera}
-                className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center gap-2 cursor-pointer bg-[#181818] hover:bg-[#222]"
+                className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center gap-2 cursor-pointer bg-[#131519] hover:bg-[#1c2026]"
               >
-                <QrCode className="w-10 h-10 text-[#ffb5d7]" />
-                <span className="text-xs font-semibold text-white px-3 py-1.5 rounded bg-[#AF2C75]">
+                <QrCode className="w-10 h-10 text-[#dde2ea]" />
+                <span className="text-xs font-semibold text-white px-3 py-1.5 rounded bg-[#2b303a] border border-white/20">
                   Activar Cámara QR
                 </span>
                 {cameraError && (
@@ -712,7 +712,7 @@ export default function DoorTokenScannerPage() {
               value={manualInput}
               onChange={(e) => setManualInput(e.target.value.toUpperCase())}
               placeholder="CÓDIGO (EJ: UPEE)"
-              className="flex-1 min-w-0 px-3 py-2.5 rounded-lg bg-[#121212] border border-white/30 text-base font-mono font-bold uppercase tracking-widest text-white text-center placeholder:text-white/40 placeholder:font-sans placeholder:text-xs placeholder:tracking-normal outline-none focus:border-[#ffb5d7]"
+              className="flex-1 min-w-0 px-3 py-2.5 rounded-lg bg-[#090a0c] border border-white/30 text-base font-mono font-bold uppercase tracking-widest text-white text-center placeholder:text-white/40 placeholder:font-sans placeholder:text-xs placeholder:tracking-normal outline-none focus:border-[#dde2ea]"
             />
             <button
               type="submit"

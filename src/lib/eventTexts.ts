@@ -6,15 +6,15 @@ import type { EventItem } from "./types";
  * Variables disponibles: {precio}, {evento}, {fecha}
  */
 export const EVENT_TEXT_DEFAULTS = {
-  headerLabel: "MAS30",
+  headerLabel: "CLAP CLUB",
   ageRestriction:
-    "Evento exclusivo para mayores de 30 años. Ingreso con DNI físico.",
+    "Evento exclusivo para mayores de 18 años. Ingreso con DNI físico.",
   ticketInfoText:
     "Entradas desde {precio} por transferencia. Al autorizarse tu pago recibís un QR individual por cada entrada.",
   checkoutNote:
     "Pago por transferencia · El administrador autoriza y emite 1 QR por entrada",
   whatsappMessage:
-    "¡Hola MAS30! Quiero hacer una consulta / comprar entradas para el evento *{evento}* ({fecha}).",
+    "¡Hola CLAP CLUB! Quiero hacer una consulta / comprar entradas para el evento *{evento}* ({fecha}).",
   whatsappLabel: "WhatsApp Organizador (Consultas & Entradas)",
   instagramLabel: "Instagram Oficial",
   tiktokLabel: "Red Social / Video",
@@ -32,7 +32,10 @@ export function getEventText(event: EventItem, key: EventTextKey): string {
   if (typeof value !== "string") return EVENT_TEXT_DEFAULTS[key];
   const isButtonLabel = key.endsWith("Label") && key !== "headerLabel";
   if (isButtonLabel && value.trim() === "") return EVENT_TEXT_DEFAULTS[key];
-  return value;
+  if (key === "headerLabel" && /^(MAS30|MASTREINTA)$/i.test(value.trim())) {
+    return "CLAP CLUB";
+  }
+  return value.replace(/MASTREINTA/gi, "CLAP CLUB").replace(/\bMAS30\b/gi, "CLAP CLUB");
 }
 
 export function getMinPrice(event: EventItem): number {

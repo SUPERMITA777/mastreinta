@@ -72,7 +72,7 @@ export default function VenueMapViewer({
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="p-1.5 rounded-lg bg-[#AF2C75]/20 text-[#ffb5d7]">
+          <span className="p-1.5 rounded-lg bg-white/10 text-[#dde2ea]">
             <MapPin className="w-4 h-4" />
           </span>
           <div>
@@ -107,9 +107,9 @@ export default function VenueMapViewer({
         className="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-[#0c0c0c] border border-[#2b2b2b] rounded-2xl overflow-hidden shadow-2xl select-none"
         style={{
           backgroundImage: `
-            radial-gradient(circle at 50% 15%, rgba(175, 44, 117, 0.28) 0%, transparent 60%),
-            radial-gradient(circle at 85% 50%, rgba(234, 179, 8, 0.20) 0%, transparent 55%),
-            radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.16) 0%, transparent 55%),
+            radial-gradient(circle at 50% 15%, rgba(203, 213, 225, 0.16) 0%, transparent 60%),
+            radial-gradient(circle at 85% 50%, rgba(234, 179, 8, 0.16) 0%, transparent 55%),
+            radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.14) 0%, transparent 55%),
             linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
             linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px)
           `,
@@ -131,7 +131,7 @@ export default function VenueMapViewer({
             preserveAspectRatio="none"
           >
             {polygons.map((poly) => {
-              const strokeColor = poly.color || "#AF2C75";
+              const strokeColor = poly.color || "#9aa3b2";
               const fillColor = poly.fillColor || `${strokeColor}33`;
               const center = getPolygonCenter(poly.points);
 
@@ -171,9 +171,9 @@ export default function VenueMapViewer({
               left: `${sec.x}%`,
               top: `${sec.y}%`,
               transform: `translate(-50%, -50%) rotate(${sec.rotation || 0}deg)`,
-              backgroundColor: `${sec.color || "#ffb5d7"}22`,
-              border: `1.5px dashed ${sec.color || "#ffb5d7"}`,
-              color: sec.color || "#ffb5d7",
+              backgroundColor: `${sec.color || "#dde2ea"}22`,
+              border: `1.5px dashed ${sec.color || "#dde2ea"}`,
+              color: sec.color || "#dde2ea",
             }}
           >
             {sec.name}
@@ -218,7 +218,7 @@ export default function VenueMapViewer({
                 isRect ? "rounded-xl border-2 p-1" : "rounded-full border-2 p-1"
               } ${statusClass} ${
                 isSelected || isChosen
-                  ? "ring-4 ring-[#ffb5d7] scale-105 shadow-2xl z-30"
+                  ? "ring-4 ring-[#dde2ea] scale-105 shadow-2xl z-30"
                   : ""
               }`}
               style={{
@@ -260,7 +260,7 @@ export default function VenueMapViewer({
 
       {/* DETALLE DEL LUGAR TOCADO / SELECCIONADO */}
       {activeSpot && (
-        <div className="rounded-xl bg-[#181818] border-2 border-[#AF2C75] p-4 shadow-2xl animate-in fade-in slide-in-from-bottom-2 duration-200">
+        <div className="rounded-xl bg-[#131519] border-2 border-[#9aa3b2] p-4 shadow-2xl animate-in fade-in slide-in-from-bottom-2 duration-200">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
@@ -268,7 +268,7 @@ export default function VenueMapViewer({
                   {activeSpot.name}
                 </h4>
                 {activeSpot.sectorName && (
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#AF2C75]/20 text-[#ffb5d7] border border-[#AF2C75]/40">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 text-[#dde2ea] border border-white/25">
                     {activeSpot.sectorName}
                   </span>
                 )}
@@ -287,19 +287,19 @@ export default function VenueMapViewer({
                 </span>
               </div>
 
-              <div className="flex items-center gap-4 text-xs text-[#8a8a8a] flex-wrap pt-1">
+              <div className="flex items-center gap-4 text-xs text-[#8e95a0] flex-wrap pt-1">
                 <span className="flex items-center gap-1 font-mono text-white">
-                  <Users className="w-3.5 h-3.5 text-[#ffb5d7]" />
+                  <Users className="w-3.5 h-3.5 text-[#dde2ea]" />
                   <strong>{activeSpot.capacity} accesos / QRs incluidos</strong>
                 </span>
-                <span className="font-mono text-sm font-bold text-[#ffb5d7]">
+                <span className="font-mono text-sm font-bold text-[#dde2ea]">
                   Total: {formatARS(activeSpot.price)}
                 </span>
               </div>
 
               {activeSpot.perks && (
                 <p className="text-xs text-white/80 flex items-start gap-1.5 pt-1">
-                  <Gift className="w-3.5 h-3.5 text-[#ffb5d7] shrink-0 mt-0.5" />
+                  <Gift className="w-3.5 h-3.5 text-[#dde2ea] shrink-0 mt-0.5" />
                   <span>{activeSpot.perks}</span>
                 </p>
               )}

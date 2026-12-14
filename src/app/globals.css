@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --dark-background: #121212;
-  --bresh: #da0078;
-  --soft-pink: #ffb5d7;
-  --card-dark: #1c1c1c;
-  --card-active: #353535;
+  --dark-background: #090a0c;
+  --bresh: #2b303a;
+  --soft-pink: #dde2ea;
+  --card-dark: #131519;
+  --card-active: #22262e;
+  --chrome-silver: #c8cfd9;
+  --chrome-border: #323741;
 }
 
 html {
@@ -13,21 +15,25 @@ html {
 }
 
 body {
-  background-color: #121212;
-  color: #ffffff;
+  background-color: #090a0c;
+  color: #f4f6f9;
   overflow-x: hidden;
 }
 
 .bg-dark-background {
-  background-color: #121212;
+  background-color: #090a0c;
 }
 
 .bg-bresh {
-  background-color: #da0078;
+  background-color: #2b303a;
 }
 
 .bg-soft-pink {
-  background-color: #ffb5d7;
+  background-color: #dde2ea;
+}
+
+.text-soft-pink {
+  color: #dde2ea;
 }
 
 .scrollbar-hide::-webkit-scrollbar {

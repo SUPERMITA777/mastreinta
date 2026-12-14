@@ -426,6 +426,7 @@ export async function POST(req: Request) {
             idUpper === clean ||
             orderUpper === clean ||
             `MAS30-${clean}` === orderUpper ||
+            `CLAP-${clean}` === orderUpper ||
             (clean.length >= 4 && qrParts.includes(clean)) ||
             (qrUpper.length > 0 && clean.includes(qrUpper)) ||
             (shortUpper.length >= 4 && clean.includes(shortUpper))
@@ -436,7 +437,8 @@ export async function POST(req: Request) {
           const pendingOrder = orders.find(
             (o) =>
               String(o.orderCode || "").trim().toUpperCase() === clean ||
-              `MAS30-${clean}` === String(o.orderCode || "").trim().toUpperCase()
+              `MAS30-${clean}` === String(o.orderCode || "").trim().toUpperCase() ||
+              `CLAP-${clean}` === String(o.orderCode || "").trim().toUpperCase()
           );
           if (pendingOrder && pendingOrder.status === "PENDIENTE") {
             return {
